@@ -6,10 +6,10 @@
 @file: This file defines the global UX specification requirements.
 
 @created: 2026-08-30 01:51
-@modified: 2026-08-30 13:21
+@modified: 2026-09-23 14:44
 
 @since: 0.1.0-alpha.6
-@version: 0.1.0-alpha.36
+@version: 0.1.0-alpha.50
 
 @author: Semantyk Team
 @maintainer: Daniel Bakas <daniel@semantyk.com>
@@ -98,6 +98,7 @@ describe("UX", () => {
   test("REQ.F.9d41b — Cada componente DEBE tener un archivo `{nombre}.tsx`", () => {
     const component = /^[a-z0-9]+(-[a-z0-9]+)*\.tsx$/;
     const companion = /^[a-z0-9]+(-[a-z0-9]+)*\.(logic|hook)\.ts$/;
+    const styles = /^[a-z0-9]+(-[a-z0-9]+)*\.styles\.css$/;
 
     for (const ux of listUxModules()) {
       const components = resolve(ux, "components");
@@ -108,6 +109,13 @@ describe("UX", () => {
         if (companion.test(name)) {
           expect(
             existsSync(path.replace(/\.(logic|hook)\.ts$/, ".tsx")),
+            id,
+          ).toBe(true);
+          continue;
+        }
+        if (styles.test(name)) {
+          expect(
+            existsSync(path.replace(/\.styles\.css$/, ".tsx")),
             id,
           ).toBe(true);
           continue;
@@ -141,6 +149,20 @@ describe("UX", () => {
         const name = basename(path);
         if (!name.endsWith(".hook.ts")) continue;
         expect(hook.test(name), relative(workspaceRoot, path)).toBe(true);
+      }
+    }
+  });
+
+  test("REQ.F.7c4d2 — Cada componente PUEDE tener un archivo `{nombre}.styles.css`", () => {
+    const styles = /^[a-z0-9]+(-[a-z0-9]+)*\.styles\.css$/;
+
+    for (const ux of listUxModules()) {
+      const components = resolve(ux, "components");
+      if (!existsSync(components)) continue;
+      for (const path of listFiles(components)) {
+        const name = basename(path);
+        if (!name.endsWith(".styles.css")) continue;
+        expect(styles.test(name), relative(workspaceRoot, path)).toBe(true);
       }
     }
   });

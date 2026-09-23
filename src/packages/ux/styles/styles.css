@@ -1,0 +1,19 @@
+/*–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+# `styles.css`
+@organization: Semantyk
+@project: Ecosystem
+
+@file: This file is the design system style entry for the Semantyk UX package.
+
+@created: 2026-09-23 15:03
+@modified: 2026-09-23 15:03
+
+@since: 0.1.0-alpha.50
+@version: 0.1.0-alpha.50
+
+@author: Semantyk Team
+@maintainer: Daniel Bakas <daniel@semantyk.com>
+@copyright: Semantyk © 2026
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
+
+@import "./colors.css";

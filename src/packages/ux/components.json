@@ -5,7 +5,7 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "styles.css",
+    "css": "styles/styles.css",
     "baseColor": "neutral",
     "cssVariables": true
   },

@@ -1,0 +1,31 @@
+/*–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+# `colors.css`
+@organization: Semantyk
+@project: Ecosystem
+
+@file: This file defines the color primitives for the Semantyk design system.
+
+@created: 2026-09-23 15:03
+@modified: 2026-09-23 15:03
+
+@since: 0.1.0-alpha.50
+@version: 0.1.0-alpha.50
+
+@author: Semantyk Team
+@maintainer: Daniel Bakas <daniel@semantyk.com>
+@copyright: Semantyk © 2026
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
+
+:root {
+  --gray-l: 0.993;
+  --gray-step: 0.046;
+  --gray-c: 0.01;
+  --gray-h: 72;
+
+  --gray-n: 1;
+  --gray: oklch(
+    calc(var(--gray-l) - (var(--gray-n) - 1) * var(--gray-step))
+    var(--gray-c)
+    var(--gray-h)
+  );
+}
