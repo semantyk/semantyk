@@ -6,7 +6,7 @@
 @file: This file defines the color primitives for the Semantyk design system.
 
 @created: 2026-09-23 15:03
-@modified: 2026-09-23 15:03
+@modified: 2026-09-23 15:07
 
 @since: 0.1.0-alpha.50
 @version: 0.1.0-alpha.50
@@ -17,15 +17,54 @@
 –––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
 
 :root {
+  /* Soft — set --hue, use var(--soft) */
+  --soft-l: 0.12;
+  --soft-c: 0.03;
+  --hue: var(--apricot);
+  --soft: oklch(
+    from var(--hue) calc(l + var(--soft-l)) calc(c - var(--soft-c)) h
+  );
+
+  /* Grays — set --gray-n (1…20), use var(--gray) */
   --gray-l: 0.993;
   --gray-step: 0.046;
   --gray-c: 0.01;
   --gray-h: 72;
-
   --gray-n: 1;
   --gray: oklch(
     calc(var(--gray-l) - (var(--gray-n) - 1) * var(--gray-step))
     var(--gray-c)
     var(--gray-h)
   );
+
+  /* Neutrals */
+  --paper: oklch(0.993 0.005 68);
+  --sand: oklch(0.790 0.053 83);
+  --linen: oklch(0.740 0.031 71);
+  --stone: oklch(0.656 0.023 72);
+  --driftwood: oklch(0.507 0.022 67);
+  --charcoal: oklch(0.286 0.013 62);
+  --ink: oklch(0.118 0.014 76);
+
+  /* Rainbow */
+  --wine: oklch(0.471 0.105 14);
+  --crimson: oklch(0.510 0.109 30);
+  --terracotta: oklch(0.569 0.113 41);
+  --rust: oklch(0.602 0.116 52);
+  --clay: oklch(0.669 0.104 68);
+  --apricot: oklch(0.727 0.103 84);
+  --ochre: oklch(0.697 0.124 95);
+  --amber: oklch(0.765 0.142 105);
+  --marigold: oklch(0.758 0.148 113);
+  --olive: oklch(0.652 0.122 120);
+  --sage: oklch(0.612 0.095 129);
+  --moss: oklch(0.549 0.102 137);
+  --fern: oklch(0.518 0.101 143);
+  --cedar: oklch(0.515 0.083 150);
+  --celadon: oklch(0.591 0.081 168);
+  --denim: oklch(0.535 0.059 235);
+  --indigo: oklch(0.445 0.077 268);
+  --mauve: oklch(0.462 0.088 305);
+  --plum: oklch(0.476 0.105 328);
+  --rose: oklch(0.559 0.111 0.4);
 }
