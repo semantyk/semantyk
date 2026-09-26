@@ -1,0 +1,1827 @@
+<!doctype html>
+<html lang="es" data-theme="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <script>
+        (function () {
+            try {
+                if (window.parent !== window) {
+                    document.documentElement.dataset.embedded = 'true';
+                }
+                var stored = sessionStorage.getItem('mandala-theme');
+                if (stored === 'light' || stored === 'dark') {
+                    document.documentElement.dataset.theme = stored;
+                }
+            } catch (e) { }
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Identidad · v0.2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/editor/editor.main.css" crossorigin="" />
+    <link rel="stylesheet" href="v2.css" />
+
+</head>
+
+<body>
+    <header class="page-header">
+        <h1>Identidad</h1>
+        <div class="page-header-tools">
+            <button class="btn btn-icon-only btn-header-tool theme-toggle" type="button" aria-label="Activar modo oscuro">
+                <span class="btn-header-tool-icon theme-icon theme-icon-light" aria-hidden="true"><i class="tabler-icon-host" data-tabler-icon="moon" aria-hidden="true"></i></span>
+                <span class="btn-header-tool-icon theme-icon theme-icon-dark" aria-hidden="true"><i class="tabler-icon-host" data-tabler-icon="sun" aria-hidden="true"></i></span>
+            </button>
+            <button class="btn btn-icon-only btn-header-tool shell-borders-toggle" type="button" aria-pressed="true" aria-label="Ocultar bordes de secciones">
+                <span class="btn-header-tool-icon" aria-hidden="true"><i class="tabler-icon-host" data-tabler-icon="square-rounded" aria-hidden="true"></i></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="divider">01 • GRÁFICA</div>
+
+    <section class="block">
+        <h2>Color</h2>
+        <p class="hint">Paleta y escala de grises.</p>
+
+        <div class="block-subsection">
+            <h3 class="subhead">Paleta de neutros</h3>
+            <p class="subhint">7 tonos japandi boho · paper = gray-1 · ink = gray-20.</p>
+            <div class="palette palette-neutrals" aria-label="Neutros japandi">
+            <div class="swatch-card" style="--c: var(--c-paper)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--paper-d)"></span><span class="name">paper</span><span class="chip" style="--c: var(--paper-l)"></span></div>
+                <div class="hexes"><span>#f7f2eb</span><span>#fffcf9</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-sand)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--sand-d)"></span><span class="name">sand</span><span class="chip" style="--c: var(--sand-l)"></span></div>
+                <div class="hexes"><span>#e4d9c3</span><span>#cbb894</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-linen)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--linen-d)"></span><span class="name">linen</span><span class="chip" style="--c: var(--linen-l)"></span></div>
+                <div class="hexes"><span>#d5ccc0</span><span>#b8a896</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-stone)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--stone-d)"></span><span class="name">stone</span><span class="chip" style="--c: var(--stone-l)"></span></div>
+                <div class="hexes"><span>#b5aaa0</span><span>#9a8f82</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-driftwood)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--driftwood-d)"></span><span class="name">driftwood</span><span class="chip" style="--c: var(--driftwood-l)"></span></div>
+                <div class="hexes"><span>#877c71</span><span>#6e6358</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-charcoal)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--charcoal-d)"></span><span class="name">charcoal</span><span class="chip" style="--c: var(--charcoal-l)"></span></div>
+                <div class="hexes"><span>#4a433c</span><span>#2f2924</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-ink)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--ink-d)"></span><span class="name">ink</span><span class="chip" style="--c: var(--ink-l)"></span></div>
+                <div class="hexes"><span>#171410</span><span>#080502</span></div>
+            </div>
+            </div>
+        </div>
+
+        <div class="color-panels">
+            <div class="color-panel block-subsection">
+                <h3 class="subhead">Paleta de colores</h3>
+                <p class="subhint">20 tonos · arco otoñal.</p>
+                <div class="palette palette-accents" aria-label="Acentos otoñales">
+            <div class="swatch-card" style="--c: var(--c-wine)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--wine-d)"></span><span class="name">wine</span><span class="chip" style="--c: var(--wine-l)"></span></div>
+                <div class="hexes"><span>#b6717a</span><span>#8c3f49</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-crimson)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--crimson-d)"></span><span class="name">crimson</span><span class="chip" style="--c: var(--crimson-l)"></span></div>
+                <div class="hexes"><span>#bd7e74</span><span>#9b4b3f</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-terracotta)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--terracotta-d)"></span><span class="name">terracotta</span><span class="chip" style="--c: var(--terracotta-l)"></span></div>
+                <div class="hexes"><span>#c9917c</span><span>#ae5e40</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-rust)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--rust-d)"></span><span class="name">rust</span><span class="chip" style="--c: var(--rust-l)"></span></div>
+                <div class="hexes"><span>#cd9773</span><span>#b66b39</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-clay)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--clay-d)"></span><span class="name">clay</span><span class="chip" style="--c: var(--clay-l)"></span></div>
+                <div class="hexes"><span>#d2af87</span><span>#bf8849</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-apricot)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--apricot-d)"></span><span class="name">apricot</span><span class="chip" style="--c: var(--apricot-l)"></span></div>
+                <div class="hexes"><span>#d9c395</span><span>#c6a156</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-ochre)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--ochre-d)"></span><span class="name">ochre</span><span class="chip" style="--c: var(--ochre-l)"></span></div>
+                <div class="hexes"><span>#cebb6d</span><span>#b69c33</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-amber)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--amber-d)"></span><span class="name">amber</span><span class="chip" style="--c: var(--amber-l)"></span></div>
+                <div class="hexes"><span>#d0ca7a</span><span>#c0b739</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-marigold)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--marigold-d)"></span><span class="name">marigold</span><span class="chip" style="--c: var(--marigold-l)"></span></div>
+                <div class="hexes"><span>#c7cd78</span><span>#b1ba3a</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-olive)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--olive-d)"></span><span class="name">olive</span><span class="chip" style="--c: var(--olive-l)"></span></div>
+                <div class="hexes"><span>#a8b671</span><span>#879a3b</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-sage)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--sage-d)"></span><span class="name">sage</span><span class="chip" style="--c: var(--sage-l)"></span></div>
+                <div class="hexes"><span>#95a97e</span><span>#728f50</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-moss)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--moss-d)"></span><span class="name">moss</span><span class="chip" style="--c: var(--moss-l)"></span></div>
+                <div class="hexes"><span>#7fa36f</span><span>#547f41</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-fern)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--fern-d)"></span><span class="name">fern</span><span class="chip" style="--c: var(--fern-l)"></span></div>
+                <div class="hexes"><span>#6d9d6c</span><span>#427740</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-cedar)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--cedar-d)"></span><span class="name">cedar</span><span class="chip" style="--c: var(--cedar-l)"></span></div>
+                <div class="hexes"><span>#6e9a78</span><span>#42754e</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-celadon)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--celadon-d)"></span><span class="name">celadon</span><span class="chip" style="--c: var(--celadon-l)"></span></div>
+                <div class="hexes"><span>#73a995</span><span>#488d74</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-denim)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--denim-d)"></span><span class="name">denim</span><span class="chip" style="--c: var(--denim-l)"></span></div>
+                <div class="hexes"><span>#7894a5</span><span>#4a738b</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-indigo)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--indigo-d)"></span><span class="name">indigo</span><span class="chip" style="--c: var(--indigo-l)"></span></div>
+                <div class="hexes"><span>#747f9e</span><span>#41527f</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-mauve)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--mauve-d)"></span><span class="name">mauve</span><span class="chip" style="--c: var(--mauve-l)"></span></div>
+                <div class="hexes"><span>#8d7aa2</span><span>#644b80</span></div>
+            </div>
+            <div class="swatch-card" style="--c: var(--c-plum)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--plum-d)"></span><span class="name">plum</span><span class="chip" style="--c: var(--plum-l)"></span></div>
+                <div class="hexes"><span>#9c769b</span><span>#7c457a</span></div>
+        </div>
+            <div class="swatch-card" style="--c: var(--c-rose)">
+                <div class="swatch"></div>
+                <div class="swatch-meta"><span class="chip" style="--c: var(--rose-d)"></span><span class="name">rose</span><span class="chip" style="--c: var(--rose-l)"></span></div>
+                <div class="hexes"><span>#c28e9f</span><span>#a85671</span></div>
+            </div>
+                </div>
+            </div>
+            <div class="color-panel block-subsection">
+        <h3 class="subhead">Escala de grises</h3>
+                <p class="subhint">20 grados · ambos temas.</p>
+                <div class="palette palette-grays" aria-label="Escala de grises">
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-1)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-1</span></div><div class="hexes"><span>#fffcf9</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-2)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-2</span></div><div class="hexes"><span>#efede9</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-3)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-3</span></div><div class="hexes"><span>#e0ddda</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-4)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-4</span></div><div class="hexes"><span>#d2ceca</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-5)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-5</span></div><div class="hexes"><span>#c3c0bb</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-6)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-6</span></div><div class="hexes"><span>#b5b1ac</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-7)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-7</span></div><div class="hexes"><span>#a7a39e</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-8)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-8</span></div><div class="hexes"><span>#999490</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-9)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-9</span></div><div class="hexes"><span>#8b8781</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-10)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-10</span></div><div class="hexes"><span>#7d7974</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-11)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-11</span></div><div class="hexes"><span>#706b66</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-12)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-12</span></div><div class="hexes"><span>#635e59</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-13)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-13</span></div><div class="hexes"><span>#57524c</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-14)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-14</span></div><div class="hexes"><span>#4a453f</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-15)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-15</span></div><div class="hexes"><span>#3e3933</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-16)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-16</span></div><div class="hexes"><span>#322d27</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-17)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-17</span></div><div class="hexes"><span>#27221c</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-18)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-18</span></div><div class="hexes"><span>#1c1711</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-19)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-19</span></div><div class="hexes"><span>#120d07</span></div></div>
+                    <div class="swatch-card swatch-card-gray" style="--c: var(--gray-20)"><div class="swatch"></div><div class="swatch-meta swatch-meta-single"><span class="name">gray-20</span></div><div class="hexes"><span>#080502</span></div></div>
+        </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block">
+        <h2>Tipografía</h2>
+        <p class="hint">Serif, sans y mono.</p>
+        <div class="type-grid">
+            <div class="type-card serif">
+                <div class="type-name">Libre Baskerville</div>
+                <div class="type-weights" aria-label="Pesos">
+                        <span class="type-w1">Negrita</span>
+                        <span class="type-w1i">Negrita Cursiva</span>
+                        <span class="type-w2">Seminegrita</span>
+                        <span class="type-w2i">Seminegrita Cursiva</span>
+                        <span class="type-w4">Normal</span>
+                        <span class="type-w4i">Normal Cursiva</span>
+                    </div>
+                <div class="type-examples type-examples--2 type-examples--serif">
+                    <div class="type-examples-col">
+                        <div class="type-examples-stack">
+                            <div class="type-row"><span class="type-stag">D1</span><span class="type-head d1">Display 1</span></div>
+                            <div class="type-row"><span class="type-stag">D2</span><span class="type-head d2">Display 2</span></div>
+                    </div>
+                </div>
+                    <div class="type-examples-col">
+                        <div class="type-examples-stack">
+                            <div class="type-row"><span class="type-stag">D3</span><span class="type-head d3">Display 3</span></div>
+                            <div class="type-row"><span class="type-stag">D4</span><span class="type-head d4">Display 4</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="type-card sans">
+                <div class="type-name">Plus Jakarta Sans</div>
+                <div class="type-weights" aria-label="Pesos">
+                        <span class="type-w1">Negrita</span>
+                        <span class="type-w1i">Negrita Cursiva</span>
+                        <span class="type-w2">Seminegrita</span>
+                        <span class="type-w2i">Seminegrita Cursiva</span>
+                        <span class="type-w3">Mediana</span>
+                        <span class="type-w3i">Mediana Cursiva</span>
+                        <span class="type-w4">Normal</span>
+                        <span class="type-w4i">Normal Cursiva</span>
+                        <span class="type-w5">Fina</span>
+                        <span class="type-w5i">Fina Cursiva</span>
+                    </div>
+                <div class="type-examples type-examples--2 type-examples--sans">
+                    <div class="type-examples-col">
+                        <div class="type-examples-stack">
+                        <div class="type-row"><span class="type-stag">H1</span><span class="type-head h1">Encabezado 1</span></div>
+                        <div class="type-row"><span class="type-stag">H2</span><span class="type-head h2">Encabezado 2</span></div>
+                        <div class="type-row"><span class="type-stag">H3</span><span class="type-head h3">Encabezado 3</span></div>
+                        <div class="type-row"><span class="type-stag">H4</span><span class="type-head h4">Encabezado 4</span></div>
+                </div>
+                </div>
+                    <div class="type-examples-col">
+                        <div class="type-examples-stack">
+                        <div class="type-row"><span class="type-stag">XL</span><span class="type-body xl">Extra grande</span></div>
+                        <div class="type-row"><span class="type-stag">LG</span><span class="type-body lg">Grande</span></div>
+                        <div class="type-row"><span class="type-stag">MD</span><span class="type-body md">Normal</span></div>
+                        <div class="type-row"><span class="type-stag">SM</span><span class="type-body sm">Pequeño</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="type-card mono">
+                <div class="type-name">DM Mono</div>
+                <div class="type-weights" aria-label="Pesos">
+                        <span class="type-w3">Mediana</span>
+                        <span class="type-w3i">Mediana Italic</span>
+                        <span class="type-w4">Regular</span>
+                        <span class="type-w4i">Regular Italic</span>
+                        <span class="type-w5">Fina</span>
+                        <span class="type-w5i">Fina Italic</span>
+                    </div>
+                <div class="type-examples type-examples--2 type-examples--mono">
+                    <div class="type-examples-col">
+                        <div class="type-examples-stack">
+                        <div class="type-row"><span class="type-stag">XL</span><span class="type-mono-size xl">Extra grande</span></div>
+                        <div class="type-row"><span class="type-stag">LG</span><span class="type-mono-size lg">Grande</span></div>
+                        <div class="type-row"><span class="type-stag">MD</span><span class="type-mono-size md">Normal</span></div>
+                        <div class="type-row"><span class="type-stag">SM</span><span class="type-mono-size sm">Pequeño</span></div>
+                </div>
+                </div>
+                    <div class="type-examples-col type-examples-code">
+                        <div class="code-host" data-code-lang="javascript" aria-label="Ejemplo de código DM Mono">
+                            <pre class="code-src" hidden>// mandala.js
+class Mandala {
+  constructor(nombre) {
+    this.nombre = nombre;
+  }
+  saludar() {
+    return `Hola, ${this.nombre}`;
+  }
+}
+const app = new Mandala('Mundo');
+console.log(app.saludar());</pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="block">
+        <h2>Forma y espacio</h2>
+        <p class="hint">Squircles y escala r.</p>
+
+        <div class="block-subsection">
+        <h3 class="subhead">Border radius</h3>
+        <p class="subhint">0% → 50%.</p>
+        <div class="radii-wrap">
+            <div class="radii-cell extreme-left">
+                <div class="radii-swatch" style="--r: var(--r-0)"></div>
+                <div class="radii-label">0%</div>
+            </div>
+            <div class="radii-gallery">
+                <div class="radii-gallery-row radii-gallery-row-top">
+            <div class="radii-cell">
+                <div class="radii-swatch" style="--r: var(--r-1)"></div>
+                <div class="radii-label">5%</div>
+            </div>
+            <div class="radii-cell">
+                <div class="radii-swatch" style="--r: var(--r-2)"></div>
+                <div class="radii-label">10%</div>
+            </div>
+            <div class="radii-cell">
+                <div class="radii-swatch" style="--r: var(--r-3)"></div>
+                <div class="radii-label">15%</div>
+            </div>
+            <div class="radii-cell">
+                <div class="radii-swatch" style="--r: var(--r-4)"></div>
+                <div class="radii-label">20%</div>
+            </div>
+            <div class="radii-cell">
+                <div class="radii-swatch" style="--r: var(--r-5)"></div>
+                <div class="radii-label">25%</div>
+            </div>
+            </div>
+                <div class="radii-gallery-row radii-gallery-row-bottom">
+            <div class="radii-cell">
+                <div class="radii-swatch" style="--r: var(--r-6)"></div>
+                <div class="radii-label">30%</div>
+            </div>
+            <div class="radii-cell">
+                <div class="radii-swatch" style="--r: var(--r-7)"></div>
+                <div class="radii-label">35%</div>
+            </div>
+            <div class="radii-cell">
+                <div class="radii-swatch" style="--r: var(--r-8)"></div>
+                <div class="radii-label">40%</div>
+            </div>
+            <div class="radii-cell">
+                <div class="radii-swatch" style="--r: var(--r-9)"></div>
+                <div class="radii-label">45%</div>
+            </div>
+            <div class="radii-cell">
+                <div class="radii-swatch" style="--r: var(--r-10)"></div>
+                <div class="radii-label">50%</div>
+                    </div>
+                </div>
+            </div>
+            <div class="radii-cell extreme-right">
+                <div class="radii-swatch" style="--r: var(--r-11)"></div>
+                <div class="radii-label">circle</div>
+            </div>
+        </div>
+        </div>
+
+        <div class="block-subsection">
+        <h3 class="subhead">Buttons</h3>
+        <p class="subhint">ΔE Lab · apricot · gray-12 · olive · terracotta · clay · celadon.</p>
+        <div class="buttons-wrap">
+            <div class="buttons-color-states">
+                <div class="buttons-gallery">
+                    <div class="buttons-colors">
+                    <div class="buttons-row" role="group" aria-label="Botones sólidos">
+                        <div class="buttons-row-group">
+                            <button class="btn btn-primary" type="button">Primario</button>
+                            <button class="btn btn-secondary" type="button">Secundario</button>
+                            <button class="btn btn-success" type="button">Éxito</button>
+                            <button class="btn btn-danger" type="button">Peligro</button>
+                            <button class="btn btn-warning" type="button">Advertencia</button>
+                            <button class="btn btn-info" type="button">Info</button>
+                        </div>
+                        <div class="buttons-row-group">
+                            <button class="btn btn-light" type="button">Claro</button>
+                            <button class="btn btn-dark" type="button">Oscuro</button>
+                        </div>
+                        <div class="buttons-row-group">
+                            <button class="btn btn-secondary" type="button" disabled>Desactivado</button>
+                        </div>
+                    </div>
+                    <div class="buttons-row" role="group" aria-label="Botones outline">
+                        <div class="buttons-row-group">
+                            <button class="btn btn-outline-primary" type="button">Primario</button>
+                            <button class="btn btn-outline-secondary" type="button">Secundario</button>
+                            <button class="btn btn-outline-success" type="button">Éxito</button>
+                            <button class="btn btn-outline-danger" type="button">Peligro</button>
+                            <button class="btn btn-outline-warning" type="button">Advertencia</button>
+                            <button class="btn btn-outline-info" type="button">Info</button>
+                        </div>
+                        <div class="buttons-row-group">
+                            <button class="btn btn-outline-light" type="button">Claro</button>
+                            <button class="btn btn-outline-dark" type="button">Oscuro</button>
+                        </div>
+                        <div class="buttons-row-group">
+                            <button class="btn btn-outline-secondary" type="button" disabled>Desactivado</button>
+                        </div>
+                    </div>
+                    </div>
+                    <div class="buttons-lower">
+                        <div class="buttons-states">
+                    <div class="buttons-states-grid">
+                        <div class="buttons-state-cell">
+                            <div class="buttons-state-stack">
+                                <button class="btn btn-icon-only btn-icon-squircle btn-apricot" type="button" aria-label="Default"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                                <button class="btn btn-icon-only btn-icon-squircle btn-outline-apricot" type="button" aria-label="Default outline"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                            </div>
+                            <span class="stag">Default</span>
+                        </div>
+                        <div class="buttons-state-cell">
+                            <div class="buttons-state-stack">
+                                <button class="btn btn-icon-only btn-icon-squircle btn-apricot" type="button" data-state="hover" aria-label="Hover"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                                <button class="btn btn-icon-only btn-icon-squircle btn-outline-apricot" type="button" data-state="hover" aria-label="Hover outline"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                            </div>
+                            <span class="stag">Hover</span>
+                        </div>
+                        <div class="buttons-state-cell">
+                            <div class="buttons-state-stack">
+                                <button class="btn btn-icon-only btn-icon-squircle btn-apricot" type="button" data-state="pressed" aria-label="Pressed deselected"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                                <button class="btn btn-icon-only btn-icon-squircle btn-outline-apricot" type="button" data-state="pressed" aria-label="Pressed deselected outline"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                            </div>
+                            <span class="stag">Pressed<br>(deselected)</span>
+                        </div>
+                        <div class="buttons-state-cell">
+                            <div class="buttons-state-stack">
+                                <button class="btn btn-icon-only btn-icon-squircle btn-apricot" type="button" data-state="selected-pressed" aria-pressed="true" aria-label="Pressed selected"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                                <button class="btn btn-icon-only btn-icon-squircle btn-outline-apricot" type="button" data-state="selected-pressed" aria-pressed="true" aria-label="Pressed selected outline"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                            </div>
+                            <span class="stag">Pressed<br>(selected)</span>
+                        </div>
+                        <div class="buttons-state-cell">
+                            <div class="buttons-state-stack">
+                                <button class="btn btn-icon-only btn-icon-squircle btn-apricot" type="button" data-state="selected-hover" aria-pressed="true" aria-label="Selected hover"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                                <button class="btn btn-icon-only btn-icon-squircle btn-outline-apricot" type="button" data-state="selected-hover" aria-pressed="true" aria-label="Selected hover outline"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                            </div>
+                            <span class="stag">Selected<br>Hover</span>
+                        </div>
+                        <div class="buttons-state-cell">
+                            <div class="buttons-state-stack">
+                                <button class="btn btn-icon-only btn-icon-squircle btn-apricot" type="button" data-state="selected" aria-pressed="true" aria-label="Selected"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                                <button class="btn btn-icon-only btn-icon-squircle btn-outline-apricot" type="button" data-state="selected" aria-pressed="true" aria-label="Selected outline"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                            </div>
+                            <span class="stag">Selected</span>
+                        </div>
+                        <div class="buttons-state-cell">
+                            <div class="buttons-state-stack">
+                                <button class="btn btn-icon-only btn-icon-squircle btn-apricot" type="button" disabled aria-label="Disabled"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                                <button class="btn btn-icon-only btn-icon-squircle btn-outline-apricot" type="button" disabled aria-label="Disabled outline"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                            </div>
+                            <span class="stag">Disabled</span>
+                        </div>
+                    </div>
+                        </div>
+                        <div class="buttons-sizes">
+                            <div class="buttons-variant-cell">
+                                <button class="btn btn-sm btn-icon-only btn-icon-squircle btn-apricot" type="button" aria-label="SM"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                                <span class="buttons-variant-label">SM</span>
+                            </div>
+                            <div class="buttons-variant-cell">
+                                <button class="btn btn-icon-only btn-icon-squircle btn-apricot" type="button" aria-label="MD"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                                <span class="buttons-variant-label">MD</span>
+                            </div>
+                            <div class="buttons-variant-cell">
+                                <button class="btn btn-lg btn-icon-only btn-icon-squircle btn-apricot" type="button" aria-label="LG"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                                <span class="buttons-variant-label">LG</span>
+                            </div>
+                        </div>
+                        <div class="buttons-shapes">
+                            <div class="buttons-shapes-row">
+                                <div class="buttons-variant-cell">
+                                    <button class="btn btn-icon-only btn-icon-round btn-apricot" type="button" aria-label="Circle"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                                    <span class="buttons-variant-label">Circle</span>
+                                </div>
+                                <div class="buttons-variant-cell">
+                                    <button class="btn btn-icon-pill btn-apricot" type="button" aria-label="Pill"><i class="tabler-icon-host" data-tabler-icon="seedling" data-tabler-filled aria-hidden="true"></i></button>
+                                    <span class="buttons-variant-label">Pill</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider">02 • EJEMPLO</div>
+
+    <section class="dashboard">
+        <div class="demo-hero">
+            <div class="demo-hero-main">
+                <p class="eyebrow">Observatorio estatal · Oaxaca</p>
+                <div class="title-stack title-stack-spaced">
+                    <h2>Monitoreo ambiental</h2>
+                    <p class="lede">Red de 312 estaciones en la costa, sierra y valle de Oaxaca — calidad del aire, agua y biodiversidad con validación comunitaria.</p>
+                </div>
+                <div class="dash-status-row">
+                    <span class="badge badge-live badge-dot">Red activa</span>
+                    <span class="badge badge-neutral">Actualizado hace 2 min</span>
+                    <span class="badge badge-info">Índice verde · Jun 2026</span>
+                </div>
+            </div>
+            <div class="avatar" aria-hidden="true">EA</div>
+        </div>
+
+        <div class="dashboard-kpis">
+            <div class="stat stat-kpi">
+                <div class="stat-kpi-top">
+                    <span class="stat-icon" style="--c: var(--c-denim)"><i class="tabler-icon-host" data-tabler-icon="wind" aria-hidden="true"></i></span>
+                    <span class="badge badge-down">−8%</span>
+                </div>
+                <div class="stat-kpi-metrics">
+                    <div class="value">42.8</div>
+                    <div class="label">PM2.5 µg/m³ · promedio</div>
+                </div>
+            </div>
+            <div class="stat stat-kpi">
+                <div class="stat-kpi-top">
+                    <span class="stat-icon" style="--c: var(--c-celadon)"><i class="tabler-icon-host" data-tabler-icon="droplet" aria-hidden="true"></i></span>
+                    <span class="badge badge-up">+4.2%</span>
+                </div>
+                <div class="stat-kpi-metrics">
+                    <div class="value">78%</div>
+                    <div class="label">Calidad del agua</div>
+                </div>
+            </div>
+            <div class="stat stat-kpi">
+                <div class="stat-kpi-top">
+                    <span class="stat-icon" style="--c: var(--c-sage)"><i class="tabler-icon-host" data-tabler-icon="antenna" aria-hidden="true"></i></span>
+                    <span class="badge badge-up">+12</span>
+                </div>
+                <div class="stat-kpi-metrics">
+                    <div class="value">310</div>
+                    <div class="label">Sensores en línea · de 312</div>
+                </div>
+            </div>
+            <div class="stat stat-kpi">
+                <div class="stat-kpi-top">
+                    <span class="stat-icon" style="--c: var(--c-clay)"><i class="tabler-icon-host" data-tabler-icon="cloud-fog" aria-hidden="true"></i></span>
+                    <span class="badge badge-down">−18%</span>
+                </div>
+                <div class="stat-kpi-metrics">
+                    <div class="value">1.2k</div>
+                    <div class="label">t CO₂ eq · mes</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-body">
+        <div class="dashboard-toolbar">
+            <div class="dash-toolbar-left">
+                <button class="btn btn-sm btn-outline-secondary" type="button">24 h</button>
+                <button class="btn btn-sm btn-outline-secondary is-selected" type="button" aria-pressed="true">7 días</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" aria-pressed="false">30 días</button>
+                <button class="btn btn-sm btn-outline-secondary" type="button" aria-pressed="false">Temporada seca</button>
+            </div>
+            <div class="dash-toolbar-right">
+                <button class="btn btn-sm btn-outline-dark js-outline-neutral btn-icon" type="button"><i class="tabler-icon-host" data-tabler-icon="download" aria-hidden="true"></i> Exportar</button>
+                <button class="btn btn-sm btn-primary btn-icon" type="button"><i class="tabler-icon-host" data-tabler-icon="plus" aria-hidden="true"></i> Nuevo sensor</button>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+                    <article class="dash-card dash-span-8">
+                        <div class="dash-card-head">
+                            <div class="dash-card-head-main title-stack">
+                                <h4 class="subhead">Índices ambientales</h4>
+                                <p class="subhint">Promedio semanal · Oaxaca · aire, agua y suelo</p>
+                            </div>
+                            <span class="badge badge-up">Tendencia estable</span>
+                        </div>
+                        <div class="dash-chart">
+                            <div class="dash-chart-bars">
+                                <div class="dash-chart-bar"><div class="bar-stack" style="--h: 48%"><div class="bar-fill" style="--seg: 45%; --c: var(--c-denim)"></div><div class="bar-fill" style="--seg: 33%; --c: var(--c-celadon)"></div><div class="bar-fill" style="--seg: 22%; --c: var(--c-olive)"></div></div><span>L</span></div>
+                                <div class="dash-chart-bar"><div class="bar-stack" style="--h: 55%"><div class="bar-fill" style="--seg: 46%; --c: var(--c-denim)"></div><div class="bar-fill" style="--seg: 32%; --c: var(--c-celadon)"></div><div class="bar-fill" style="--seg: 22%; --c: var(--c-olive)"></div></div><span>M</span></div>
+                                <div class="dash-chart-bar"><div class="bar-stack" style="--h: 52%"><div class="bar-fill" style="--seg: 45%; --c: var(--c-denim)"></div><div class="bar-fill" style="--seg: 33%; --c: var(--c-celadon)"></div><div class="bar-fill" style="--seg: 22%; --c: var(--c-olive)"></div></div><span>X</span></div>
+                                <div class="dash-chart-bar"><div class="bar-stack" style="--h: 68%"><div class="bar-fill" style="--seg: 44%; --c: var(--c-denim)"></div><div class="bar-fill" style="--seg: 34%; --c: var(--c-celadon)"></div><div class="bar-fill" style="--seg: 22%; --c: var(--c-olive)"></div></div><span>J</span></div>
+                                <div class="dash-chart-bar"><div class="bar-stack" style="--h: 62%"><div class="bar-fill" style="--seg: 45%; --c: var(--c-denim)"></div><div class="bar-fill" style="--seg: 33%; --c: var(--c-celadon)"></div><div class="bar-fill" style="--seg: 22%; --c: var(--c-olive)"></div></div><span>V</span></div>
+                                <div class="dash-chart-bar"><div class="bar-stack" style="--h: 74%"><div class="bar-fill" style="--seg: 43%; --c: var(--c-denim)"></div><div class="bar-fill" style="--seg: 35%; --c: var(--c-celadon)"></div><div class="bar-fill" style="--seg: 22%; --c: var(--c-olive)"></div></div><span>S</span></div>
+                                <div class="dash-chart-bar"><div class="bar-stack" style="--h: 71%"><div class="bar-fill" style="--seg: 44%; --c: var(--c-denim)"></div><div class="bar-fill" style="--seg: 34%; --c: var(--c-celadon)"></div><div class="bar-fill" style="--seg: 22%; --c: var(--c-olive)"></div></div><span>D</span></div>
+                            </div>
+                            <div class="dash-chart-legend">
+                                <span><i style="--c: var(--c-denim)"></i> Calidad del aire</span>
+                                <span><i style="--c: var(--c-celadon)"></i> Calidad del agua</span>
+                                <span><i style="--c: var(--c-olive)"></i> Salud del suelo</span>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="dash-card dash-span-4">
+                        <div class="dash-card-head">
+                            <div class="dash-card-head-main title-stack">
+                                <h4 class="subhead">Fuentes de datos</h4>
+                                <p class="subhint">Contribución al observatorio</p>
+                            </div>
+                        </div>
+                        <div class="dash-donut-wrap">
+                            <div class="dash-donut"><span class="dash-donut-center"><span class="dash-donut-center-val">4</span><span class="dash-donut-center-label">tipos</span></span></div>
+                            <div class="dash-donut-meta">
+                                <div class="dash-legend-list">
+                                    <div class="dash-legend-item"><span class="name"><span class="sw" style="--c: var(--c-sage)"></span> Estaciones fijas</span><strong>38%</strong></div>
+                                    <div class="dash-legend-item"><span class="name"><span class="sw" style="--c: var(--c-denim)"></span> Satélite</span><strong>27%</strong></div>
+                                    <div class="dash-legend-item"><span class="name"><span class="sw" style="--c: var(--c-celadon)"></span> IoT comunitario</span><strong>22%</strong></div>
+                                    <div class="dash-legend-item"><span class="name"><span class="sw" style="--c: var(--c-clay)"></span> Muestreo manual</span><strong>13%</strong></div>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="dash-card dash-span-5">
+                        <div class="dash-card-head">
+                            <div class="dash-card-head-main title-stack">
+                                <h4 class="subhead">Red de estaciones</h4>
+                                <p class="subhint">Oaxaca · 312 nodos por ecosistema</p>
+                            </div>
+                            <span class="badge badge-warn">2 sin señal</span>
+                        </div>
+                        <div class="dash-map" aria-label="Mapa de Oaxaca con estaciones de monitoreo ambiental">
+                            <div id="dash-stations-map" class="dash-map-canvas"></div>
+                        </div>
+                        <div class="dash-map-stats">
+                            <div class="dash-map-stat title-stack" style="--c: var(--c-sage)"><strong>98</strong><span>Costera</span></div>
+                            <div class="dash-map-stat title-stack" style="--c: var(--c-clay)"><strong>84</strong><span>Sierra</span></div>
+                            <div class="dash-map-stat title-stack" style="--c: var(--c-celadon)"><strong>46</strong><span>Humedales</span></div>
+                            <div class="dash-map-stat title-stack" style="--c: var(--c-indigo)"><strong>84</strong><span>Urbano</span></div>
+                        </div>
+                    </article>
+
+                    <article class="dash-card dash-span-7">
+                        <div class="dash-card-head">
+                            <div class="dash-card-head-main title-stack">
+                                <h4 class="subhead">Mediciones recientes</h4>
+                                <p class="subhint">Últimas lecturas validadas por la red</p>
+                            </div>
+                            <button class="btn btn-sm btn-outline-dark js-outline-neutral" type="button">Ver historial</button>
+                        </div>
+                        <div class="dash-table-wrap">
+                            <table class="dash-table">
+                                <thead>
+                                    <tr>
+                                        <th>Estación</th>
+                                        <th>Parámetro</th>
+                                        <th>Valor</th>
+                                        <th>Estado</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><div class="dash-table-station title-stack"><span class="dash-table-name">EST-042 · Bahía</span><span class="dash-table-meta">Puerto Escondido</span></div></td>
+                                        <td>Salinidad</td>
+                                        <td>34.2 PSU</td>
+                                        <td><span class="badge badge-live badge-dot">Normal</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="dash-table-station title-stack"><span class="dash-table-name">EST-118 · Valle</span><span class="dash-table-meta">Oaxaca central</span></div></td>
+                                        <td>PM2.5</td>
+                                        <td>52 µg/m³</td>
+                                        <td><span class="badge badge-warn">Alerta</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="dash-table-station title-stack"><span class="dash-table-name">EST-205 · Río</span><span class="dash-table-meta">Cuenca Copalita</span></div></td>
+                                        <td>pH</td>
+                                        <td>7.4</td>
+                                        <td><span class="badge badge-live badge-dot">Normal</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="dash-table-station title-stack"><span class="dash-table-name">EST-091 · Bosque</span><span class="dash-table-meta">Sierra Sur</span></div></td>
+                                        <td>CO₂</td>
+                                        <td>412 ppm</td>
+                                        <td><span class="badge badge-info">Monitoreo</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="dash-table-station title-stack"><span class="dash-table-name">EST-156 · Pluviómetro</span><span class="dash-table-meta">Sierra Norte</span></div></td>
+                                        <td>Precipitación</td>
+                                        <td>12.4 mm</td>
+                                        <td><span class="badge badge-live badge-dot">Normal</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td><div class="dash-table-station title-stack"><span class="dash-table-name">EST-077 · Laguna</span><span class="dash-table-meta">Chacahua</span></div></td>
+                                        <td>Turbidez</td>
+                                        <td>18 NTU</td>
+                                        <td><span class="badge badge-info">Monitoreo</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                    <article class="dash-card dash-span-4">
+                        <div class="dash-card-head">
+                            <div class="dash-card-head-main title-stack">
+                                <h4 class="subhead">Actividad reciente</h4>
+                                <p class="subhint">Equipo y automatizaciones</p>
+                            </div>
+                        </div>
+                        <div class="dash-activity">
+                            <div class="dash-activity-item">
+                                <span class="dash-activity-icon" style="--c: var(--c-sage)"><i class="tabler-icon-host" data-tabler-icon="cpu" aria-hidden="true"></i></span>
+                                <div class="dash-activity-body">
+                                    <p><strong>EST-091</strong> actualizó firmware v2.4 — telemetría restablecida.</p>
+                                    <time>hace 8 min</time>
+                                </div>
+                            </div>
+                            <div class="dash-activity-item">
+                                <span class="dash-activity-icon" style="--c: var(--c-denim)"><i class="tabler-icon-host" data-tabler-icon="satellite" aria-hidden="true"></i></span>
+                                <div class="dash-activity-body">
+                                    <p><strong>Paso Sentinel-2</strong> actualizó índice NDVI en 4 cuencas.</p>
+                                    <time>hace 34 min</time>
+                                </div>
+                            </div>
+                            <div class="dash-activity-item">
+                                <span class="dash-activity-icon" style="--c: var(--c-sage)"><i class="tabler-icon-host" data-tabler-icon="users" aria-hidden="true"></i></span>
+                                <div class="dash-activity-body">
+                                    <p><strong>Brigada comunitaria</strong> cargó 23 muestras de calidad del agua.</p>
+                                    <time>hace 1 h</time>
+                                </div>
+                            </div>
+                            <div class="dash-activity-item">
+                                <span class="dash-activity-icon" style="--c: var(--c-celadon)"><i class="tabler-icon-host" data-tabler-icon="filter" aria-hidden="true"></i></span>
+                                <div class="dash-activity-body">
+                                    <p><strong>EST-077</strong> descartó 3 lecturas atípicas de turbidez tras validación.</p>
+                                    <time>hace 2 h</time>
+                                </div>
+                            </div>
+                            <div class="dash-activity-item">
+                                <span class="dash-activity-icon" style="--c: var(--c-plum)"><i class="tabler-icon-host" data-tabler-icon="file-analytics" aria-hidden="true"></i></span>
+                                <div class="dash-activity-body">
+                                    <p><strong>Informe semanal</strong> generado y enviado al equipo regional.</p>
+                                    <time>hace 3 h</time>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="dash-card dash-span-4">
+                        <div class="dash-card-head">
+                            <div class="dash-card-head-main title-stack">
+                                <h4 class="subhead">Salud de la red</h4>
+                                <p class="subhint">Disponibilidad y calidad de datos</p>
+                            </div>
+                        </div>
+                        <div class="dash-metrics">
+                            <div class="dash-metric">
+                                <div class="dash-metric-head"><span>Cobertura territorial</span><strong>92%</strong></div>
+                                <div class="dash-progress"><div class="dash-progress-bar" style="--w: 92%; --c: var(--c-sage)"></div></div>
+                            </div>
+                            <div class="dash-metric">
+                                <div class="dash-metric-head"><span>Sensores calibrados</span><strong>87%</strong></div>
+                                <div class="dash-progress"><div class="dash-progress-bar" style="--w: 87%; --c: var(--c-celadon)"></div></div>
+                            </div>
+                            <div class="dash-metric">
+                                <div class="dash-metric-head"><span>Datos en tiempo real</span><strong>99%</strong></div>
+                                <div class="dash-progress"><div class="dash-progress-bar" style="--w: 99%; --c: var(--c-denim)"></div></div>
+                            </div>
+                            <div class="dash-metric">
+                                <div class="dash-metric-head"><span>Metadatos conformes</span><strong>89%</strong></div>
+                                <div class="dash-progress"><div class="dash-progress-bar" style="--w: 89%; --c: var(--c-indigo)"></div></div>
+                            </div>
+                            <div class="dash-metric">
+                                <div class="dash-metric-head"><span>Latencia API &lt; 200 ms</span><strong>94%</strong></div>
+                                <div class="dash-progress"><div class="dash-progress-bar" style="--w: 94%; --c: var(--c-olive)"></div></div>
+                            </div>
+                            <div class="dash-metric">
+                                <div class="dash-metric-head"><span>Alertas resueltas · 7 d</span><strong>81%</strong></div>
+                                <div class="dash-progress"><div class="dash-progress-bar" style="--w: 81%; --c: var(--c-clay)"></div></div>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="dash-card dash-span-4">
+                        <div class="dash-card-head">
+                            <div class="dash-card-head-main title-stack">
+                                <h4 class="subhead">Alertas ambientales</h4>
+                                <p class="subhint">Requieren seguimiento</p>
+                            </div>
+                            <span class="badge badge-warn">3 abiertas</span>
+                        </div>
+                        <div class="dash-alerts">
+                            <div class="dash-alert">
+            <div>
+                                    <p>PM2.5 por encima de 50 µg/m³ en zona urbana · EST-118.</p>
+                                    <div class="dash-alert-actions">
+                                        <button class="btn btn-sm btn-primary" type="button">Notificar</button>
+                                        <button class="btn btn-sm btn-outline-dark js-outline-neutral" type="button">Detalle</button>
+            </div>
+        </div>
+        </div>
+                            <div class="dash-alert">
+                                <div>
+                                    <p>Sensores <em>EST-033</em> (Huatulco) y <em>EST-048</em> (Pinotepa) sin señal — revisión de campo pendiente.</p>
+                                    <div class="dash-alert-actions">
+                                        <button class="btn btn-sm btn-outline-dark js-outline-neutral" type="button">Asignar técnico</button>
+        </div>
+                </div>
+                </div>
+                            <div class="dash-alert">
+                                <div>
+                                    <p>Nitrógeno elevado en humedal Copalita · <em>EST-071</em> — muestreo pendiente.</p>
+                                    <div class="dash-alert-actions">
+                                        <button class="btn btn-sm btn-outline-dark js-outline-neutral" type="button">Programar visita</button>
+                </div>
+                </div>
+            </div>
+                </div>
+                    </article>
+
+                    <article class="dash-card dash-span-12">
+                        <div class="dash-card-head">
+                            <div class="dash-card-head-main title-stack">
+                                <h4 class="subhead">Consulta SPARQL · estaciones con calidad del agua baja</h4>
+                                <p class="subhint">Ejemplo sobre el grafo ambiental · ontología env:MonitoringStation</p>
+            </div>
+                            <div class="chip-row">
+                                <span class="tag-chip" style="--c: var(--c-celadon)">env:waterQuality</span>
+                                <span class="tag-chip" style="--c: var(--c-denim)">geo:Feature</span>
+                </div>
+                        </div>
+                        <div class="code-host code-host--specimen" data-code-lang="sparql" aria-label="Consulta SPARQL de ejemplo">
+                            <pre class="code-src" hidden>SELECT ?estacion ?cuenca ?ph ?timestamp
+WHERE {
+  ?estacion a env:MonitoringStation ;
+            env:measures env:WaterQuality ;
+            env:locatedIn ?cuenca ;
+            env:latestReading ?lectura .
+  ?lectura env:parameter env:pH ;
+           env:value ?ph ;
+           env:timestamp ?timestamp .
+  FILTER(?ph &lt; 6.5 || ?ph &gt; 8.5)
+}
+ORDER BY DESC(?timestamp)
+LIMIT 25</pre>
+                        </div>
+                        <div class="dash-sparql-foot">
+                            <span><strong>18</strong> resultados</span>
+                            <span><strong>142 ms</strong> ejecución</span>
+                            <span>endpoint · observatorio/sparql</span>
+                        </div>
+                    </article>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs/loader.js" crossorigin=""></script>
+    <script>
+        const TABLER_ICONS_CDN = 'https://cdn.jsdelivr.net/npm/@tabler/icons@3.34.0/icons';
+        const tablerSvgCache = new Map();
+
+        function tablerIconSelectedContext(ctx) {
+            const state = ctx.getAttribute('data-state');
+            if (state === 'pressed') return false;
+            if (state === 'selected-pressed' || state === 'selected' || state === 'selected-hover') return true;
+            return ctx.classList.contains('is-selected') || ctx.getAttribute('aria-pressed') === 'true';
+        }
+
+        function tablerIconPressingContext(ctx) {
+            const state = ctx.getAttribute('data-state');
+            if (state === 'pressed' || state === 'selected-pressed') return true;
+            return ctx.classList.contains('is-pressing') || ctx.matches(':active');
+        }
+
+        function tablerIconFilledContext(el) {
+            const ctx = el.closest('button, .btn');
+            if (!ctx) return false;
+            const selected = tablerIconSelectedContext(ctx);
+            const pressing = tablerIconPressingContext(ctx);
+            if (pressing) return !selected;
+            return selected;
+        }
+
+        function resolveTablerSvgText(name, wantFilled) {
+            if (wantFilled) {
+                const filled = tablerSvgCache.get(`filled/${name}`);
+                if (filled) return filled;
+            }
+            return tablerSvgCache.get(`outline/${name}`) || null;
+        }
+
+        function applyTablerSvg(el, svgText) {
+            if (!svgText) return;
+            el.innerHTML = svgText;
+            const svg = el.querySelector('svg');
+            if (!svg) return;
+            svg.classList.add('tabler-icon');
+            svg.setAttribute('aria-hidden', 'true');
+        }
+
+        async function fetchTablerSvg(variant, name) {
+            const key = `${variant}/${name}`;
+            if (tablerSvgCache.has(key)) return tablerSvgCache.get(key);
+            const res = await fetch(`${TABLER_ICONS_CDN}/${variant}/${name}.svg`);
+            if (!res.ok) {
+                tablerSvgCache.set(key, null);
+                return null;
+            }
+            const text = await res.text();
+            tablerSvgCache.set(key, text);
+            return text;
+        }
+
+        function renderTablerIconSync(el) {
+            const name = el.dataset.tablerIcon;
+            if (!name) return false;
+            const wantFilled = el.hasAttribute('data-tabler-filled') && tablerIconFilledContext(el);
+            const svgText = resolveTablerSvgText(name, wantFilled);
+            if (!svgText) return false;
+            applyTablerSvg(el, svgText);
+            return true;
+        }
+
+        async function renderTablerIcon(el) {
+            const name = el.dataset.tablerIcon;
+            if (!name) return;
+            const wantFilled = el.hasAttribute('data-tabler-filled') && tablerIconFilledContext(el);
+            const cached = resolveTablerSvgText(name, wantFilled);
+            if (cached) {
+                applyTablerSvg(el, cached);
+                return;
+            }
+            const renderSeq = (el._tablerRenderSeq || 0) + 1;
+            el._tablerRenderSeq = renderSeq;
+            let svgText = wantFilled ? await fetchTablerSvg('filled', name) : null;
+            if (el._tablerRenderSeq !== renderSeq) return;
+            if (!svgText) svgText = await fetchTablerSvg('outline', name);
+            if (el._tablerRenderSeq !== renderSeq) return;
+            if (!svgText) return;
+            applyTablerSvg(el, svgText);
+        }
+
+        function syncTablerIcons(root = document) {
+            const hosts = root.matches?.('[data-tabler-icon]')
+                ? [root]
+                : [...root.querySelectorAll('[data-tabler-icon]')];
+            hosts.forEach((el) => { renderTablerIcon(el); });
+        }
+
+        function initTablerPressSync(root = document) {
+            root.querySelectorAll('button, .btn').forEach((btn) => {
+                if (btn.dataset.tablerPressInit === 'true') return;
+                if (btn.classList.contains('btn-header-tool')) return;
+                if (!btn.querySelector('[data-tabler-filled]')) return;
+                btn.dataset.tablerPressInit = 'true';
+                btn.addEventListener('pointerdown', (e) => {
+                    if (e.button !== 0) return;
+                    btn.classList.add('is-pressing');
+                    btn.querySelectorAll('[data-tabler-icon]').forEach((el) => renderTablerIconSync(el));
+                });
+                const endPress = () => {
+                    btn.classList.remove('is-pressing');
+                    requestAnimationFrame(() => syncTablerIcons(btn));
+                };
+                btn.addEventListener('pointerup', endPress);
+                btn.addEventListener('pointercancel', endPress);
+            });
+        }
+
+        async function preloadTablerIcon(name) {
+            await fetchTablerSvg('outline', name);
+            await fetchTablerSvg('filled', name);
+        }
+
+        function initHeaderTools() {
+            document.querySelector('.theme-toggle')?.addEventListener('click', toggleTheme);
+            document.querySelector('.shell-borders-toggle')?.addEventListener('click', toggleShellBorders);
+        }
+
+        function initButtonToggle(btn) {
+            if (btn.dataset.selectionInit === 'true') return;
+            btn.dataset.selectionInit = 'true';
+            btn.setAttribute('aria-pressed', 'false');
+            btn.addEventListener('click', () => {
+                const isSelected = btn.classList.contains('is-selected');
+                btn.classList.toggle('is-selected', !isSelected);
+                btn.setAttribute('aria-pressed', String(!isSelected));
+                syncTablerIcons(btn);
+            });
+        }
+
+        function initButtonColorSelection() {
+            document.querySelectorAll('.buttons-colors .btn:not([disabled]), .buttons-shapes .btn:not([disabled]), .buttons-sizes .btn:not([disabled])').forEach(initButtonToggle);
+        }
+
+        function initDashboardFilterGroup(container) {
+            const buttons = [...container.querySelectorAll('.btn')];
+            if (!buttons.length) return;
+
+            buttons.forEach((btn) => {
+                if (btn.dataset.filterInit === 'true') return;
+                btn.dataset.filterInit = 'true';
+                if (!btn.hasAttribute('aria-pressed')) {
+                    btn.setAttribute('aria-pressed', btn.classList.contains('is-selected') ? 'true' : 'false');
+                }
+                btn.addEventListener('click', () => {
+                    buttons.forEach((item) => {
+                        item.classList.remove('is-selected');
+                        item.setAttribute('aria-pressed', 'false');
+                    });
+                    btn.classList.add('is-selected');
+                    btn.setAttribute('aria-pressed', 'true');
+                    syncTablerIcons(container);
+                });
+            });
+        }
+
+        function initDashboardButtons() {
+            document.querySelectorAll('.dash-toolbar-left').forEach(initDashboardFilterGroup);
+        }
+
+        const MONACO_VS = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs';
+        const MONACO_DEFAULT_LINE_HEIGHT = 20;
+        let monacoReady = false;
+
+        function cssVarHex(varName, prop = 'color') {
+            const probe = document.createElement('span');
+            probe.style.setProperty(prop, `var(${varName})`);
+            probe.style.display = 'none';
+            document.documentElement.appendChild(probe);
+            const computed = getComputedStyle(probe)[prop];
+            document.documentElement.removeChild(probe);
+            const parts = computed.match(/\d+/g);
+            if (!parts || computed === 'transparent') {
+                return '000000';
+            }
+            return parts.slice(0, 3).map((n) => (+n).toString(16).padStart(2, '0')).join('');
+        }
+
+        function getCodeFontSize() {
+            return parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--type-md')) || 15;
+        }
+
+        function getMonacoTheme() {
+            return document.documentElement.dataset.theme === 'dark' ? 'mandala-dark' : 'mandala-light';
+        }
+
+        function monacoBaseOptions() {
+            return {
+                readOnly: true,
+                theme: getMonacoTheme(),
+                minimap: { enabled: false },
+                scrollBeyondLastLine: false,
+                overviewRulerLanes: 0,
+                hideCursorInOverviewRuler: true,
+                overviewRulerBorder: false,
+            };
+        }
+
+        function buildMandalaThemeRules() {
+            const fg = cssVarHex('--code-fg');
+            const kw = cssVarHex('--code-keyword');
+            const def = cssVarHex('--code-def');
+            const str = cssVarHex('--code-string');
+            const num = cssVarHex('--code-number');
+            const com = cssVarHex('--code-comment');
+            const op = cssVarHex('--code-operator');
+            const pun = cssVarHex('--code-punctuation');
+            const varc = cssVarHex('--code-variable');
+            const builtin = cssVarHex('--code-builtin');
+            const meta = cssVarHex('--code-meta');
+
+            return [
+                { token: '', foreground: fg },
+                { token: 'source', foreground: fg },
+                { token: 'white', foreground: fg },
+                { token: 'comment', foreground: com },
+                { token: 'comment.line', foreground: com },
+                { token: 'comment.block', foreground: com },
+                { token: 'keyword', foreground: kw },
+                { token: 'keyword.control', foreground: kw },
+                { token: 'keyword.control.flow', foreground: kw },
+                { token: 'keyword.operator', foreground: op },
+                { token: 'storage', foreground: def },
+                { token: 'storage.type', foreground: def },
+                { token: 'storage.modifier', foreground: kw },
+                { token: 'type', foreground: def },
+                { token: 'type.identifier', foreground: def },
+                { token: 'entity.name.type', foreground: def },
+                { token: 'entity.name.class', foreground: def },
+                { token: 'string', foreground: str },
+                { token: 'string.escape', foreground: str },
+                { token: 'string.regexp', foreground: str },
+                { token: 'string.uri', foreground: str },
+                { token: 'number', foreground: num },
+                { token: 'number.float', foreground: num },
+                { token: 'constant', foreground: num },
+                { token: 'constant.language', foreground: num },
+                { token: 'constant.numeric', foreground: num },
+                { token: 'variable', foreground: varc },
+                { token: 'variable.parameter', foreground: varc },
+                { token: 'variable.language', foreground: builtin },
+                { token: 'variable.predefined', foreground: builtin },
+                { token: 'identifier', foreground: varc },
+                { token: 'entity.name.function', foreground: varc },
+                { token: 'entity.name.tag', foreground: builtin },
+                { token: 'namespace', foreground: builtin },
+                { token: 'operator', foreground: op },
+                { token: 'delimiter', foreground: pun },
+                { token: 'delimiter.bracket', foreground: pun },
+                { token: 'delimiter.parenthesis', foreground: pun },
+                { token: 'delimiter.square', foreground: pun },
+                { token: 'delimiter.curly', foreground: pun },
+                { token: 'delimiter.colon', foreground: pun },
+                { token: 'delimiter.comma', foreground: pun },
+                { token: 'punctuation', foreground: pun },
+                { token: 'support', foreground: builtin },
+                { token: 'support.function', foreground: builtin },
+                { token: 'support.class', foreground: def },
+                { token: 'support.type', foreground: def },
+                { token: 'tag', foreground: builtin },
+                { token: 'metatag', foreground: meta },
+                { token: 'meta', foreground: meta },
+                { token: 'attribute.name', foreground: varc },
+                { token: 'attribute.value', foreground: str },
+            ];
+        }
+
+        function buildMandalaThemeColors() {
+            const bg = cssVarHex('--code-bg', 'backgroundColor');
+            const fg = cssVarHex('--code-fg');
+            const ln = cssVarHex('--code-linenumber');
+            return {
+                'editor.background': `#${bg}`,
+                'editor.foreground': `#${fg}`,
+                'editorLineNumber.foreground': `#${ln}`,
+                'editorLineNumber.activeForeground': `#${fg}`,
+                'editorGutter.background': `#${bg}`,
+                'editor.lineHighlightBackground': '#00000000',
+                'editor.lineHighlightBorder': '#00000000',
+                'editor.selectionBackground': '#00000000',
+                'editor.inactiveSelectionBackground': '#00000000',
+                'editorCursor.foreground': '#00000000',
+                'editorBracketMatch.background': '#00000000',
+                'editorBracketMatch.border': '#00000000',
+            };
+        }
+
+        function defineMandalaThemes() {
+            const rules = buildMandalaThemeRules();
+            const colors = buildMandalaThemeColors();
+
+            monaco.editor.defineTheme('mandala-light', {
+                base: 'vs',
+                inherit: false,
+                rules,
+                colors,
+            });
+            monaco.editor.defineTheme('mandala-dark', {
+                base: 'vs-dark',
+                inherit: false,
+                rules,
+                colors,
+            });
+        }
+
+        function registerSparqlLanguage() {
+            monaco.languages.register({ id: 'sparql' });
+            monaco.languages.setMonarchTokensProvider('sparql', {
+                defaultToken: '',
+                ignoreCase: true,
+                keywords: [
+                    'SELECT', 'DISTINCT', 'WHERE', 'OPTIONAL', 'FILTER', 'ORDER', 'BY', 'ASC', 'DESC',
+                    'LIMIT', 'OFFSET', 'UNION', 'GRAPH', 'PREFIX', 'BASE', 'INSERT', 'DELETE', 'CONSTRUCT',
+                    'ASK', 'FROM', 'NAMED', 'BIND', 'VALUES', 'MINUS', 'SERVICE', 'a',
+                ],
+                operators: ['&&', '||', '=', '!=', '<', '>', '<=', '>=', '!', '+', '-', '*', '/', ';', ',', '.'],
+                symbols: /[=><!~?:&|+\-*\/\^%]+/,
+                tokenizer: {
+                    root: [
+                        [/\s+/, 'white'],
+                        [/#.*$/, 'comment'],
+                        [/\?[a-zA-Z_][\w]*/, 'variable'],
+                        [/\$[a-zA-Z_][\w]*/, 'variable'],
+                        [/<[^>]+>/, 'string.uri'],
+                        [/"/, 'string', '@string_double'],
+                        [/'/, 'string', '@string_single'],
+                        [/\d+(\.\d+)?/, 'number'],
+                        [/[a-zA-Z_][\w]*(?=:)/, 'namespace'],
+                        [/[a-zA-Z_][\w]*/, {
+                            cases: {
+                                '@keywords': 'keyword',
+                                '@default': 'identifier',
+                            },
+                        }],
+                        [/[{}().,;[\]|]/, 'delimiter'],
+                        [/@symbols/, {
+                            cases: {
+                                '@operators': 'operator',
+                                '@default': '',
+                            },
+                        }],
+                    ],
+                    string_double: [
+                        [/[^\\"]+/, 'string'],
+                        [/\\./, 'string.escape'],
+                        [/"/, 'string', '@pop'],
+                    ],
+                    string_single: [
+                        [/[^\\']+/, 'string'],
+                        [/\\./, 'string.escape'],
+                        [/''/, 'string'],
+                        [/'/, 'string', '@pop'],
+                    ],
+                },
+            });
+        }
+
+        function createMonacoEditor(host, source) {
+            const language = host.dataset.codeLang || 'javascript';
+            const value = source.textContent.replace(/\n$/, '');
+
+            const editor = monaco.editor.create(host, {
+                ...monacoBaseOptions(),
+                value,
+                language,
+                automaticLayout: true,
+                padding: { top: 12, bottom: 12 },
+            });
+            host._monacoEditor = editor;
+            return editor;
+        }
+
+        function syncMonacoThemes() {
+            if (!monacoReady) {
+                return;
+            }
+            defineMandalaThemes();
+            monaco.editor.setTheme(getMonacoTheme());
+            refreshMonacoEditors();
+        }
+
+        function initMonacoEditors(root = document) {
+            if (!monacoReady) {
+                return;
+            }
+            root.querySelectorAll('.code-host').forEach((host) => {
+                if (host.dataset.codeInit === 'true') {
+                    return;
+                }
+                const source = host.querySelector('.code-src');
+                if (!source) {
+                    return;
+                }
+                host.dataset.codeInit = 'true';
+                createMonacoEditor(host, source);
+                requestAnimationFrame(() => layoutMonacoEditor(host));
+            });
+        }
+
+        function layoutMonacoEditor(host) {
+            if (!host._monacoEditor || host.clientWidth <= 0) {
+                return;
+            }
+            const editor = host._monacoEditor;
+
+            if (host.closest('.type-examples-code')) {
+                return;
+            }
+
+            if (host.classList.contains('code-host--specimen')) {
+                const height = editor.getContentHeight();
+                host.style.height = `${height}px`;
+                editor.layout({
+                    width: host.clientWidth,
+                    height,
+                });
+                return;
+            }
+
+            if (host.clientHeight <= 0) {
+                return;
+            }
+            host.style.height = '';
+            editor.layout({
+                width: host.clientWidth,
+                height: host.clientHeight,
+            });
+        }
+
+        function refreshMonacoEditors() {
+            document.querySelectorAll('.code-host').forEach((host) => {
+                layoutMonacoEditor(host);
+            });
+        }
+
+        function bootstrapMonacoEditors() {
+            return new Promise((resolve) => {
+                if (typeof require === 'undefined') {
+                    resolve();
+                    return;
+                }
+                require.config({ paths: { vs: MONACO_VS } });
+                window.MonacoEnvironment = {
+                    getWorkerUrl() {
+                        return `data:text/javascript;charset=utf-8,${encodeURIComponent(`
+                            self.MonacoEnvironment = { baseUrl: '${MONACO_VS}/' };
+                            importScripts('${MONACO_VS}/base/worker/workerMain.js');
+                        `)}`;
+                    },
+                };
+                require(['vs/editor/editor.main'], () => {
+                    registerSparqlLanguage();
+                    defineMandalaThemes();
+                    monacoReady = true;
+                    initMonacoEditors();
+                    resolve();
+                });
+            });
+        }
+
+        let dashStationsMap = null;
+
+        const DASH_MAP_ECOSYSTEMS = [
+            { key: 'costera', count: 98, color: '--c-sage' },
+            { key: 'sierra', count: 84, color: '--c-clay' },
+            { key: 'humedales', count: 46, color: '--c-celadon' },
+            { key: 'urbano', count: 84, color: '--c-indigo' },
+        ];
+
+        function dashMapRng(seed) {
+            return function next() {
+                seed |= 0;
+                seed = (seed + 0x6d2b79f5) | 0;
+                let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+                t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+            };
+        }
+
+        function dashMapPointInBox(rng, latMin, latMax, lngMin, lngMax) {
+            return [latMin + rng() * (latMax - latMin), lngMin + rng() * (lngMax - lngMin)];
+        }
+
+        function dashMapPointNearHub(rng, lat, lng, spread) {
+            const angle = rng() * Math.PI * 2;
+            const dist = rng() * spread;
+            return [lat + Math.cos(angle) * dist, lng + Math.sin(angle) * dist * 1.15];
+        }
+
+        function dashMapGenerateNetwork() {
+            const rng = dashMapRng(20260614);
+            const points = [];
+
+            function addPoint(type, color, lat, lng, opts = {}) {
+                points.push({
+                    lat,
+                    lng,
+                    type,
+                    color,
+                    featured: Boolean(opts.featured),
+                    offline: Boolean(opts.offline),
+                    id: opts.id || null,
+                    label: opts.label || null,
+                });
+            }
+
+            function fillRandom(type, color, count, picker) {
+                for (let i = 0; i < count; i += 1) {
+                    const [lat, lng] = picker(rng);
+                    addPoint(type, color, lat, lng);
+                }
+            }
+
+            addPoint('costera', '--c-sage', 15.871, -97.073, {
+                featured: true,
+                id: 'EST-042',
+                label: 'Puerto Escondido · costera',
+            });
+            addPoint('costera', '--c-sage', 15.831, -96.325, {
+                offline: true,
+                id: 'EST-033',
+                label: 'Huatulco · sin señal',
+            });
+            addPoint('costera', '--c-sage', 16.339, -98.053, {
+                offline: true,
+                id: 'EST-048',
+                label: 'Pinotepa · sin señal',
+            });
+            fillRandom('costera', '--c-sage', 95, (r) => dashMapPointInBox(r, 15.48, 16.22, -98.45, -94.55));
+
+            addPoint('sierra', '--c-clay', 15.883, -96.125, {
+                featured: true,
+                id: 'EST-205',
+                label: 'Cuenca Copalita · sierra',
+            });
+            addPoint('sierra', '--c-clay', 16.172, -96.512, {
+                featured: true,
+                id: 'EST-091',
+                label: 'Sierra Sur',
+            });
+            addPoint('sierra', '--c-clay', 17.658, -96.482, {
+                featured: true,
+                id: 'EST-156',
+                label: 'Sierra Norte',
+            });
+            fillRandom('sierra', '--c-clay', 81, (r) => {
+                const roll = r();
+                if (roll < 0.45) {
+                    return dashMapPointInBox(r, 15.85, 16.55, -97.35, -95.75);
+                }
+                if (roll < 0.8) {
+                    return dashMapPointInBox(r, 17.15, 17.95, -96.95, -95.45);
+                }
+                return dashMapPointInBox(r, 16.8, 17.7, -98.1, -96.6);
+            });
+
+            addPoint('humedales', '--c-celadon', 15.934, -97.664, {
+                featured: true,
+                id: 'EST-077',
+                label: 'Laguna de Chacahua · humedales',
+            });
+            fillRandom('humedales', '--c-celadon', 45, (r) => {
+                const roll = r();
+                if (roll < 0.45) {
+                    return dashMapPointNearHub(r, 15.934, -97.664, 0.06);
+                }
+                if (roll < 0.75) {
+                    return dashMapPointNearHub(r, 15.975, -97.04, 0.05);
+                }
+                return dashMapPointNearHub(r, 15.88, -96.52, 0.045);
+            });
+
+            addPoint('urbano', '--c-indigo', 17.073, -96.726, {
+                featured: true,
+                id: 'EST-118',
+                label: 'Oaxaca · valle central',
+            });
+            fillRandom('urbano', '--c-indigo', 83, (r) => {
+                const hubs = [
+                    { lat: 17.073, lng: -96.726, spread: 0.11 },
+                    { lat: 16.175, lng: -95.195, spread: 0.07 },
+                    { lat: 18.085, lng: -96.125, spread: 0.065 },
+                    { lat: 17.803, lng: -97.769, spread: 0.055 },
+                    { lat: 15.838, lng: -96.325, spread: 0.045 },
+                    { lat: 16.328, lng: -96.635, spread: 0.045 },
+                ];
+                const hub = hubs[Math.floor(r() * hubs.length)];
+                return dashMapPointNearHub(r, hub.lat, hub.lng, hub.spread);
+            });
+
+            return points;
+        }
+
+        function dashMapCssColor(token) {
+            return getComputedStyle(document.documentElement).getPropertyValue(token).trim();
+        }
+
+        function dashMapTileUrl() {
+            const isDark = document.documentElement.dataset.theme === 'dark';
+            return isDark
+                ? 'https://{s}.basemaps.cartocdn.com/dark_nolabels/{z}/{x}/{y}{r}.png'
+                : 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png';
+        }
+
+        function initDashboardMap() {
+            const el = document.getElementById('dash-stations-map');
+            if (!el || typeof L === 'undefined') {
+                return;
+            }
+
+            if (dashStationsMap) {
+                dashStationsMap.remove();
+                dashStationsMap = null;
+            }
+
+            const map = L.map(el, {
+                center: [16.8, -96.4],
+                zoom: 7,
+                minZoom: 6,
+                maxZoom: 11,
+                dragging: false,
+                scrollWheelZoom: false,
+                zoomControl: false,
+                attributionControl: false,
+            });
+            dashStationsMap = map;
+
+            L.tileLayer(dashMapTileUrl(), {
+                subdomains: 'abcd',
+                maxZoom: 19,
+            }).addTo(map);
+
+            const surface = dashMapCssColor('--surface');
+            const textFaint = dashMapCssColor('--text-faint');
+            const network = dashMapGenerateNetwork();
+
+            network.forEach((station) => {
+                if (station.featured) {
+                    return;
+                }
+                const color = station.offline ? textFaint : dashMapCssColor(station.color);
+                const marker = L.circleMarker([station.lat, station.lng], {
+                    radius: station.offline ? 3.5 : 3,
+                    fillColor: color,
+                    color: surface,
+                    weight: station.offline ? 1.5 : 1,
+                    fillOpacity: station.offline ? 0.5 : 0.88,
+                }).addTo(map);
+                if (station.offline && station.id) {
+                    marker.bindTooltip(`${station.id} · ${station.label}`, {
+                        direction: 'top',
+                        opacity: 0.95,
+                    });
+                }
+            });
+
+            network
+                .filter((station) => station.featured)
+                .forEach((station) => {
+                    const color = dashMapCssColor(station.color);
+                    L.circleMarker([station.lat, station.lng], {
+                        radius: 6,
+                        fillColor: color,
+                        color: surface,
+                        weight: 2.5,
+                        fillOpacity: 1,
+                    })
+                        .bindTooltip(`${station.id} · ${station.label}`, {
+                            direction: 'top',
+                            opacity: 0.95,
+                        })
+                        .addTo(map);
+                });
+
+            map.fitBounds([
+                [15.2, -98.6],
+                [18.4, -93.9],
+            ], { padding: [12, 12] });
+
+            requestAnimationFrame(() => map.invalidateSize());
+        }
+
+        function invalidateDashboardMap() {
+            if (dashStationsMap) {
+                dashStationsMap.invalidateSize();
+            }
+        }
+
+        const THEME_STORAGE_KEY = 'mandala-theme';
+
+        function syncShellBordersToggle() {
+            const on = document.documentElement.dataset.shellBorders !== 'off';
+            const btn = document.querySelector('.shell-borders-toggle');
+            if (btn) {
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                btn.setAttribute('aria-label', on ? 'Ocultar bordes de secciones' : 'Mostrar bordes de secciones');
+                syncTablerIcons(btn);
+            }
+        }
+
+        function toggleShellBorders() {
+            const html = document.documentElement;
+            const next = html.dataset.shellBorders === 'off' ? 'on' : 'off';
+            if (next === 'off') {
+                html.dataset.shellBorders = 'off';
+            } else {
+                delete html.dataset.shellBorders;
+            }
+            syncShellBordersToggle();
+            updateAdaptiveRadii();
+        }
+
+        function syncOutlineNeutrals() {
+            const isDark = document.documentElement.dataset.theme === 'dark';
+            document.querySelectorAll('.js-outline-neutral').forEach((btn) => {
+                btn.classList.toggle('btn-outline-dark', !isDark);
+                btn.classList.toggle('btn-outline-light', isDark);
+            });
+        }
+
+        function syncThemeToggle() {
+            const theme = document.documentElement.dataset.theme;
+            const btn = document.querySelector('.theme-toggle');
+            if (btn) {
+                btn.setAttribute('aria-label', theme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro');
+            }
+            syncOutlineNeutrals();
+        }
+
+        function toggleTheme() {
+            const html = document.documentElement;
+            const next = html.dataset.theme === 'dark' ? 'light' : 'dark';
+            html.dataset.theme = next;
+            try {
+                sessionStorage.setItem(THEME_STORAGE_KEY, next);
+            } catch (e) { }
+            syncThemeToggle();
+            updateAdaptiveRadii();
+            initDashboardMap();
+            syncMonacoThemes();
+        }
+
+        const ADAPTIVE_PCT = 0.10;
+        /* Section shells share the smallest min(w,h) radius so tall blocks don't inflate corners */
+        const SECTION_SHELLS = ['section.block', '.dashboard'];
+        const ADAPTIVE_BY_MIN = [
+            '.type-card',
+            '.ring',
+            '.ring-core',
+            '.spacing-table .bar',
+        ];
+        /* Grid siblings share one radius from their container, not per-cell corner inset */
+        const UNIFORM_GRID = [
+            { container: '.type-grid', child: '.type-card' },
+            { container: '.dashboard-kpis', child: '.stat' },
+            { container: '.dashboard-grid', child: '.dash-card' },
+        ];
+        const DASHBOARD_NESTED = [
+            '.demo-hero .avatar',
+            '.dash-card .field input',
+            '.dash-card .code-host',
+            '.dash-map',
+            '.dash-alert',
+            '.dash-progress-bar',
+            '.dash-activity-icon',
+            '.stat-icon',
+        ];
+
+        function adaptiveRadius(el) {
+            return Math.min(el.offsetWidth, el.offsetHeight) * ADAPTIVE_PCT;
+        }
+
+        function domDepth(el) {
+            let depth = 0;
+            let node = el;
+            while (node.parentElement) {
+                depth += 1;
+                node = node.parentElement;
+            }
+            return depth;
+        }
+
+        function cornerInset(parent, child) {
+            const parentRect = parent.getBoundingClientRect();
+            const childRect = child.getBoundingClientRect();
+            return Math.min(
+                childRect.top - parentRect.top,
+                childRect.left - parentRect.left,
+                parentRect.bottom - childRect.bottom,
+                parentRect.right - childRect.right
+            );
+        }
+
+        function positiveInset(parent, child) {
+            return Math.max(0, cornerInset(parent, child));
+        }
+
+        function borderWidth(el) {
+            return parseFloat(getComputedStyle(el).borderTopWidth) || 0;
+        }
+
+        function concentricRadius(parentRadius, parent, child) {
+            return Math.max(0, parentRadius - positiveInset(parent, child) - borderWidth(parent));
+        }
+
+        function adaptiveParent(el) {
+            let node = el.parentElement;
+            while (node) {
+                if (node.style.getPropertyValue('--r-adaptive')) {
+                    return node;
+                }
+                node = node.parentElement;
+            }
+            return null;
+        }
+
+        function isUniformGridChild(el) {
+            return UNIFORM_GRID.some(({ container, child }) =>
+                el.matches(`${container} ${child}`)
+            );
+        }
+
+        function applyUniformGridRadii() {
+            UNIFORM_GRID.forEach(({ container, child }) => {
+                document.querySelectorAll(container).forEach((grid) => {
+                    const shell = adaptiveParent(grid);
+                    if (!shell) {
+                        return;
+                    }
+                    const shellRadius = parseFloat(
+                        getComputedStyle(shell).getPropertyValue('--r-adaptive')
+                    );
+                    const gridRadius = concentricRadius(shellRadius, shell, grid);
+                    grid.style.setProperty('--r-adaptive', gridRadius + 'px');
+                    grid.querySelectorAll(child).forEach((item) => {
+                        item.style.setProperty('--r-adaptive', gridRadius + 'px');
+                    });
+                });
+            });
+        }
+
+        function applyDashboardRadius(el) {
+            if (el.matches('.dash-map')) {
+                el.style.setProperty('--r-adaptive', adaptiveRadius(el) + 'px');
+                return;
+            }
+            const parent = adaptiveParent(el);
+            if (!parent) {
+                el.style.setProperty('--r-adaptive', adaptiveRadius(el) + 'px');
+                return;
+            }
+            const parentRadius = parseFloat(
+                getComputedStyle(parent).getPropertyValue('--r-adaptive')
+            );
+            const concentric = concentricRadius(parentRadius, parent, el);
+            const own = adaptiveRadius(el);
+            el.style.setProperty('--r-adaptive', Math.max(concentric, own) + 'px');
+        }
+
+        function applyDashboardNestedRadii() {
+            DASHBOARD_NESTED.forEach((selector) => {
+                document.querySelectorAll(selector).forEach(applyDashboardRadius);
+            });
+        }
+
+        function updateAdaptiveRadii() {
+            const shells = SECTION_SHELLS.flatMap((selector) =>
+                [...document.querySelectorAll(selector)]
+            );
+            const sharedShellRadius = shells.length
+                ? Math.min(...shells.map(adaptiveRadius))
+                : null;
+
+            shells.forEach((el) => {
+                el.style.setProperty('--r-adaptive', sharedShellRadius + 'px');
+            });
+            document.documentElement.style.setProperty('--r-adaptive', sharedShellRadius + 'px');
+
+            const nested = ADAPTIVE_BY_MIN.flatMap((selector) =>
+                [...document.querySelectorAll(selector)]
+            )
+                .filter((el) => !isUniformGridChild(el) && !el.matches('.swatch-card .swatch'))
+                .sort((a, b) => domDepth(a) - domDepth(b));
+
+            nested.forEach((el) => {
+                const parent = adaptiveParent(el);
+                if (!parent) {
+                    el.style.setProperty('--r-adaptive', adaptiveRadius(el) + 'px');
+                    return;
+                }
+                const parentRadius = parseFloat(
+                    getComputedStyle(parent).getPropertyValue('--r-adaptive')
+                );
+                const radius = concentricRadius(parentRadius, parent, el);
+                el.style.setProperty('--r-adaptive', radius + 'px');
+            });
+
+            applyUniformGridRadii();
+            applyDashboardNestedRadii();
+        }
+
+        syncThemeToggle();
+        syncShellBordersToggle();
+        updateAdaptiveRadii();
+        initHeaderTools();
+        initButtonColorSelection();
+        initDashboardButtons();
+        bootstrapMonacoEditors().then(() => {
+            requestAnimationFrame(refreshMonacoEditors);
+        });
+        initDashboardMap();
+        window.addEventListener('resize', () => {
+            updateAdaptiveRadii();
+            invalidateDashboardMap();
+            refreshMonacoEditors();
+        });
+        preloadTablerIcon('square-rounded').then(() => syncTablerIcons(document.querySelector('.shell-borders-toggle')));
+        syncTablerIcons();
+        initTablerPressSync();
+
+        /* Parent React chrome (v0.2 overlay) drives theme + shell borders. */
+        window.mandalaApplyChrome = function (theme, shellBordersOn) {
+            const html = document.documentElement;
+            html.dataset.theme = theme === 'dark' ? 'dark' : 'light';
+            if (shellBordersOn) delete html.dataset.shellBorders;
+            else html.dataset.shellBorders = 'off';
+            try {
+                sessionStorage.setItem(THEME_STORAGE_KEY, html.dataset.theme);
+            } catch (e) { }
+            syncThemeToggle();
+            syncShellBordersToggle();
+            updateAdaptiveRadii();
+            syncMonacoThemes();
+            initDashboardMap();
+        };
+    </script>
+</body>
+
+</html>

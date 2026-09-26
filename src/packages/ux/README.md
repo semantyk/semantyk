@@ -1,60 +1,31 @@
-<!--––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
-# `README.md`
-@organization: Semantyk
-@project: Ecosystem
+# `@semantyk/ux`
 
-@file: This file is the main README file for the UX package.
+Reusable design-system package: φ-based CSS tokens, light/dark themes, and primitives.
 
-@created: 2025-03-19 00:00
-@modified: 2026-08-30 03:52
+```ts
+import "@semantyk/ux/styles";
+import { Button, buttonVariants } from "@semantyk/ux/components/atoms/Button";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@semantyk/ux/components/atoms/Select";
+import {
+  applyTheme,
+  DARK_SCHEME_QUERY,
+  nextTheme,
+  subscribeSystemTheme,
+  systemTheme,
+  type Theme,
+} from "@semantyk/ux/lib/theme";
+import { GRAY_COUNT, HUES, NEUTRALS } from "@semantyk/ux/lib/palette";
+import { cn } from "@semantyk/ux/lib/utils";
+```
 
-@since: 0.1.0-alpha.30
-@version: 0.1.0-alpha.30
+- `@semantyk/ux/styles` — Tailwind v4 entry with every token and theme. Individual layers: `@semantyk/ux/styles/{scale,colors,themes}.styles.css`.
+- Themes apply through `data-theme="light|dark"` on `<html>` (`applyTheme` also toggles `.dark`); Tailwind's `dark:` variant follows it.
+- `@semantyk/ux/styles/puml/*` — PlantUML skin for the docs diagrams.
 
-@author: Semantyk Team
-@maintainer: Daniel Bakas <daniel@semantyk.com>
-
-@copyright: Semantyk © 2026
-––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––-->
-
-<h1 align='center'>UX | Semantyk</h1>
-<h3 align='center'><i>Curiosity and wonder</i></h3>
-<p align='center'>
-  <picture>
-    <source srcset="https://www.semantyk.com/favicon-dark.svg" media="
-(prefers-color-scheme: dark)" />
-    <source srcset="https://www.semantyk.com/favicon.svg" media="
-(prefers-color-scheme: light)" />
-    <img src="https://www.semantyk.com/favicon.svg" alt="Semantyk"
-width="250" />
-  </picture>
-</p>
-
-## License
-
-This project is licensed under
-the [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-license:
-
-* **Attribution:** Please credit Semantyk as the original creator.
-* **Non-Commercial:** Use is allowed, but not for commercial gain.
-* **ShareAlike:** Modifications or enhancements must be shared under the same
-  license terms.
-* **No Additional Restrictions:** Users should avoid imposing extra restrictions
-  beyond those of the license.
-
-## Contact
-
-For inquiries or support regarding this project, please reach out to us:
-
-- **Email:** [contact@semantyk.com](mailto:contact@semantyk.com)
-- **[GitHub Issues](https://github.com/semantyk/semantyk/issues):** For reporting
-  issues, requesting features or suggestions.
-
-Your feedback and questions are greatly appreciated!
-
----
-
-<p align='center'>
-  <a href="https://www.semantyk.com/">Semantyk</a> © 2026
-</p>
+Showcase: `@semantyk/www` → `/identity`.

@@ -1,8 +1,35 @@
 {
   "name": "@semantyk/ux",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.50",
   "private": true,
-  "description": "Our ux",
+  "description": "Semantyk design system — tokens and primitives",
   "license": "CC-BY-NC-SA-4.0",
-  "type": "module"
+  "type": "module",
+  "exports": {
+    "./styles": "./src/styles/css/index.styles.css",
+    "./styles/puml/*": "./src/styles/puml/*",
+    "./styles/*": "./src/styles/css/*",
+    "./components/*": "./src/components/*.tsx",
+    "./lib/*": "./src/lib/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.8.0",
+    "@tabler/icons-react": "^3.48.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "^5.9.2"
+  }
 }

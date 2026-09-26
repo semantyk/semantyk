@@ -1,0 +1,69 @@
+/*–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+# `themes.styles.css`
+@organization: Semantyk
+@project: Ecosystem
+
+@file: This file defines the light and dark theme roles for the Semantyk design system.
+
+@created: 2026-09-23 15:33
+@modified: 2026-09-26 04:50
+
+@since: 0.1.0-alpha.50
+@version: 0.1.0-alpha.50
+
+@author: Semantyk Team
+@maintainer: Daniel Bakas <daniel@semantyk.com>
+@copyright: Semantyk © 2026
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
+
+/*
+ * Role names follow shadcn/ui. Base roles differ per theme; the rest derive
+ * from them. A theme applies via [data-theme] or .dark (lib/theme sets both).
+ */
+
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --background: var(--gray-4);
+  --foreground: var(--ink-light);
+  --card: var(--gray-2);
+  --primary: var(--apricot-light);
+  --surface-raised: var(--gray-3);
+  --muted-foreground: var(--gray-16);
+  --destructive: var(--wine-light);
+  --border: color-mix(in oklch, var(--stone-light) 20%, transparent);
+}
+
+[data-theme="dark"],
+.dark {
+  color-scheme: dark;
+
+  --background: var(--gray-17);
+  --foreground: var(--paper-light);
+  --card: var(--gray-15);
+  --primary: var(--apricot-dark);
+  --surface-raised: var(--gray-16);
+  --muted-foreground: var(--gray-5);
+  --destructive: var(--wine-dark);
+  --border: color-mix(in oklch, var(--paper-light) 16%, transparent);
+}
+
+/* Derived roles — redeclared on every theme scope so var() resolves against
+ * that scope's base roles (custom properties inherit already resolved). */
+:root,
+[data-theme],
+.dark {
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary-foreground: var(--ink-light);
+  --secondary: var(--surface-raised);
+  --secondary-foreground: var(--foreground);
+  --muted: var(--surface-raised);
+  --accent: var(--surface-raised);
+  --accent-foreground: var(--foreground);
+  --destructive-foreground: var(--paper-light);
+  --input: var(--border);
+  --ring: var(--primary);
+}

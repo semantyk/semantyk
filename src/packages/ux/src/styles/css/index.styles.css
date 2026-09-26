@@ -1,0 +1,148 @@
+/*–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+# `index.styles.css`
+@organization: Semantyk
+@project: Ecosystem
+
+@file: This file is the design system style entry for the Semantyk UX package.
+
+@created: 2026-09-23 15:03
+@modified: 2026-09-26 05:45
+
+@since: 0.1.0-alpha.50
+@version: 0.1.0-alpha.50
+
+@author: Semantyk Team
+@maintainer: Daniel Bakas <daniel@semantyk.com>
+@copyright: Semantyk © 2026
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
+
+@import "tailwindcss";
+@import "./scale.styles.css";
+@import "./colors.styles.css";
+@import "./themes.styles.css";
+
+@source "../../components";
+
+/* dark: follows the applied theme (themes.styles.css), not the OS preference */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *, .dark, .dark *));
+
+/*
+ * Tailwind v4 theme — same names/utilities as Tailwind, φ values.
+ * Spacing is the length ladder; text sizes that land on the same φⁿ reuse it.
+ *
+ *   φⁿ·u ≈  3.1 · 4.9 · 8 · 12.9 · 16.4 · 20.9 · 26.9 · 33.9 · 42.9 · 54.8 · …
+ */
+@theme inline {
+  /* Colors — shadcn roles */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Spacing → p-*, m-*, gap-*, h-*, size-*, … */
+  --spacing: var(--space);
+  --spacing-1: calc(var(--u) * pow(var(--phi), -2)); /* ≈ 3.1 */
+  --spacing-2: calc(var(--u) * pow(var(--phi), -1)); /* ≈ 4.9 */
+  --spacing-3: var(--u); /* 8 */
+  --spacing-4: calc(var(--u) * pow(var(--phi), 1)); /* ≈ 12.9 */
+  --spacing-6: calc(var(--u) * pow(var(--phi), 2)); /* ≈ 20.9 */
+  --spacing-8: calc(var(--u) * pow(var(--phi), 3)); /* ≈ 33.9 */
+  --spacing-10: calc(var(--u) * pow(var(--phi), 4)); /* ≈ 54.8 */
+
+  /* Leading → leading-* */
+  --leading-none: 1;
+  --leading-tight: calc(1 + pow(var(--phi), -3)); /* ≈ 1.236 */
+  --leading-snug: calc(1 + pow(var(--phi), -2)); /* ≈ 1.382 */
+  --leading-normal: var(--phi); /* ≈ 1.618 */
+
+  /* Text → text-* (half-steps unique; integer φⁿ = spacing) */
+  --text-xs: calc(var(--u) * pow(var(--phi), 0.5)); /* ≈ 10.1 */
+  --text-xs--line-height: var(--leading-tight);
+  --text-sm: var(--spacing-4);
+  --text-sm--line-height: var(--leading-tight);
+  --text-base: calc(var(--u) * pow(var(--phi), 1.5)); /* ≈ 16.4 */
+  --text-base--line-height: var(--leading-normal);
+  --text-lg: var(--spacing-6);
+  --text-lg--line-height: var(--leading-normal);
+  --text-xl: calc(var(--u) * pow(var(--phi), 2.5)); /* ≈ 26.9 */
+  --text-xl--line-height: var(--leading-snug);
+  --text-2xl: var(--spacing-8);
+  --text-2xl--line-height: var(--leading-snug);
+  --text-3xl: calc(var(--u) * pow(var(--phi), 3.5)); /* ≈ 42.9 */
+  --text-3xl--line-height: var(--leading-none);
+  --text-4xl: var(--spacing-10);
+  --text-4xl--line-height: var(--leading-none);
+
+  /* Size roles — font family is set by the consumer */
+  --text-display-1: var(--text-4xl);
+  --text-display-2: var(--text-3xl);
+  --text-display-3: var(--text-2xl);
+  --text-display-4: var(--text-xl);
+  --text-display-5: var(--text-lg);
+  --text-heading-1: var(--text-2xl);
+  --text-heading-2: var(--text-xl);
+  --text-heading-3: var(--text-lg);
+  --text-heading-4: var(--text-base);
+  --text-heading-5: var(--text-sm);
+  --text-body-xl: var(--text-xl);
+  --text-body-lg: var(--text-lg);
+  --text-body-md: var(--text-base);
+  --text-body-sm: var(--text-sm);
+  --text-body-xs: var(--text-xs);
+
+  /* Radius → rounded-* */
+  --radius-sm: calc(var(--radius) * pow(var(--phi), -1));
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * pow(var(--phi), 1));
+  --radius-xl: calc(var(--radius) * pow(var(--phi), 2));
+
+  /* Breakpoints → sm: md: xl: 2xl:
+   * Literals: media queries can't read var(). Desktop starts at xl. */
+  --breakpoint-*: initial;
+  --breakpoint-sm: 516px; /* ≈ φ^13 · space */
+  --breakpoint-md: 1067px; /* ≈ φ^14.5 · space */
+  --breakpoint-xl: 1251px; /* ≈ φ^10.5 · u */
+  --breakpoint-2xl: 1251px; /* = xl */
+
+  /* Motion */
+  --default-transition-duration: calc(var(--time) / 2); /* 0.5s */
+
+  /* Families → font-serif, font-sans, font-mono */
+  --font-serif: "Libre Baskerville", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
+  --font-mono: "DM Mono", "SF Mono", monospace;
+}
+
+/* Control geometry — outside @theme so Tailwind emits no utilities for it */
+:root {
+  /* indicator inset + indicator + gap ≈ 25.9 */
+  --control-trailing: calc(var(--spacing-3) + var(--spacing-4) + var(--spacing-2));
+  --control-menu-max: calc(var(--u) * pow(var(--phi), 8)); /* ≈ 376 */
+  --focus-ring-width: calc(var(--stroke-sm) * var(--space)); /* ≈ 1.6 */
+  --focus-ring-offset: calc(var(--stroke-md) * var(--space)); /* = 2 */
+}
+
+/* Outline (not box-shadow): follows the control's radius and corner-shape. */
+@utility focus-ring {
+  outline: none;
+
+  &:focus-visible {
+    outline: var(--focus-ring-width) solid var(--ring);
+    outline-offset: var(--focus-ring-offset);
+  }
+}

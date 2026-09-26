@@ -1,0 +1,47 @@
+/*–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+# `scale.styles.css`
+@organization: Semantyk
+@project: Ecosystem
+
+@file: This file defines the φ primitives for the Semantyk design system.
+
+@created: 2026-09-24 14:47
+@modified: 2026-09-26 05:45
+
+@since: 0.1.0-alpha.50
+@version: 0.1.0-alpha.50
+
+@author: Semantyk Team
+@maintainer: Daniel Bakas <daniel@semantyk.com>
+@copyright: Semantyk © 2026
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
+
+/*
+ * Primitives only. Public scale = Tailwind namespaces in @theme
+ * (spacing-*, text-*, leading-*, breakpoint-*, radius-*, duration).
+ *
+ * φ ≈ 1.618 · --space = 1px · --time = 1s · --u = 8·--space
+ */
+
+:root {
+  --phi: calc((1 + sqrt(5)) / 2);
+  --phi-inv: calc(1 / var(--phi));
+
+  --space: 1px;
+  --time: 1s;
+  --u: calc(8 * var(--space));
+
+  /* Radius base — ladder in @theme as rounded-* */
+  --radius: calc(var(--u) * var(--phi-inv)); /* ≈ 4.9px */
+
+  /* Stroke — unitless. Icons: vector-effect:non-scaling-stroke.
+   * Borders: × var(--space). */
+  --stroke-xs: pow(var(--phi), 0.5); /* ≈ 1.272 */
+  --stroke-sm: var(--phi); /* ≈ 1.618 */
+  --stroke-md: calc(var(--phi) + pow(var(--phi), -2)); /* = 2 — icons default */
+  --stroke-lg: pow(var(--phi), 2); /* ≈ 2.618 */
+  --stroke-xl: pow(var(--phi), 2.5); /* ≈ 3.330 */
+
+  /* color-mix() share for tinted highlights */
+  --emphasis: calc(100% * pow(var(--phi), -4)); /* ≈ 14.6% */
+}
