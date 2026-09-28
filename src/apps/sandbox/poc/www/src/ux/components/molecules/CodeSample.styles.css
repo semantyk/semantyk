@@ -1,5 +1,10 @@
 @reference "@semantyk/ux/styles";
 
+.type-steps > .type-code {
+  background: light-dark(var(--card), var(--ink));
+  color: light-dark(var(--ink-dark), var(--paper-light));
+}
+
 .type-code {
   position: relative;
   /* 2 cifras, el icono de plegado, y el píxel que Monaco redondea. */
@@ -25,6 +30,9 @@
 }
 
 .type-code .monaco-editor,
-.type-code .monaco-editor .overflow-guard {
+.type-code .monaco-editor .overflow-guard,
+.type-code .monaco-editor-background,
+.type-code .monaco-editor .margin {
+  background: transparent !important;
   outline: none;
 }

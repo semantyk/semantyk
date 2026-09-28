@@ -1,6 +1,7 @@
 /** Must mirror the --{name}-light/-dark and --gray-N primitives in styles/css/colors.styles.css. */
 export const NEUTRALS = [
   "paper",
+  "parchment",
   "sand",
   "linen",
   "stone",

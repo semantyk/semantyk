@@ -2,20 +2,28 @@
 
 .statement-cell {
   container-type: inline-size;
+  height: 100%;
   text-align: center;
 }
 
+.shell.statement-cell {
+  padding-bottom: calc(var(--section-gap) * 2 / 3);
+}
+
 .statement {
+  flex: 1;
+  min-width: 0;
   font-size: calc(100cqi * pow(var(--phi), -6));
   line-height: var(--leading-tight);
 }
 
 .statement-cell--featured > .statement {
   font-size: calc(100cqi * pow(var(--phi), -5));
-  white-space: pre;
+  white-space: pre-line;
 }
 
 .statement-cell > h2 {
+  margin-top: auto;
   font-family: var(--font-mono);
   font-size: var(--text-base);
   line-height: var(--leading-snug);

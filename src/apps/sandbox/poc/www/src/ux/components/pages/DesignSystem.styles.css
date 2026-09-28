@@ -75,10 +75,10 @@ html.theme-swap {
   animation-timing-function: ease-in-out;
 }
 
-/* El marco desaparece. Los separadores internos siguen en --primary. */
+/* El marco se desvanece. El grosor se queda, para que el color salga igual que entra.
+   Los separadores internos siguen en --primary. */
 [data-shell-borders="off"] {
   --shell-frame-color: transparent;
-  --shell-frame: 0 solid transparent;
 }
 
 /* Page shell */

@@ -9,23 +9,23 @@ const TONES = {
     fg: "--gray-13",
     line: "--gray-10",
     comment: "--gray-7",
-    storage: "--ochre-light",
-    keyword: "--terracotta-light",
-    operator: "--rust-light",
-    name: "--gray-10",
-    string: "--moss-light",
-    punct: "--gray-9",
-  },
-  dark: {
-    bg: "--card",
-    fg: "--linen-light",
-    line: "--gray-9",
-    comment: "--gray-12",
     storage: "--ochre-dark",
     keyword: "--terracotta-dark",
     operator: "--rust-dark",
-    name: "--gray-9",
+    name: "--gray-10",
     string: "--moss-dark",
+    punct: "--gray-9",
+  },
+  dark: {
+    bg: "--ink",
+    fg: "--linen-light",
+    line: "--gray-9",
+    comment: "--gray-12",
+    storage: "--ochre-light",
+    keyword: "--terracotta-light",
+    operator: "--rust-light",
+    name: "--gray-9",
+    string: "--moss-light",
     punct: "--gray-10",
   },
 } as const;
@@ -98,11 +98,11 @@ function defineTheme(monaco: Monaco, mode: Mode) {
     inherit: false,
     rules: Object.entries(TOKEN_ROLES).map(([token, role]) => ({ token, foreground: color[role] })),
     colors: {
-      "editor.background": `#${color.bg}`,
+      "editor.background": "#00000000",
       "editor.foreground": `#${color.fg}`,
       "editorLineNumber.foreground": `#${color.line}`,
       "editorLineNumber.activeForeground": `#${color.fg}`,
-      "editorGutter.background": `#${color.bg}`,
+      "editorGutter.background": "#00000000",
       "editorIndentGuide.background1": `#${color.punct}66`,
       "editorIndentGuide.activeBackground1": `#${color.punct}`,
       "editorGutter.foldingControlForeground": `#${color.line}`,
@@ -115,7 +115,7 @@ function defineTheme(monaco: Monaco, mode: Mode) {
   monaco.editor.setTheme(THEME);
 }
 
-/** Re-resolves the editor theme from the page tokens of the current `data-theme`. */
+/** Re-resolves the editor theme from the page `data-theme`. */
 export function syncMonacoTheme() {
   const monaco = window.monaco;
   if (!monaco) return;

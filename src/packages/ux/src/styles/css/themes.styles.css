@@ -6,7 +6,7 @@
 @file: This file defines the light and dark theme roles for the Semantyk design system.
 
 @created: 2026-09-23 15:33
-@modified: 2026-09-26 04:50
+@modified: 2026-09-28 00:28
 
 @since: 0.1.0-alpha.50
 @version: 0.1.0-alpha.50
@@ -25,27 +25,29 @@
 [data-theme="light"] {
   color-scheme: light;
 
-  --background: var(--gray-4);
-  --foreground: var(--ink-light);
-  --card: var(--gray-2);
-  --primary: var(--apricot-light);
-  --surface-raised: var(--gray-3);
+  /* Lightest is paper. Each level behind it drops one gray-step. */
+  --card: var(--paper);
+  --surface-raised: oklch(from var(--card) calc(l - var(--gray-step)) c h);
+  --background: oklch(from var(--surface-raised) calc(l - var(--gray-step)) c h);
+  --foreground: var(--ink-dark);
+  --primary: var(--apricot-dark);
   --muted-foreground: var(--gray-16);
-  --destructive: var(--wine-light);
-  --border: color-mix(in oklch, var(--stone-light) 20%, transparent);
+  --destructive: var(--wine-dark);
+  --border: color-mix(in oklch, var(--stone-dark) 20%, transparent);
 }
 
 [data-theme="dark"],
 .dark {
   color-scheme: dark;
 
-  --background: var(--gray-17);
+  /* One gray-step between levels, lifting off ink. */
+  --background: oklch(from var(--ink) calc(l + var(--soft-l)) c h);
+  --surface-raised: oklch(from var(--background) calc(l + var(--gray-step)) c h);
+  --card: oklch(from var(--surface-raised) calc(l + var(--gray-step)) c h);
   --foreground: var(--paper-light);
-  --card: var(--gray-15);
-  --primary: var(--apricot-dark);
-  --surface-raised: var(--gray-16);
+  --primary: var(--apricot-light);
   --muted-foreground: var(--gray-5);
-  --destructive: var(--wine-dark);
+  --destructive: var(--wine-light);
   --border: color-mix(in oklch, var(--paper-light) 16%, transparent);
 }
 
@@ -57,7 +59,7 @@
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-  --primary-foreground: var(--ink-light);
+  --primary-foreground: var(--ink-dark);
   --secondary: var(--surface-raised);
   --secondary-foreground: var(--foreground);
   --muted: var(--surface-raised);

@@ -9,7 +9,12 @@
 .swatch {
   height: var(--spacing-10);
   border-radius: var(--swatch-inner-radius);
-  background: light-dark(var(--c-light), var(--c-dark));
+  background: light-dark(var(--c-dark), var(--c-light));
+}
+
+.swatch[data-edge],
+.swatch-chip[data-edge] {
+  border: calc(var(--stroke-xs) * var(--space)) solid var(--border);
 }
 
 .swatch-meta {

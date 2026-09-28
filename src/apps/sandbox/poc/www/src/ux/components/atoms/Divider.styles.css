@@ -1,9 +1,11 @@
-/* Una sola línea, al ancho del contenido. El rótulo va al centro, con el mismo aire a cada lado. */
+/* Una sola línea, un padding de sección de cada lado, con punta redonda.
+   El rótulo va al centro, con el mismo aire a cada lado. */
 
 .divider {
   display: flex;
   align-items: center;
   gap: var(--section-gap);
+  padding-inline: var(--section-gap);
   color: var(--muted-foreground);
   font-family: var(--font-mono);
   font-size: var(--text-lg);
@@ -17,5 +19,6 @@
   content: "";
   flex: 1;
   height: calc(var(--stroke-xs) * var(--space));
+  border-radius: calc(var(--stroke-xs) * var(--space));
   background: var(--primary);
 }

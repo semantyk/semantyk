@@ -10,7 +10,7 @@
 }
 
 .palette-neutrals {
-  --palette-cols: 7;
+  --palette-cols: 8;
 }
 
 @media (width <= --theme(--breakpoint-md)) {

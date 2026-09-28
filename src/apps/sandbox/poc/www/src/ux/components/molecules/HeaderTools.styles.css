@@ -10,12 +10,21 @@
   border-radius: var(--tool-radius);
   border-width: calc(var(--stroke-xs) * var(--space));
   border-color: var(--shell-frame-color);
+}
+
+.tool-menu {
   background: var(--card);
 }
 
+/* On the page, one step above the background. Inside a section, one step above that. */
 .tool {
   height: var(--spacing-8);
   color: var(--primary);
+  background: var(--surface-raised);
+}
+
+.shell .tool {
+  background: var(--card);
 }
 
 .tool svg {
