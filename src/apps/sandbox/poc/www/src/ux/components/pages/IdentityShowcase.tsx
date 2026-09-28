@@ -1,5 +1,6 @@
 import { Divider } from "@/ux/components/atoms/Divider";
-import { ShowcaseFooter } from "@/ux/components/atoms/ShowcaseFooter";
+import { ShowcaseFooter } from "@/ux/components/molecules/ShowcaseFooter";
+import { AudioBlock } from "@/ux/components/organisms/AudioBlock";
 import { BrandBlock } from "@/ux/components/organisms/BrandBlock";
 import { ColorBlock } from "@/ux/components/organisms/ColorBlock";
 import { PageHeader } from "@/ux/components/organisms/PageHeader";
@@ -19,6 +20,7 @@ export function IdentityShowcase(props: HeaderToolsProps) {
         <ColorBlock />
         <TypeBlock />
         <Divider>03 • AUDITIVA</Divider>
+        <AudioBlock />
       </div>
       <ShowcaseFooter />
     </>

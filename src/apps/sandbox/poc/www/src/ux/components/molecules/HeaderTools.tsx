@@ -1,6 +1,6 @@
-import { ShellBordersToggle } from "@/ux/components/molecules/ShellBordersToggle";
-import { ThemeToggle } from "@/ux/components/molecules/ThemeToggle";
-import { VersionSelect } from "@/ux/components/molecules/VersionSelect";
+import { ShellBordersToggle } from "@/ux/components/atoms/ShellBordersToggle";
+import { ThemeToggle } from "@/ux/components/atoms/ThemeToggle";
+import { VersionSelect } from "@/ux/components/atoms/VersionSelect";
 import type { ShowcaseVersion } from "@/ux/lib/showcase-version";
 import type { Theme } from "@semantyk/ux/lib/theme";
 

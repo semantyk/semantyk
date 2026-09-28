@@ -1,3 +1,5 @@
+import { cn } from "@semantyk/ux/lib/utils";
+
 export function StatementCell({
   title,
   text,
@@ -8,9 +10,9 @@ export function StatementCell({
   featured?: boolean;
 }) {
   return (
-    <article className={featured ? "statement-cell statement-cell--featured" : "statement-cell"}>
+    <article className={cn("shell statement-cell", featured && "statement-cell--featured")}>
       <p className="statement">{text}</p>
-      <h2>{title}</h2>
+      <h2 className="eyebrow">{title}</h2>
     </article>
   );
 }

@@ -1,0 +1,21 @@
+/* Una sola línea, al ancho del contenido. El rótulo va al centro, con el mismo aire a cada lado. */
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--section-gap);
+  color: var(--muted-foreground);
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  letter-spacing: calc(1em * pow(var(--phi), -3.5));
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: calc(var(--stroke-xs) * var(--space));
+  background: var(--primary);
+}

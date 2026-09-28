@@ -1,0 +1,88 @@
+.swatch-card {
+  container-type: inline-size;
+  padding: var(--spacing-2);
+  border: var(--shell-frame);
+  border-radius: var(--swatch-radius);
+  background: var(--card);
+}
+
+.swatch {
+  height: var(--spacing-10);
+  border-radius: var(--swatch-inner-radius);
+  background: light-dark(var(--c-light), var(--c-dark));
+}
+
+.swatch-meta {
+  display: grid;
+  grid-template-columns: var(--spacing-4) 1fr var(--spacing-4);
+  align-items: center;
+  gap: var(--spacing-1);
+  padding: var(--spacing-2) var(--spacing-1) 0;
+}
+
+.swatch-card--gray .swatch-meta {
+  grid-template-columns: 1fr;
+}
+
+.swatch-name {
+  min-width: 0;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: var(--leading-tight);
+  text-align: center;
+}
+
+.swatch-chip {
+  width: var(--spacing-4);
+  height: var(--spacing-4);
+  border-radius: 50%;
+}
+
+.swatch-chip--light {
+  background: var(--c-light);
+}
+
+.swatch-chip--dark {
+  background: var(--c-dark);
+}
+
+.swatch-hexes {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacing-1);
+  padding: var(--spacing-1) var(--spacing-1) 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  color: var(--muted-foreground);
+}
+
+.swatch-card--gray .swatch-hexes {
+  justify-content: center;
+}
+
+.swatch-hexes span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@container (width < 7em) {
+  .swatch-card:not(.swatch-card--gray) .swatch-meta {
+    grid-template-columns: 1fr 1fr;
+    justify-items: center;
+  }
+
+  .swatch-name {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+}
+
+@container (width < 6em) {
+  .swatch-hexes {
+    flex-direction: column;
+    align-items: center;
+  }
+}

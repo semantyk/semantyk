@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="5.0">
+  <meiHead>
+    <fileDesc>
+      <titleStmt><title>Auditiva</title></titleStmt>
+    </fileDesc>
+  </meiHead>
+  <music>
+    <body>
+      <mdiv>
+        <score>
+          <scoreDef meter.count="6" meter.unit="8">
+            <staffGrp symbol="none">
+              <staffDef n="1" lines="5" clef.shape="G" clef.line="2"/>
+              <staffDef n="2" lines="5" clef.shape="F" clef.line="4"/>
+            </staffGrp>
+          </scoreDef>
+          <section>
+            <measure n="1">
+              <staff n="1">
+                <layer n="1">
+                  <chord dur="4" dots="1">
+                    <note oct="4" pname="c"/>
+                    <note oct="4" pname="a"/>
+                  </chord>
+                  <beam>
+                    <note dur="8" oct="4" pname="c"/>
+                    <note dur="8" oct="4" pname="e"/>
+                    <note dur="8" oct="4" pname="a"/>
+                  </beam>
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <beam>
+                    <chord dur="8">
+                      <note xml:id="ped-on" oct="2" pname="a"/>
+                      <note oct="3" pname="a"/>
+                    </chord>
+                    <note dur="8" oct="3" pname="c"/>
+                    <note dur="8" oct="3" pname="e"/>
+                  </beam>
+                  <note dur="4" dots="1" oct="3" pname="a"/>
+                </layer>
+              </staff>
+              <dynam place="between" staff="1" tstamp="1">p</dynam>
+              <hairpin place="between" staff="1" form="cres" tstamp="1" tstamp2="6"/>
+              <dynam place="between" staff="1" tstamp="6">mp</dynam>
+              <pedal dir="down" startid="#ped-on"/>
+              <tempo place="above" staff="1" tstamp="0" midi.bpm="120"><rend fontsize="60%">Adagio&#160;</rend><symbol glyph.auth="smufl" glyph.name="note8thUp" fontsize="60%"/><rend fontsize="60%">= 60</rend></tempo>
+              <tempo place="above" staff="1" tstamp="2" midi.bpm="160"><symbol glyph.auth="smufl" glyph.name="note8thUp" fontsize="60%"/><rend fontsize="60%">= 80</rend></tempo>
+              <dir place="above" staff="1" tstamp="2" tstamp2="6" extender="true"><rend fontsize="60%">rit.</rend></dir>
+              <tempo place="above" staff="1" tstamp="6" midi.bpm="80"><symbol glyph.auth="smufl" glyph.name="note8thUp" fontsize="60%"/><rend fontsize="60%">= 40</rend></tempo>
+            </measure>
+            <measure n="2" right="end">
+              <staff n="1">
+                <layer n="1">
+                  <chord dur="2" dots="1">
+                    <note oct="4" pname="d"/>
+                    <note oct="4" pname="f" accid="s"/>
+                  </chord>
+                </layer>
+              </staff>
+              <staff n="2">
+                <layer n="1">
+                  <chord xml:id="ped-off" dur="2" dots="1">
+                    <note oct="3" pname="d"/>
+                    <note oct="3" pname="a"/>
+                  </chord>
+                </layer>
+              </staff>
+              <dynam place="between" staff="1" tstamp="1">pp</dynam>
+              <pedal dir="up" startid="#ped-off"/>
+              <tempo place="above" staff="1" tstamp="1" midi.bpm="150"><symbol glyph.auth="smufl" glyph.name="note8thUp" fontsize="60%"/><rend fontsize="60%">= 75</rend></tempo>
+            </measure>
+          </section>
+        </score>
+      </mdiv>
+    </body>
+  </music>
+</mei>

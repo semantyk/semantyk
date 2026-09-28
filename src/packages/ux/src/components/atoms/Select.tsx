@@ -56,7 +56,7 @@ export function SelectContent({
         <SelectPrimitive.Popup
           data-slot="select-content"
           className={cn(
-            "w-fit min-w-(--anchor-width) overflow-hidden rounded-md border border-input bg-popover p-1 text-popover-foreground shadow-md",
+            "w-fit min-w-(--anchor-width) overflow-hidden rounded-md border border-border bg-card p-1 text-foreground shadow-md",
             className,
           )}
           {...props}

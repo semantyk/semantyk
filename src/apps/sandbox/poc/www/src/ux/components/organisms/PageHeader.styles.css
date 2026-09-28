@@ -1,0 +1,14 @@
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--inner-pad);
+}
+
+.page-header h1 {
+  font-family: var(--font-serif);
+  font-size: min(var(--text-3xl), calc(100cqi * pow(var(--phi), -4.5)));
+  font-weight: 600;
+  line-height: var(--leading-none);
+}

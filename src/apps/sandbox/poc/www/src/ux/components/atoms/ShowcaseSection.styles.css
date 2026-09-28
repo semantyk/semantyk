@@ -1,0 +1,16 @@
+.block {
+  border-radius: var(--shell-radius);
+}
+
+.block > h2 {
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  line-height: var(--leading-snug);
+}
+
+.block-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}

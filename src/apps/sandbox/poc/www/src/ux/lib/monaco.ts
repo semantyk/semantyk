@@ -17,7 +17,7 @@ const TONES = {
     punct: "--gray-9",
   },
   dark: {
-    bg: "--ink-dark",
+    bg: "--card",
     fg: "--linen-light",
     line: "--gray-9",
     comment: "--gray-12",
@@ -50,10 +50,6 @@ const HIDDEN_COLORS = [
 
 export type MonacoEditor = {
   dispose: () => void;
-  getContentHeight: () => number;
-  onDidContentSizeChange: (listener: () => void) => void;
-  onDidLayoutChange: (listener: () => void) => void;
-  updateOptions: (options: object) => void;
 };
 
 export type Monaco = {

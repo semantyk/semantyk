@@ -1,0 +1,119 @@
+@reference "@semantyk/ux/styles";
+
+/* El dorado es el fondo del grid: el hueco es el separador, en cualquier eje.
+   El card de afuera queda del color de las celdas para que la curva no pinte un pelo. */
+.type-grid,
+.type-weights,
+.type-steps {
+  gap: calc(var(--stroke-xs) * var(--space));
+  background: var(--primary);
+}
+
+.type-card {
+  display: grid;
+  /* El nombre toma el sobrante. Peso, cursiva y pasos abrazan el contenido. */
+  grid-template-columns: minmax(max-content, 1fr) max-content max-content max-content;
+  grid-column: 1 / -1;
+  border: var(--shell-frame);
+  border-radius: calc(var(--shell-radius) * pow(var(--phi), -2));
+  background: var(--card);
+  overflow: hidden;
+  min-width: max-content;
+  color: light-dark(var(--gray-20), var(--gray-1));
+}
+
+.type-grid {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+
+.type-card.font-serif {
+  font-synthesis: none;
+}
+
+.type-name,
+.type-weights li,
+.type-steps > * {
+  background: var(--card);
+}
+
+.type-name,
+.type-weights li {
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+
+.type-name {
+  padding: var(--inner-pad);
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
+  white-space: nowrap;
+}
+
+/* Pares regular/cursiva en tracks compartidos del padre (subgrid). */
+.type-weights {
+  grid-column: 2 / 4;
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-auto-rows: 1fr;
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+}
+
+.type-weights li {
+  padding: var(--inner-pad-sm);
+  white-space: nowrap;
+}
+
+/* Las dos columnas abrazan el texto. El código marca su propio ancho. */
+.type-steps {
+  grid-column: 4;
+  display: grid;
+  grid-template-columns: max-content max-content;
+}
+
+.type-col {
+  display: grid;
+  align-content: space-between;
+  justify-items: start;
+  gap: var(--inner-pad-sm);
+  padding: var(--inner-pad);
+}
+
+@media (width <= --theme(--breakpoint-xl)) {
+  .type-card {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .type-name {
+    white-space: normal;
+  }
+
+  .type-weights,
+  .type-steps {
+    grid-column: auto;
+  }
+
+  /* Pares regular/cursiva: 2 columnas mientras quepan, si no 1. */
+  .type-weights {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, max(calc(50% - var(--stroke-xs) * var(--space)), 9em)), 1fr)
+    );
+  }
+
+  .type-weights li {
+    justify-items: stretch;
+    white-space: normal;
+  }
+}
+
+@media (width <= --theme(--breakpoint-md)) {
+  /* Pasos en una sola columna. El código marca el ancho: la línea no se parte. */
+  .type-steps {
+    grid-template-columns: max-content;
+  }
+}

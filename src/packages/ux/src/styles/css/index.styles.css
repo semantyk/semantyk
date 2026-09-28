@@ -6,7 +6,7 @@
 @file: This file is the design system style entry for the Semantyk UX package.
 
 @created: 2026-09-23 15:03
-@modified: 2026-09-26 05:45
+@modified: 2026-09-27 18:07
 
 @since: 0.1.0-alpha.50
 @version: 0.1.0-alpha.50
@@ -33,26 +33,17 @@
  *   φⁿ·u ≈  3.1 · 4.9 · 8 · 12.9 · 16.4 · 20.9 · 26.9 · 33.9 · 42.9 · 54.8 · …
  */
 @theme inline {
-  /* Colors — shadcn roles */
+  /* Colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
+  --color-surface-raised: var(--surface-raised);
   --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
 
   /* Spacing → p-*, m-*, gap-*, h-*, size-*, … */
   --spacing: var(--space);
@@ -88,23 +79,6 @@
   --text-4xl: var(--spacing-10);
   --text-4xl--line-height: var(--leading-none);
 
-  /* Size roles — font family is set by the consumer */
-  --text-display-1: var(--text-4xl);
-  --text-display-2: var(--text-3xl);
-  --text-display-3: var(--text-2xl);
-  --text-display-4: var(--text-xl);
-  --text-display-5: var(--text-lg);
-  --text-heading-1: var(--text-2xl);
-  --text-heading-2: var(--text-xl);
-  --text-heading-3: var(--text-lg);
-  --text-heading-4: var(--text-base);
-  --text-heading-5: var(--text-sm);
-  --text-body-xl: var(--text-xl);
-  --text-body-lg: var(--text-lg);
-  --text-body-md: var(--text-base);
-  --text-body-sm: var(--text-sm);
-  --text-body-xs: var(--text-xs);
-
   /* Radius → rounded-* */
   --radius-sm: calc(var(--radius) * pow(var(--phi), -1));
   --radius-md: var(--radius);
@@ -133,8 +107,6 @@
   /* indicator inset + indicator + gap ≈ 25.9 */
   --control-trailing: calc(var(--spacing-3) + var(--spacing-4) + var(--spacing-2));
   --control-menu-max: calc(var(--u) * pow(var(--phi), 8)); /* ≈ 376 */
-  --focus-ring-width: calc(var(--stroke-sm) * var(--space)); /* ≈ 1.6 */
-  --focus-ring-offset: calc(var(--stroke-md) * var(--space)); /* = 2 */
 }
 
 /* Outline (not box-shadow): follows the control's radius and corner-shape. */
@@ -142,7 +114,7 @@
   outline: none;
 
   &:focus-visible {
-    outline: var(--focus-ring-width) solid var(--ring);
-    outline-offset: var(--focus-ring-offset);
+    outline: calc(var(--stroke-sm) * var(--space)) solid var(--primary);
+    outline-offset: calc(var(--stroke-md) * var(--space));
   }
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { IdentityShowcase } from "@/ux/components/organisms/IdentityShowcase";
+import { IdentityShowcase } from "./IdentityShowcase";
 import { MandalaFrame } from "@/ux/components/organisms/MandalaFrame";
 import { PageHeader } from "@/ux/components/organisms/PageHeader";
 import { useDesignSystem } from "./DesignSystem.hook";

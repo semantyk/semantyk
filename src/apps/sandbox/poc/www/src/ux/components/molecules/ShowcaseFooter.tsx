@@ -1,7 +1,11 @@
+import Link from "next/link";
+
 export function ShowcaseFooter() {
   return (
     <footer className="page-footer">
-      <span className="footer-name">Semantyk</span>
+      <Link href="/" className="footer-name">
+        Semantyk
+      </Link>
       <span>©</span>
       <span>2026</span>
     </footer>

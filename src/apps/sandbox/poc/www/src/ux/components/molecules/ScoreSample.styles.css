@@ -1,0 +1,22 @@
+.score-stage {
+  position: relative;
+  min-width: 0;
+}
+
+.score-stage > .tool {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+.score-host {
+  min-width: 0;
+}
+
+.score-host svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  color: inherit;
+  fill: currentColor;
+}

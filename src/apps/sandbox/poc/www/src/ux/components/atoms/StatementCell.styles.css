@@ -1,0 +1,28 @@
+@reference "@semantyk/ux/styles";
+
+.statement-cell {
+  container-type: inline-size;
+  text-align: center;
+}
+
+.statement {
+  font-size: calc(100cqi * pow(var(--phi), -6));
+  line-height: var(--leading-tight);
+}
+
+.statement-cell--featured > .statement {
+  font-size: calc(100cqi * pow(var(--phi), -5));
+  white-space: pre;
+}
+
+.statement-cell > h2 {
+  font-family: var(--font-mono);
+  font-size: var(--text-base);
+  line-height: var(--leading-snug);
+}
+
+@media (width <= --theme(--breakpoint-md)) {
+  .statement-cell--featured {
+    order: -1;
+  }
+}

@@ -1,0 +1,13 @@
+/* row-gap (no gap): como subgrid en tipografía hereda las hairlines del padre. */
+.block-subsection {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  row-gap: var(--inner-pad-sm);
+}
+
+.subhead {
+  font-family: var(--font-serif);
+  font-size: var(--text-xl);
+  line-height: var(--leading-snug);
+}

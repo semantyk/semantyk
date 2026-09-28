@@ -1,0 +1,14 @@
+@reference "@semantyk/ux/styles";
+
+.color-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--section-gap) var(--inner-pad);
+  align-items: start;
+}
+
+@media (width <= --theme(--breakpoint-md)) {
+  .color-panels {
+    grid-template-columns: 1fr;
+  }
+}

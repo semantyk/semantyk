@@ -6,7 +6,7 @@
 @file: This file defines the φ primitives for the Semantyk design system.
 
 @created: 2026-09-24 14:47
-@modified: 2026-09-26 05:45
+@modified: 2026-09-27 18:02
 
 @since: 0.1.0-alpha.50
 @version: 0.1.0-alpha.50
@@ -34,11 +34,11 @@
   /* Radius base — ladder in @theme as rounded-* */
   --radius: calc(var(--u) * var(--phi-inv)); /* ≈ 4.9px */
 
-  /* Stroke — unitless. Icons: vector-effect:non-scaling-stroke.
-   * Borders: × var(--space). */
-  --stroke-xs: pow(var(--phi), 0.5); /* ≈ 1.272 */
+  /* Stroke — unitless. Icons: stroke-width + vector-effect:non-scaling-stroke.
+   * Rules: × var(--space). xs is 1px so a border and a gap paint the same width. */
+  --stroke-xs: 1; /* 1px — rules */
   --stroke-sm: var(--phi); /* ≈ 1.618 */
-  --stroke-md: calc(var(--phi) + pow(var(--phi), -2)); /* = 2 — icons default */
+  --stroke-md: calc(var(--phi) + pow(var(--phi), -2)); /* = 2 — icons */
   --stroke-lg: pow(var(--phi), 2); /* ≈ 2.618 */
   --stroke-xl: pow(var(--phi), 2.5); /* ≈ 3.330 */
 

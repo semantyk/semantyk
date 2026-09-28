@@ -1,0 +1,30 @@
+@reference "@semantyk/ux/styles";
+
+.type-code {
+  position: relative;
+  /* 2 cifras, el icono de plegado, y el píxel que Monaco redondea. */
+  --code-gutter: calc(2ch + 28px);
+  width: max-content;
+  min-width: max-content;
+  overflow: clip;
+  font-size: var(--text-sm);
+  line-height: var(--text-sm--line-height);
+}
+
+.type-code-measure {
+  visibility: hidden;
+  white-space: pre;
+  font: inherit;
+  padding: var(--inner-pad);
+  padding-inline-start: calc(var(--code-gutter) + var(--inner-pad));
+}
+
+.type-code-editor {
+  position: absolute;
+  inset: var(--inner-pad);
+}
+
+.type-code .monaco-editor,
+.type-code .monaco-editor .overflow-guard {
+  outline: none;
+}

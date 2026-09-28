@@ -1,32 +1,35 @@
 @reference "@semantyk/ux/styles";
 
-:root {
-  /* Gutter de página = padding de sección: un solo aire, φ⁻⁶ del viewport. */
-  --section-gap: clamp(var(--spacing-4), calc(100vw * pow(var(--phi), -6)), var(--spacing-8));
-  --page-gutter: var(--section-gap);
-  --content-max: calc(var(--u) * pow(var(--phi), 10.5)); /* ≈ 1251 = breakpoint-xl */
-  --lead-gap: calc(var(--section-gap) / 2);
-  --inner-pad: calc(var(--section-gap) * var(--phi-inv));
-  --inner-pad-sm: calc(var(--section-gap) * pow(var(--phi), -2));
-  --sub-content-gap: var(--inner-pad-sm);
+@import "../atoms/Divider.styles.css";
+@import "../atoms/ShowcaseSection.styles.css";
+@import "../atoms/StatementCell.styles.css";
+@import "../atoms/Subsection.styles.css";
+@import "../atoms/TypeSample.styles.css";
+@import "../molecules/CodeSample.styles.css";
+@import "../molecules/HeaderTools.styles.css";
+@import "../molecules/Palette.styles.css";
+@import "../molecules/ScoreSample.styles.css";
+@import "../molecules/ShowcaseFooter.styles.css";
+@import "../molecules/SwatchCard.styles.css";
+@import "../molecules/TypeCard.styles.css";
+@import "../organisms/BrandBlock.styles.css";
+@import "../organisms/ColorBlock.styles.css";
+@import "../organisms/MandalaFrame.styles.css";
+@import "../organisms/PageHeader.styles.css";
+@import "../organisms/PhilosophyBlock.styles.css";
+@import "../organisms/TypeBlock.styles.css";
 
-  --shell-frame-width: calc(var(--stroke-xs) * var(--space));
+:root {
+  /* Padding de página: un solo aire, φ⁻⁶ del viewport. */
+  --section-gap: clamp(var(--spacing-4), calc(100vw * pow(var(--phi), -6)), var(--spacing-8));
+  --inner-pad: calc(var(--section-gap) * var(--phi-inv));
+  --inner-pad-sm: calc(var(--inner-pad) * var(--phi-inv));
+
   --shell-frame-color: var(--primary);
-  --shell-frame: var(--shell-frame-width) solid var(--shell-frame-color);
+  --shell-frame: calc(var(--stroke-xs) * var(--space)) solid var(--shell-frame-color);
   /* --r-adaptive (px) lo escribe adaptive-radius.ts: lado menor de las secciones × pct. */
   --r-adaptive-pct: pow(var(--phi), -5);
-  --r-adaptive-fallback: calc(100% * var(--r-adaptive-pct));
-  --shell-radius: var(--r-adaptive, var(--r-adaptive-fallback));
-  --type-hairline: var(--shell-frame-width);
-  --type-hairline-color: var(--shell-frame-color);
-
-  --tool-size: var(--spacing-8);
-  --tool-icon-size: calc(var(--tool-size) * var(--phi-inv));
-  --tool-radius: calc(var(--tool-size) / 2);
-  --tool-menu-pad: var(--spacing-1);
-  --tool-item-height: calc(var(--tool-size) - 2 * var(--tool-menu-pad));
-
-  --ease: var(--default-transition-duration) ease-in-out;
+  --shell-radius: var(--r-adaptive, calc(100% * var(--r-adaptive-pct)));
 }
 
 /* Registrada para que el color del marco participe en la transición de tema. */
@@ -36,12 +39,12 @@
   initial-value: transparent;
 }
 
-/* Registrada para que getComputedStyle dé un número, no el calc().
- * initial-value no admite var(): φ⁻⁵ literal. */
+/* Registrada para que getComputedStyle dé un número.
+ * initial-value no admite var(); el valor real es el de :root, φ⁻⁵. */
 @property --r-adaptive-pct {
   syntax: "<number>";
   inherits: true;
-  initial-value: 0.09017;
+  initial-value: 0;
 }
 
 html {
@@ -50,15 +53,15 @@ html {
   font-family: var(--font-sans);
   font-size: var(--text-base);
   line-height: var(--leading-normal);
-  overflow-x: clip;
+  overflow-x: auto;
 }
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     transition:
-      background-color var(--ease),
-      color var(--ease),
-      --shell-frame-color var(--ease);
+      background-color var(--default-transition-duration) ease-in-out,
+      color var(--default-transition-duration) ease-in-out,
+      --shell-frame-color var(--default-transition-duration) ease-in-out;
   }
 }
 
@@ -72,11 +75,10 @@ html.theme-swap {
   animation-timing-function: ease-in-out;
 }
 
-/* Hairlines en --card (no transparent): ese fondo es el que asoma bajo el borde transparente. */
+/* El marco desaparece. Los separadores internos siguen en --primary. */
 [data-shell-borders="off"] {
   --shell-frame-color: transparent;
-  --type-hairline: 0px;
-  --type-hairline-color: var(--card);
+  --shell-frame: 0 solid transparent;
 }
 
 /* Page shell */
@@ -85,8 +87,9 @@ html.theme-swap {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--section-gap);
-  padding: var(--page-gutter);
+  gap: calc(var(--section-gap) / 2);
+  padding: var(--section-gap);
+  padding-bottom: calc(var(--section-gap) / 2);
 }
 
 .design-system--frame {
@@ -98,613 +101,34 @@ html.theme-swap {
   corner-shape: squircle;
 }
 
-.mandala-frame {
-  display: block;
-  width: 100%;
-  border: 0;
-  overflow: hidden;
-  background: var(--background);
-}
-
-.page-stack,
-.page-footer {
-  width: 100%;
-  max-width: var(--content-max);
-}
-
 .page-stack {
+  width: 100%;
+  min-width: min-content;
+  max-width: var(--breakpoint-xl);
   container-type: inline-size;
   display: flex;
   flex-direction: column;
   gap: var(--section-gap);
 }
 
-.page-footer {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
-  gap: var(--spacing-2);
-  font-size: var(--text-body-sm);
-  font-weight: 500;
-  line-height: var(--leading-tight);
-  color: light-dark(var(--gray-9), var(--gray-11));
-}
+/* Marco compartido. El radio pleno es de sección; las celdas lo topan. */
 
-.brand-name,
-.footer-name {
-  letter-spacing: -0.03em;
-}
-
-/* Header */
-
-.page-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--inner-pad);
-}
-
-.page-header h1 {
-  font-family: var(--font-serif);
-  font-size: min(var(--text-display-2), calc(100cqi * pow(var(--phi), -4.5)));
-  font-weight: 600;
-  line-height: var(--leading-none);
-}
-
-.page-header-tools {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-4);
-}
-
-.tool,
-.tool-menu {
-  border-radius: var(--tool-radius);
-  border-width: var(--shell-frame-width);
-  border-color: var(--shell-frame-color);
-  background: var(--card);
-}
-
-.tool {
-  height: var(--tool-size);
-  color: var(--primary);
-}
-
-.tool svg {
-  stroke-width: var(--stroke-md);
-}
-
-.tool svg * {
-  vector-effect: non-scaling-stroke;
-}
-
-.tool[data-slot="select-trigger"] {
-  color: var(--foreground);
-  line-height: var(--leading-none);
-}
-
-.tool[data-slot="select-trigger"] svg,
-.tool-menu svg {
-  color: var(--primary);
-}
-
-.tool-icon {
-  width: var(--tool-size);
-  flex-shrink: 0;
-}
-
-.tool-icon svg {
-  width: var(--tool-icon-size);
-  height: var(--tool-icon-size);
-}
-
-.tool-menu {
-  padding: var(--tool-menu-pad);
-  box-shadow: none;
-}
-
-.tool-menu [data-slot="select-item"] {
-  min-height: var(--tool-item-height);
-  padding-block: 0;
-  border-radius: calc(var(--tool-radius) - var(--tool-menu-pad));
-}
-
-.tool-menu [data-slot="select-item"][data-highlighted] {
-  background: color-mix(in oklch, var(--primary) var(--emphasis), transparent);
-  color: inherit;
-}
-
-/* Divider: las líneas ceden espacio al rótulo (≈ ancho de «03 • AUDITIVA»). */
-
-.divider {
-  --divider-label: 11.5em;
-  display: flex;
-  align-items: center;
-  gap: min(var(--section-gap), max(var(--spacing-3), calc((100% - var(--divider-label)) / 2)));
-  padding-inline: max(0px, min(calc(3 * var(--section-gap)), calc(50% - var(--divider-label) / 2 - var(--section-gap))));
-  color: var(--muted-foreground);
-  font-family: var(--font-mono);
-  font-size: var(--text-lg);
-  letter-spacing: calc(1em * pow(var(--phi), -3.5));
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.divider::before,
-.divider::after {
-  content: "";
-  flex: 1;
-  height: var(--space);
-  background: var(--primary);
-  transform: scaleY(var(--stroke-sm));
-}
-
-/* Blocks */
-
-.block,
-.statement-cell {
+.shell {
   display: flex;
   flex-direction: column;
-  gap: var(--lead-gap);
+  gap: var(--inner-pad);
   padding: var(--section-gap);
   border: var(--shell-frame);
-  background: var(--muted);
-  overflow-x: clip;
+  background: var(--surface-raised);
 }
 
-.block {
-  border-radius: var(--shell-radius);
+.statement-cell,
+.score-cell {
+  border-radius: min(var(--shell-radius), var(--spacing-10));
 }
 
-.block > h2 {
-  font-family: var(--font-serif);
-  font-size: var(--text-display-3);
-  font-weight: 500;
-  line-height: var(--leading-snug);
-}
-
-.block-body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--section-gap);
-}
-
-.subhead {
-  font-family: var(--font-serif);
-  font-size: var(--text-xl);
-  line-height: var(--leading-snug);
-}
-
-/* row-gap (no gap): como subgrid en tipografía hereda las hairlines del padre. */
-.block-subsection {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  row-gap: var(--sub-content-gap);
-}
-
-/* Brand lockup — proporciones fijas del lockup original (isotipo = 350 u). */
-
-.brand {
-  --mark: min(calc(var(--u) * pow(var(--phi), 7.25)), calc(100cqi * var(--phi-inv)));
-  --unit: calc(var(--mark) / 350);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: calc(10 * var(--unit));
-}
-
-.brand-lockup {
-  display: grid;
-  justify-items: center;
-  row-gap: calc(15 * var(--unit));
-}
-
-.brand-logo {
-  width: var(--mark);
-  height: var(--mark);
-  overflow: visible;
-}
-
-.brand-logo path {
-  fill: currentColor;
-}
-
-.brand-logo circle {
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 10;
-}
-
-.brand-name,
-.brand-lema {
-  white-space: nowrap;
-}
-
-.brand-name {
-  font-size: calc(100 * var(--unit));
-  font-weight: 600;
-}
-
-.brand-lema,
-.statement-cell > h2 {
+.eyebrow {
   font-style: italic;
   color: var(--gray-10);
   text-transform: uppercase;
-}
-
-.brand-lema {
-  font-size: calc(31.812 * var(--unit));
-  font-weight: 500;
-  letter-spacing: 0.1em;
-}
-
-/* Philosophy */
-
-.statement-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--section-gap);
-}
-
-.statement-cell {
-  --fit: 6.2;
-  container-type: inline-size;
-  border-radius: min(var(--shell-radius), var(--spacing-10));
-  text-align: center;
-}
-
-/* --fit compartido: «Propósito» siempre en dos líneas. */
-.statement-cell--featured {
-  --fit: 9.2;
-}
-
-.statement {
-  font-size: calc(var(--fit) * 1cqi);
-  line-height: var(--leading-tight);
-}
-
-.statement-cell--featured > .statement {
-  white-space: pre;
-}
-
-.statement-cell > h2 {
-  font-family: var(--font-mono);
-  font-size: var(--text-body-md);
-  line-height: var(--leading-snug);
-}
-
-/* Color */
-
-.color-panels {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--section-gap) var(--lead-gap);
-  align-items: start;
-}
-
-.palette {
-  --palette-cols: 4;
-  --swatch-radius: calc(var(--u) * pow(var(--phi), 2.5));
-  --swatch-inner-radius: calc(var(--swatch-radius) * var(--phi-inv));
-  display: grid;
-  grid-template-columns: repeat(var(--palette-cols), minmax(0, 1fr));
-  gap: var(--sub-content-gap);
-}
-
-.palette-neutrals {
-  --palette-cols: 7;
-}
-
-.swatch-card {
-  container-type: inline-size;
-  padding: var(--spacing-2);
-  border: var(--shell-frame);
-  border-radius: var(--swatch-radius);
-  background: var(--card);
-}
-
-.swatch {
-  height: var(--spacing-10);
-  border-radius: var(--swatch-inner-radius);
-  background: light-dark(var(--c-light), var(--c-dark));
-}
-
-.swatch-meta {
-  display: grid;
-  grid-template-columns: var(--spacing-4) 1fr var(--spacing-4);
-  align-items: center;
-  gap: var(--spacing-1);
-  padding: var(--spacing-2) var(--spacing-1) 0;
-}
-
-.swatch-card--gray .swatch-meta {
-  grid-template-columns: 1fr;
-}
-
-.swatch-name {
-  min-width: 0;
-  font-size: var(--text-body-sm);
-  font-weight: 500;
-  line-height: var(--leading-tight);
-  text-align: center;
-}
-
-.swatch-chip {
-  width: var(--spacing-4);
-  height: var(--spacing-4);
-  border-radius: 50%;
-}
-
-.swatch-chip--light {
-  background: var(--c-light);
-}
-
-.swatch-chip--dark {
-  background: var(--c-dark);
-}
-
-.swatch-hexes {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--spacing-1);
-  padding: var(--spacing-1) var(--spacing-1) 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-xs);
-  line-height: var(--leading-tight);
-  color: var(--muted-foreground);
-}
-
-.swatch-card--gray .swatch-hexes {
-  justify-content: center;
-}
-
-.swatch-hexes span {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-@container (width < 7em) {
-  .swatch-card:not(.swatch-card--gray) .swatch-meta {
-    grid-template-columns: 1fr 1fr;
-    justify-items: center;
-  }
-
-  .swatch-name {
-    grid-column: 1 / -1;
-    grid-row: 1;
-  }
-}
-
-@container (width < 6em) {
-  .swatch-hexes {
-    flex-direction: column;
-    align-items: center;
-  }
-}
-
-/* Typography — subgrid compartido: nombre | peso | cursiva | pasos. */
-
-.type-families {
-  display: grid;
-  grid-template-columns: max-content max-content max-content minmax(0, 1fr);
-  column-gap: var(--type-hairline);
-  row-gap: var(--section-gap);
-}
-
-.type-families > .block-subsection {
-  display: grid;
-  grid-template-columns: subgrid;
-  grid-column: 1 / -1;
-  align-content: start;
-}
-
-.type-families .subhead {
-  grid-column: 1 / -1;
-}
-
-/* Hairlines: gap del grid sobre fondo del color del marco. */
-.type-card,
-.type-weights,
-.type-steps {
-  gap: var(--type-hairline);
-  background: var(--type-hairline-color);
-}
-
-.type-card {
-  display: grid;
-  grid-template-columns: subgrid;
-  grid-column: 1 / -1;
-  border: var(--shell-frame);
-  border-radius: calc(var(--shell-radius) * pow(var(--phi), -2));
-  overflow: hidden;
-  min-width: 0;
-  color: light-dark(var(--gray-20), var(--gray-1));
-}
-
-.type-card.font-serif {
-  font-synthesis: none;
-}
-
-.type-name,
-.type-weights li,
-.type-steps > * {
-  background: var(--card);
-}
-
-.type-name,
-.type-weights li {
-  display: grid;
-  place-items: center;
-  text-align: center;
-}
-
-.type-name {
-  padding: var(--inner-pad);
-  font-size: var(--text-lg);
-  line-height: var(--leading-tight);
-}
-
-/* Pares regular/cursiva en tracks compartidos del padre (subgrid). */
-.type-weights {
-  grid-column: 2 / 4;
-  display: grid;
-  grid-template-columns: subgrid;
-  grid-auto-rows: 1fr;
-  font-size: var(--text-body-md);
-  line-height: var(--leading-snug);
-}
-
-.type-weights li {
-  padding: var(--inner-pad-sm);
-  white-space: nowrap;
-}
-
-/* Escala (1fr) toma el sobrante; cuerpo (max-content) al ancho real de las muestras. */
-.type-steps {
-  grid-column: 4;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) max-content;
-}
-
-.type-col {
-  display: grid;
-  align-content: space-between;
-  justify-items: start;
-  gap: var(--sub-content-gap);
-  padding: var(--inner-pad);
-  min-width: 0;
-}
-
-/* Registrada para que Monaco lea el padding resuelto en px. */
-@property --code-pad {
-  syntax: "<length>";
-  inherits: true;
-  initial-value: 0px;
-}
-
-.type-code {
-  --code-pad: var(--inner-pad);
-  position: relative;
-  width: max-content;
-  max-width: 100%;
-  /* Alto real de Monaco (wrap incluido); la medida oculta solo da el ancho. */
-  height: var(--code-h, auto);
-  overflow: clip;
-  font-size: var(--text-body-sm);
-  line-height: var(--text-sm--line-height);
-}
-
-.type-code-measure {
-  visibility: hidden;
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  font: inherit;
-  padding-block: var(--code-pad);
-  /* ≈ gutter de Monaco: números de línea + plegado. */
-  padding-inline: calc(5ch + var(--spacing-8)) var(--code-pad);
-}
-
-.type-code-editor {
-  position: absolute;
-  inset: 0;
-}
-
-.type-quiet {
-  color: light-dark(var(--gray-18), var(--gray-3));
-}
-
-.type-row {
-  display: grid;
-  grid-template-columns: var(--spacing-8) minmax(0, max-content);
-  gap: var(--spacing-3);
-  align-items: center;
-  max-width: 100%;
-  white-space: nowrap;
-}
-
-.type-row > :first-child {
-  font-family: var(--font-mono);
-  font-size: var(--text-body-sm);
-  line-height: var(--leading-none);
-  color: var(--muted-foreground);
-}
-
-.type-row > :last-child {
-  line-height: var(--leading-tight);
-}
-
-/* Ellipsis en escala (track 1fr); en cuerpo rompería el max-content de la columna. */
-.type-steps > :first-child .type-row > :last-child {
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-@media (width <= --theme(--breakpoint-xl)) {
-  .type-families,
-  .type-families > .block-subsection,
-  .type-card {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .type-weights,
-  .type-steps {
-    grid-column: auto;
-  }
-
-  /* Pares regular/cursiva: 2 columnas mientras quepan, si no 1. */
-  .type-weights {
-    grid-template-columns: repeat(
-      auto-fit,
-      minmax(min(100%, max(calc(50% - var(--type-hairline)), 9em)), 1fr)
-    );
-  }
-
-  .type-weights li {
-    justify-items: stretch;
-    white-space: normal;
-  }
-
-  /* El código ocupa toda su celda: si no, asoma la hairline a su derecha. */
-  .type-code {
-    width: auto;
-  }
-}
-
-@media (width <= --theme(--breakpoint-md)) {
-  .color-panels {
-    grid-template-columns: 1fr;
-  }
-
-  .statement-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .statement-cell--featured {
-    order: -1;
-  }
-
-  .palette-neutrals {
-    --palette-cols: 4;
-  }
-
-  /* Pasos en una sola columna cuando no caben escala + cuerpo. */
-  .type-steps {
-    grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (width <= --theme(--breakpoint-sm)) {
-  .palette {
-    --palette-cols: 2;
-  }
-
-  /* Columna angosta: el tag sube sobre la muestra. */
-  .type-row {
-    grid-template-columns: minmax(0, max-content);
-    gap: var(--spacing-1);
-  }
 }

@@ -6,7 +6,7 @@ export function BrandBlock() {
       <Isotipo />
       <div className="brand-lockup">
         <p className="brand-name">Semantyk</p>
-        <p className="brand-lema">Curiosidad y asombro</p>
+        <p className="brand-lema eyebrow">Curiosidad y asombro</p>
       </div>
     </div>
   );

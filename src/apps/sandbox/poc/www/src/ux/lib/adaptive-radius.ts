@@ -1,6 +1,8 @@
 const SHELL = "[data-shell]";
+/** φ⁻¹. Una sección más baja que esto, frente a la mayor, usa el radio y no lo define. */
+const SHARE = 2 / (1 + Math.sqrt(5));
 
-/** Page sections share one radius. The smaller cells use it; they do not shrink it. */
+/** Page sections share one radius. A short section uses it; it does not shrink it. */
 function updateAdaptiveRadius() {
   const root = document.documentElement;
   const sources = [...document.querySelectorAll<HTMLElement>(SHELL)];
@@ -12,10 +14,11 @@ function updateAdaptiveRadius() {
   const pct = parseFloat(getComputedStyle(root).getPropertyValue("--r-adaptive-pct"));
   if (!(pct > 0)) return;
 
-  const radius = Math.min(
-    ...sources.map((el) => Math.min(el.offsetWidth, el.offsetHeight) * pct),
-  );
-  root.style.setProperty("--r-adaptive", `${radius}px`);
+  const sides = sources.map((el) => Math.min(el.offsetWidth, el.offsetHeight));
+  const largest = Math.max(...sides);
+  const defining = sides.filter((side) => side >= largest * SHARE);
+  const basis = Math.min(...(defining.length ? defining : sides));
+  root.style.setProperty("--r-adaptive", `${basis * pct}px`);
 }
 
 /** Keeps `--r-adaptive` in sync with the current `[data-shell]` sections; returns the cleanup. */

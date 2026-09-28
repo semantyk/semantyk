@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { cn } from "@semantyk/ux/lib/utils";
 import { Subsection } from "@/ux/components/atoms/Subsection";
 
 export function Palette({

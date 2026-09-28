@@ -15,23 +15,25 @@ export type TypeCardProps = {
 export function TypeCard({ font, name, weights, columns, sample }: TypeCardProps) {
   return (
     <article className={`type-card ${font}`}>
-      <p className="type-name">{name}</p>
-      <ul className="type-weights">
-        {weights.map((weight) => (
-          <li key={weight.label} className={weight.className}>
-            {weight.label}
-          </li>
-        ))}
-      </ul>
-      <div className="type-steps">
-        {sample}
-        {columns.map((column) => (
-          <div key={column[0].tag} className="type-col">
-            {column.map((step) => (
-              <TypeSample key={step.tag} {...step} />
-            ))}
-          </div>
-        ))}
+      <div className="type-grid">
+        <p className="type-name">{name}</p>
+        <ul className="type-weights">
+          {weights.map((weight) => (
+            <li key={weight.label} className={weight.className}>
+              {weight.label}
+            </li>
+          ))}
+        </ul>
+        <div className="type-steps">
+          {sample}
+          {columns.map((column) => (
+            <div key={column[0].tag} className="type-col">
+              {column.map((step) => (
+                <TypeSample key={step.tag} {...step} />
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
     </article>
   );

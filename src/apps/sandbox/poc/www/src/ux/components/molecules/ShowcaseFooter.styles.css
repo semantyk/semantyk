@@ -1,0 +1,20 @@
+.page-footer {
+  width: 100%;
+  max-width: var(--breakpoint-xl);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: var(--spacing-1);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: var(--leading-tight);
+  color: light-dark(var(--gray-9), var(--gray-11));
+}
+
+.footer-name {
+  letter-spacing: -0.03em;
+}
+
+a.footer-name {
+  text-decoration: underline;
+}

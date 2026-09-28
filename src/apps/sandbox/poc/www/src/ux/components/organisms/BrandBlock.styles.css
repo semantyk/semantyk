@@ -1,0 +1,58 @@
+/* Isotipo en φ. Nombre y lema a √φ de su ancho.
+   El page-stack ya separa con un hueco de sección; el margen suma el segundo. */
+
+.brand {
+  --mark: min(calc(var(--u) * pow(var(--phi), 7.25)), calc(100cqi * var(--phi-inv)));
+  --unit: calc(var(--mark) / 350);
+  --lock-gap: calc(30 * var(--unit));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--lock-gap);
+  margin-block: var(--section-gap);
+}
+
+.brand-lockup {
+  container-type: inline-size;
+  display: grid;
+  justify-items: center;
+  width: calc(var(--mark) * pow(var(--phi), 0.5));
+  row-gap: var(--lock-gap);
+}
+
+.brand-logo {
+  width: var(--mark);
+  height: var(--mark);
+  overflow: visible;
+}
+
+.brand-logo path {
+  fill: currentColor;
+}
+
+.brand-logo circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 10;
+}
+
+.brand-name,
+.brand-lema {
+  margin: 0;
+  white-space: nowrap;
+  line-height: 1;
+}
+
+.brand-name {
+  /* Avance de «Semantyk» en em, con tracking −0.03em. */
+  font-size: calc(100cqi / 4.64188);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.brand-lema {
+  /* Avance de «CURIOSIDAD Y ASOMBRO» en em, con tracking 0.1em. */
+  font-size: calc(100cqi / 14.59258);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
