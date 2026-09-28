@@ -65,7 +65,7 @@ export const FAMILIES: TypeFamily[] = [
     ],
   },
   {
-    title: "Sans-serif",
+    title: "Sans",
     font: "font-sans",
     name: "Plus Jakarta Sans",
     weights: withItalics([
