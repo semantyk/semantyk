@@ -1,0 +1,29 @@
+#–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+# `compose.override.yaml`
+# @organization: Semantyk
+# @project: Ecosystem
+#
+# @file: This file defines the `compose.override.yaml` module.
+#
+# @created: 2026-09-28 10:20
+# @modified: 2026-09-28 10:20
+#
+# @since: 0.1.0-alpha.50
+# @version: 0.1.0-alpha.50
+#
+# @author: Semantyk Team
+# @maintainer: Daniel Bakas <daniel@semantyk.com>
+# @copyright: Semantyk © 2026
+#–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+
+services:
+  auth:
+    environment:
+      CSS_BASE_URL: https://auth.semantyk.com:8455
+  id:
+    ports: !override
+      - "8455:443"
+    volumes: !override
+      - ./Caddyfile.local:/etc/caddy/Caddyfile:ro
+      - id-data:/data
+      - id-config:/config

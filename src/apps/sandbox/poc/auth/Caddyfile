@@ -1,0 +1,9 @@
+auth.semantyk.com {
+	tls internal
+	reverse_proxy auth:3000
+}
+
+id.semantyk.com {
+	tls internal
+	redir https://auth.semantyk.com/semantyk/profile/card 303
+}

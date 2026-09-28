@@ -1,0 +1,170 @@
+html {
+  --ink: #1c1c1c;
+  --muted: #5c5c5c;
+  --paper: #f6f4ef;
+  --line: #1c1c1c;
+  height: 100%;
+  background: var(--ink);
+  overscroll-behavior: none;
+}
+
+body, input, button {
+  font: 16px/1.5 ui-sans-serif, system-ui, sans-serif;
+  color: var(--ink);
+}
+
+body {
+  box-sizing: border-box;
+  max-width: 40rem;
+  margin: 2rem auto;
+  padding: 2rem 2.5rem 1.25rem;
+  background: var(--paper);
+}
+
+header {
+  margin: 0 0 1.5rem;
+}
+
+header a {
+  color: var(--ink);
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+}
+
+main h1 {
+  margin: 0.5rem 0 0;
+  font-size: 1.75rem;
+  font-weight: 650;
+}
+
+main p {
+  margin: 0.75rem 0;
+}
+
+a {
+  color: var(--ink);
+}
+
+footer {
+  margin-top: 2rem;
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+footer a {
+  color: inherit;
+}
+
+fieldset {
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+fieldset > legend {
+  margin: 0.5rem 0 0;
+  font-size: 1.1rem;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+fieldset ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+fieldset ol li:not(.checkbox, .radio) {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 0.75rem;
+  align-items: center;
+  margin: 0.75rem 0;
+}
+
+fieldset li label {
+  font-weight: 600;
+}
+
+fieldset li.checkbox > label > input,
+fieldset li.radio > label > input {
+  margin: 0 0.5rem 0 0;
+}
+
+input {
+  border: 1px solid var(--line);
+  background: white;
+  padding: 0.4rem 0.5rem;
+}
+
+button {
+  cursor: pointer;
+  padding: 0.5rem 1.25rem;
+  border: 0;
+  background: var(--ink);
+  color: var(--paper);
+}
+
+button:disabled {
+  background: var(--muted);
+}
+
+button.alternate {
+  display: block;
+  padding: 0;
+  margin: 0.5rem 0;
+  background: none;
+  color: var(--ink);
+}
+
+p.error {
+  color: #8d1d1d;
+  font-weight: 600;
+}
+
+p.error:empty {
+  display: none;
+}
+
+p.actions, ul.actions {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 1rem 0;
+  padding: 0;
+}
+
+ul.actions > li {
+  list-style: none;
+}
+
+.hidden {
+  display: none;
+}
+
+form.loaded * {
+  max-height: 1000px;
+  transition: max-height 0.2s;
+}
+
+form .hidden:not(button) {
+  display: block;
+  max-height: 0;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  body {
+    margin: 0;
+    padding: 1.25rem;
+  }
+
+  fieldset ol li:not(.checkbox, .radio) {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}

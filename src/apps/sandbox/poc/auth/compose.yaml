@@ -1,0 +1,64 @@
+#––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+# `compose.yaml`
+# @organization: Semantyk
+# @project: Ecosystem
+#
+# @file: This file defines the Docker Compose services for the auth app.
+#
+# @created: 2026-09-23 13:40
+# @modified: 2026-09-23 13:40
+#
+# @since: 0.1.0-alpha.50
+# @version: 0.1.0-alpha.50
+#
+# @author: Semantyk Team
+# @maintainer: Daniel Bakas <daniel@semantyk.com>
+# @copyright: Semantyk © 2026
+#––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+
+name: semantyk
+
+services:
+  auth:
+    container_name: auth
+    image: solidproject/community-server:7.2.0
+    env_file:
+      - .env
+    environment:
+      CSS_BASE_URL: https://auth.semantyk.com
+      CSS_PORT: "3000"
+    entrypoint: ["sh", "/semantyk/entrypoint.sh"]
+    volumes:
+      - auth-data:/data
+      - ./entrypoint.sh:/semantyk/entrypoint.sh:ro
+      - ./src/seed/card$.ttl.hbs:/community-server/templates/pod/base/profile/card$.ttl.hbs:ro
+      - ./src/seed/index.html:/community-server/templates/root/static/index.html:ro
+      - ./src/seed/main.html.ejs:/community-server/templates/main.html.ejs:ro
+      - ./src/seed/main.css:/community-server/templates/styles/main.css:ro
+    networks:
+      - auth
+
+  id:
+    container_name: id
+    image: caddy:2
+    depends_on:
+      - auth
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - id-data:/data
+      - id-config:/config
+    networks:
+      - auth
+
+networks:
+  auth:
+    name: auth
+    driver: bridge
+
+volumes:
+  auth-data:
+  id-data:
+  id-config:
