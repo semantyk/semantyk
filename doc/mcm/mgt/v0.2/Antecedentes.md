@@ -1,3 +1,21 @@
+<!--–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+# `Antecedentes.md`
+@organization: Semantyk
+@project: Ecosystem
+
+@file: This file defines the `Antecedentes.md` module.
+
+@created: 2026-09-28 10:20
+@modified: 2026-09-28 10:20
+
+@since: 0.1.0-alpha.50
+@version: 0.1.0-alpha.50
+
+@author: Semantyk Team
+@maintainer: Daniel Bakas <daniel@semantyk.com>
+@copyright: Semantyk © 2026
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––-->
+
 # Antecedentes y nicho intelectual del MGT
 
 El **Modelo General de Transformación (MGT)** de Semantyk no nace en un vacío conceptual: hereda, integra y reformula veinticinco siglos de pensamiento sobre el cambio, distribuidos en al menos cuatro grandes tradiciones —filosofía de proceso, ontologías no-dualistas (orientales y occidentales), matemática categorial-computacional, e ingeniería del conocimiento contemporánea—. Su contribución no consiste en *inventar* sus piezas, sino en **reificar la correspondencia (Isología) como componente estructural obligatorio de una gramática unificada de la transformación**, articulada en siete posiciones, escalable del cosmos al restaurante, y simultáneamente computable sobre infraestructura semántica estándar (RDF/OWL/SPARQL). El MGT ocupa la intersección, hasta hoy escasamente habitada, entre la ambición ontológica de Whitehead o el pratītyasamutpāda y la tractabilidad operativa de las Triple Graph Grammars o el R2RML del W3C. Este capítulo recorre, componente por componente, los precedentes que respaldan al MGT, los que lo limitan y los que advierten sobre sus riesgos heredados.

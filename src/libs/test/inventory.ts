@@ -29,6 +29,7 @@ export type PathFilter = (relativePath: string) => boolean;
 export const ignoreVcsAndCaches: PathFilter = (relativePath) =>
   relativePath.includes("node_modules/") ||
   relativePath.includes(".git/") ||
+  relativePath.includes(".next/") ||
   relativePath.includes(".nx/") ||
   relativePath.endsWith(".gitkeep") ||
   relativePath.endsWith("next-env.d.ts");

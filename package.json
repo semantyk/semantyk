@@ -19,15 +19,21 @@
     "test": "nx run-many -t test --parallel=100%"
   },
   "dependencies": {
+    "@base-ui/react": "^1.8.0",
     "@tabler/icons-react": "^3.48.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
     "motion": "^13.4.4",
     "next": "^16.3.6",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
-    "tailwindcss": "^4.3.3"
+    "tailwind-merge": "^3.3.1",
+    "tailwindcss": "^4.3.3",
+    "verovio": "^6.3.0"
   },
   "devDependencies": {
     "@semantyk/test": "workspace:*",
+    "@tailwindcss/postcss": "^4.3.3",
     "@types/bun": "^1.4.2",
     "@types/node": "^26.6.3",
     "@types/react": "^19.3.0",

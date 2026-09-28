@@ -1,3 +1,21 @@
+/*–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+# `adaptive-radius.ts`
+@organization: Semantyk
+@project: Ecosystem
+
+@file: This file defines the `adaptive-radius.ts` module.
+
+@created: 2026-09-28 10:20
+@modified: 2026-09-28 10:20
+
+@since: 0.1.0-alpha.50
+@version: 0.1.0-alpha.50
+
+@author: Semantyk Team
+@maintainer: Daniel Bakas <daniel@semantyk.com>
+@copyright: Semantyk © 2026
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
+
 const SHELL = "[data-shell]";
 /** φ⁻¹. Una sección más baja que esto, frente a la mayor, usa el radio y no lo define. */
 const SHARE = 2 / (1 + Math.sqrt(5));
