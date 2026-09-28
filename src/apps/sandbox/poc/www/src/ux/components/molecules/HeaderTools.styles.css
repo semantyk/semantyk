@@ -13,7 +13,9 @@
 }
 
 .tool-menu {
+  padding: var(--spacing-1);
   background: var(--card);
+  box-shadow: none;
 }
 
 /* On the page, one step above the background. Inside a section, one step above that. */
@@ -53,11 +55,6 @@
 .tool-icon svg {
   width: calc(var(--spacing-8) * var(--phi-inv));
   height: calc(var(--spacing-8) * var(--phi-inv));
-}
-
-.tool-menu {
-  padding: var(--spacing-1);
-  box-shadow: none;
 }
 
 .tool-menu [data-slot="select-item"] {

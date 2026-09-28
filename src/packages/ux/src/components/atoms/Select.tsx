@@ -56,7 +56,7 @@ export function SelectContent({
         <SelectPrimitive.Popup
           data-slot="select-content"
           className={cn(
-            "w-fit min-w-(--anchor-width) overflow-hidden rounded-md border border-border bg-card p-1 text-foreground shadow-md",
+            "w-fit min-w-(--anchor-width) overflow-hidden rounded-md [corner-shape:squircle] border border-border bg-card p-1 text-foreground shadow-md",
             className,
           )}
           {...props}
@@ -85,7 +85,7 @@ export function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-default items-center rounded-md py-2 pr-(--control-trailing) pl-3 text-sm font-normal outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-selected:font-semibold",
+        "relative flex w-full cursor-default items-center rounded-md [corner-shape:squircle] py-2 pr-(--control-trailing) pl-3 text-sm font-normal outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-selected:font-semibold",
         className,
       )}
       {...props}
