@@ -20,7 +20,7 @@
 @startmindmap "INTENSIDAD"
 
 '* Imports
-!include ../../../../../src/packages/ux/styles/main.styles.puml
+!include ../../../../../src/packages/ux/src/styles/puml/main.styles.puml
 
 mainframe <<métricas>>\n**INTENSIDAD**\n{Dimensión}{1–5}
 
@@ -31,13 +31,12 @@ mainframe <<métricas>>\n**INTENSIDAD**\n{Dimensión}{1–5}
  * 4 · BAJA
  * 5 · MÍNIMA
 
-note right
-  C# Complejidad
-  I# Importancia
-  T# Plazo
-  P# Premura
-end note
-
 footer <size:8>Semantyk © 2026</size>
 
 @endmindmap
+
+' Epílogo
+' C# Complejidad
+' I# Importancia
+' T# Plazo
+' P# Premura

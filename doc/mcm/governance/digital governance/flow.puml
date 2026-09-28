@@ -20,7 +20,7 @@
 @startuml "FLUJO DE SERVICIOS DE GOBERNANZA"
 
 '* Imports
-!include ../../../../src/packages/ux/styles/main.styles.puml
+!include ../../../../src/packages/ux/src/styles/puml/main.styles.puml
 
 '* Main
 mainframe <<flujo>>\n**GOBERNANZA DIGITAL**

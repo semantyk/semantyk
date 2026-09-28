@@ -20,7 +20,7 @@
 @startmindmap "ARQUITECTURA DE 3 CAPAS"
 
 '* Imports
-!include ../../../../../src/packages/ux/styles/main.styles.puml
+!include ../../../../../src/packages/ux/src/styles/puml/main.styles.puml
 
 mainframe <<taxonomía>>\n**PLATAFORMA**\n(3 CAPAS)
 

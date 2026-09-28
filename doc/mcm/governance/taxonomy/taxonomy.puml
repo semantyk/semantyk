@@ -20,7 +20,7 @@
 @startmindmap "COMPONENTES DE LA GOBERNANZA"
 
 '* Imports
-!include ../../../../src/packages/ux/styles/main.styles.puml
+!include ../../../../src/packages/ux/src/styles/puml/main.styles.puml
 
 '* Main
 mainframe <<componentes>>\n**GOBERNANZA**

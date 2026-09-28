@@ -20,7 +20,7 @@
 @startuml "PLAZO ⨉ COMPLEJIDAD"
 
 '* Imports
-!include ../../../../src/packages/ux/styles/main.styles.puml
+!include ../../../../src/packages/ux/src/styles/puml/main.styles.puml
 
 <style>
 class {

@@ -20,7 +20,7 @@
 @startmindmap "TIPOS DE COMMIT"
 
 '* Imports
-!include ../../../../../src/packages/ux/styles/main.styles.puml
+!include ../../../../../src/packages/ux/src/styles/puml/main.styles.puml
 
 mainframe <<taxonomía>>\n**VERSIONAMIENTO**\n**DE COMMITS**
 

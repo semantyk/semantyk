@@ -20,7 +20,7 @@
 @startmindmap "IPO"
 
 '* Imports
-!include ../../../../../src/packages/ux/styles/main.styles.puml
+!include ../../../../../src/packages/ux/src/styles/puml/main.styles.puml
 
 mainframe <<fractal>>\n**IPO**\n(cada paso · proceso · capa)
 

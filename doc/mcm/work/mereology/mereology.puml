@@ -20,7 +20,7 @@
 @startuml "COMPOSICIÓN"
 
 '* Imports
-!include ../../../../src/packages/ux/styles/mereology.styles.puml
+!include ../../../../src/packages/ux/src/styles/puml/mereology.styles.puml
 
 '* Main
 mainframe <<mereología>>\n**TRABAJO**
