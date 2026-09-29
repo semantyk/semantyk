@@ -6,7 +6,7 @@
 @file: This file defines the light and dark theme roles for the Semantyk design system.
 
 @created: 2026-09-23 15:33
-@modified: 2026-09-28 00:28
+@modified: 2026-09-29 10:10
 
 @since: 0.1.0-alpha.50
 @version: 0.1.0-alpha.50
@@ -18,44 +18,34 @@
 
 /*
  * Role names follow shadcn/ui. Base roles differ per theme; the rest derive
- * from them. A theme applies via [data-theme] or .dark (lib/theme sets both).
+ * from them. light-dark() follows the system. A data-theme choice pins it.
  */
 
-:root,
-[data-theme="light"] {
-  color-scheme: light;
+:root {
+  color-scheme: light dark;
 
-  /* Lightest is paper. Each level behind it drops one gray-step. */
-  --card: var(--paper);
-  --surface-raised: oklch(from var(--card) calc(l - var(--gray-step)) c h);
-  --background: oklch(from var(--surface-raised) calc(l - var(--gray-step)) c h);
-  --foreground: var(--ink-dark);
-  --primary: var(--apricot-dark);
-  --muted-foreground: var(--gray-16);
-  --destructive: var(--wine-dark);
-  --border: color-mix(in oklch, var(--stone-dark) 20%, transparent);
-}
+  /* Light: paper, then one gray-step down per level behind it. */
+  --theme-light-card: var(--paper);
+  --theme-light-surface: oklch(from var(--theme-light-card) calc(l - var(--gray-step)) c h);
+  --theme-light-background: oklch(from var(--theme-light-surface) calc(l - var(--gray-step)) c h);
 
-[data-theme="dark"],
-.dark {
-  color-scheme: dark;
+  /* Dark: ink plus soft-l, then one gray-step up per level. */
+  --theme-dark-background: oklch(from var(--ink) calc(l + var(--soft-l)) c h);
+  --theme-dark-surface: oklch(from var(--theme-dark-background) calc(l + var(--gray-step)) c h);
+  --theme-dark-card: oklch(from var(--theme-dark-surface) calc(l + var(--gray-step)) c h);
 
-  /* One gray-step between levels, lifting off ink. */
-  --background: oklch(from var(--ink) calc(l + var(--soft-l)) c h);
-  --surface-raised: oklch(from var(--background) calc(l + var(--gray-step)) c h);
-  --card: oklch(from var(--surface-raised) calc(l + var(--gray-step)) c h);
-  --foreground: var(--paper-light);
-  --primary: var(--apricot-light);
-  --muted-foreground: var(--gray-5);
-  --destructive: var(--wine-light);
-  --border: color-mix(in oklch, var(--paper-light) 16%, transparent);
-}
+  --background: light-dark(var(--theme-light-background), var(--theme-dark-background));
+  --surface-raised: light-dark(var(--theme-light-surface), var(--theme-dark-surface));
+  --card: light-dark(var(--theme-light-card), var(--theme-dark-card));
+  --foreground: light-dark(var(--ink-dark), var(--paper-light));
+  --primary: light-dark(var(--apricot-dark), var(--apricot-light));
+  --muted-foreground: light-dark(var(--gray-16), var(--gray-5));
+  --destructive: light-dark(var(--wine-dark), var(--wine-light));
+  --border: light-dark(
+    color-mix(in oklch, var(--stone-dark) 20%, transparent),
+    color-mix(in oklch, var(--paper-light) 16%, transparent)
+  );
 
-/* Derived roles — redeclared on every theme scope so var() resolves against
- * that scope's base roles (custom properties inherit already resolved). */
-:root,
-[data-theme],
-.dark {
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
@@ -68,4 +58,12 @@
   --destructive-foreground: var(--paper-light);
   --input: var(--border);
   --ring: var(--primary);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
 }

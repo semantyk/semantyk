@@ -65,16 +65,6 @@ html {
   }
 }
 
-html.theme-swap {
-  transition: none;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: var(--default-transition-duration);
-  animation-timing-function: ease-in-out;
-}
-
 /* El marco se desvanece. El grosor se queda, para que el color salga igual que entra.
    Los separadores internos siguen en --primary. */
 [data-shell-borders="off"] {

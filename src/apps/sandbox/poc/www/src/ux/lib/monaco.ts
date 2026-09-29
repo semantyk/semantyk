@@ -6,7 +6,7 @@
 @file: This file defines the `monaco.ts` module.
 
 @created: 2026-09-28 10:20
-@modified: 2026-09-28 10:20
+@modified: 2026-09-29 10:10
 
 @since: 0.1.0-alpha.50
 @version: 0.1.0-alpha.50
@@ -16,6 +16,7 @@
 @copyright: Semantyk © 2026
 –––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
 
+import { pageTheme } from "@semantyk/ux/lib/theme";
 import { cssHex } from "@/ux/lib/color";
 
 const CDN = "https://cdn.jsdelivr.net/npm/monaco-editor@0.52.2/min/vs";
@@ -133,11 +134,11 @@ function defineTheme(monaco: Monaco, mode: Mode) {
   monaco.editor.setTheme(THEME);
 }
 
-/** Re-resolves the editor theme from the page `data-theme`. */
+/** Re-resolves the editor theme from the page scheme. */
 export function syncMonacoTheme() {
   const monaco = window.monaco;
   if (!monaco) return;
-  defineTheme(monaco, document.documentElement.dataset.theme === "dark" ? "dark" : "light");
+  defineTheme(monaco, pageTheme());
 }
 
 let loading: Promise<Monaco> | null = null;

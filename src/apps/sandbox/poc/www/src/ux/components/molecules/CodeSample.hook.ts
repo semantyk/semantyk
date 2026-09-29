@@ -6,7 +6,7 @@
 @file: This file defines the `CodeSample.hook.ts` module.
 
 @created: 2026-09-28 10:20
-@modified: 2026-09-28 10:20
+@modified: 2026-09-29 10:10
 
 @since: 0.1.0-alpha.50
 @version: 0.1.0-alpha.50
@@ -19,6 +19,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { subscribePageTheme } from "@semantyk/ux/lib/theme";
 import { loadMonaco, syncMonacoTheme, type MonacoEditor } from "@/ux/lib/monaco";
 import { LANGUAGE, registerLanguage, SOURCE } from "./CodeSample.logic";
 
@@ -72,12 +73,11 @@ export function useCodeSample() {
       })
       .catch(() => undefined);
 
-    const theme = new MutationObserver(syncMonacoTheme);
-    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    const stopTheme = subscribePageTheme(syncMonacoTheme);
 
     return () => {
       cancelled = true;
-      theme.disconnect();
+      stopTheme();
       editor?.dispose();
     };
   }, []);

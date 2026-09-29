@@ -1598,21 +1598,12 @@ LIMIT 25</pre>
             updateAdaptiveRadii();
         }
 
-        function syncOutlineNeutrals() {
-            const isDark = document.documentElement.dataset.theme === 'dark';
-            document.querySelectorAll('.js-outline-neutral').forEach((btn) => {
-                btn.classList.toggle('btn-outline-dark', !isDark);
-                btn.classList.toggle('btn-outline-light', isDark);
-            });
-        }
-
         function syncThemeToggle() {
             const theme = document.documentElement.dataset.theme;
             const btn = document.querySelector('.theme-toggle');
             if (btn) {
                 btn.setAttribute('aria-label', theme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro');
             }
-            syncOutlineNeutrals();
         }
 
         function toggleTheme() {

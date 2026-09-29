@@ -2634,7 +2634,7 @@ section.block:has(+ .divider) {
     --btn-fill: var(--btn-dark-fill);
 }
 
-.btn-outline-light.js-outline-neutral {
+[data-theme='dark'] .js-outline-neutral {
     --btn-fill: var(--btn-light-fill);
 }
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type CSSProperties } from "react";
+import { subscribePageTheme } from "@semantyk/ux/lib/theme";
 import { contrastRatio, cssHex } from "@/ux/lib/color";
 
 /** Below this, the fill disappears into the card and needs a hairline. */
@@ -31,9 +32,7 @@ export function SwatchCard(props: SwatchCardProps) {
       });
     };
     read();
-    const theme = new MutationObserver(read);
-    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-    return () => theme.disconnect();
+    return subscribePageTheme(read);
   }, [named, light, dark]);
 
   const style = {
