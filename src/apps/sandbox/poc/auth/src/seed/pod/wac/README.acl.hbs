@@ -1,0 +1,8 @@
+@prefix acl: <http://www.w3.org/ns/auth/acl#>.
+
+<#owner>
+    a acl:Authorization;
+    acl:accessTo <./README>;
+    acl:agent <{{webId}}>;
+    {{#if email}}acl:agent <mailto:{{{email}}}>;{{/if}}
+    acl:mode acl:Read, acl:Write, acl:Control.

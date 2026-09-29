@@ -6,7 +6,7 @@
 # @file: This file defines the Docker Compose services for the auth app.
 #
 # @created: 2026-09-23 13:40
-# @modified: 2026-09-23 13:40
+# @modified: 2026-09-28 18:45
 #
 # @since: 0.1.0-alpha.50
 # @version: 0.1.0-alpha.50
@@ -18,31 +18,71 @@
 
 name: semantyk
 
+x-pod-name: &pod-name semantyk
+x-auth-url: &auth-url https://auth.semantyk.com/
+
+x-css: &css
+  image: solidproject/community-server:7.2.0
+  env_file:
+    - .env
+  extra_hosts:
+    - "auth.semantyk.com:host-gateway"
+    - "data.semantyk.com:host-gateway"
+    - "id.semantyk.com:host-gateway"
+  entrypoint: ["sh", "/semantyk/entrypoint.sh"]
+
+x-css-env: &css-env
+  CSS_PORT: "3000"
+  NODE_EXTRA_CA_CERTS: /caddy-pki/caddy/pki/authorities/local/root.crt
+
 services:
   auth:
-    container_name: auth
-    image: solidproject/community-server:7.2.0
-    env_file:
-      - .env
+    <<: *css
+    container_name: semantyk-auth
     environment:
-      CSS_BASE_URL: https://auth.semantyk.com
-      CSS_PORT: "3000"
-    entrypoint: ["sh", "/semantyk/entrypoint.sh"]
+      <<: *css-env
+      CSS_BASE_URL: *auth-url
+      CSS_CONFIG: config/oidc.json
     volumes:
       - auth-data:/data
+      - id-data:/caddy-pki:ro
       - ./entrypoint.sh:/semantyk/entrypoint.sh:ro
-      - ./src/seed/card$.ttl.hbs:/community-server/templates/pod/base/profile/card$.ttl.hbs:ro
       - ./src/seed/index.html:/community-server/templates/root/static/index.html:ro
       - ./src/seed/main.html.ejs:/community-server/templates/main.html.ejs:ro
       - ./src/seed/main.css:/community-server/templates/styles/main.css:ro
     networks:
       - auth
 
+  data:
+    <<: *css
+    container_name: semantyk-data
+    environment:
+      <<: *css-env
+      CSS_BASE_URL: https://data.semantyk.com/
+      CSS_CONFIG: /semantyk/data.config.json
+      SEED_POD: *pod-name
+      SEED_WEBID: https://id.semantyk.com
+      SEED_ISSUER: *auth-url
+      SEED_NAME: Semantyk
+    volumes:
+      - data-data:/data
+      - id-data:/caddy-pki:ro
+      - ./entrypoint.sh:/semantyk/entrypoint.sh:ro
+      - ./src/seed/data.config.json:/semantyk/data.config.json:ro
+      - ./src/seed/pod/base/profile/card$.ttl.hbs:/community-server/templates/pod/base/profile/card$.ttl.hbs:ro
+      - ./src/seed/pod/wac/.acl.hbs:/community-server/templates/pod/wac/.acl.hbs:ro
+      - ./src/seed/pod/wac/README.acl.hbs:/community-server/templates/pod/wac/README.acl.hbs:ro
+    networks:
+      - auth
+
   id:
-    container_name: id
+    container_name: semantyk-id
     image: caddy:2
     depends_on:
       - auth
+      - data
+    environment:
+      SEED_POD: *pod-name
     ports:
       - "80:80"
       - "443:443"
@@ -60,5 +100,6 @@ networks:
 
 volumes:
   auth-data:
+  data-data:
   id-data:
   id-config:

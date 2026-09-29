@@ -3,7 +3,21 @@ auth.semantyk.com {
 	reverse_proxy auth:3000
 }
 
+data.semantyk.com {
+	tls internal
+	reverse_proxy data:3000
+}
+
 id.semantyk.com {
 	tls internal
-	redir https://auth.semantyk.com/semantyk/profile/card 303
+	handle / {
+		rewrite * /{$SEED_POD}/profile/card
+		reverse_proxy data:3000 {
+			header_up Host data.semantyk.com
+			header_up -X-Forwarded-Host
+		}
+	}
+	handle {
+		respond 404
+	}
 }

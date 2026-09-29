@@ -6,7 +6,7 @@
 @file: This file defines the auth product specification requirements under poc.
 
 @created: 2026-09-23 13:40
-@modified: 2026-09-23 13:40
+@modified: 2026-09-28 18:45
 
 @since: 0.1.0-alpha.50
 @version: 0.1.0-alpha.50
@@ -38,7 +38,10 @@ const compose = await workspace.readYaml<{
 }>("src/apps/sandbox/poc/auth/compose.yaml");
 const caddy = await workspace.readText("src/apps/sandbox/poc/auth/Caddyfile");
 const card = await workspace.readText(
-  "src/apps/sandbox/poc/auth/src/seed/card$.ttl.hbs",
+  "src/apps/sandbox/poc/auth/src/seed/pod/base/profile/card$.ttl.hbs",
+);
+const podAcl = await workspace.readText(
+  "src/apps/sandbox/poc/auth/src/seed/pod/wac/.acl.hbs",
 );
 const index = await workspace.readText(
   "src/apps/sandbox/poc/auth/src/seed/index.html",
@@ -79,21 +82,36 @@ describe("AUTH", () => {
       "solidproject/community-server:7.2.0",
     );
     expect(compose.services?.auth?.environment?.CSS_BASE_URL).toBe(
-      "https://auth.semantyk.com",
+      "https://auth.semantyk.com/",
     );
+    expect(compose.services?.data?.environment?.CSS_BASE_URL).toBe(
+      "https://data.semantyk.com/",
+    );
+    expect(compose.services?.data?.environment?.SEED_POD).toBe("semantyk");
+    expect(compose.services?.data?.environment?.SEED_WEBID).toBe(
+      "https://id.semantyk.com",
+    );
+    expect(compose.services?.data?.environment?.SEED_ISSUER).toBe(
+      "https://auth.semantyk.com/",
+    );
+    expect(compose.services?.data?.environment?.SEED_NAME).toBe("Semantyk");
+    expect(compose.services?.id?.environment?.SEED_POD).toBe("semantyk");
     expect(compose.services?.auth?.entrypoint).toEqual([
       "sh",
       "/semantyk/entrypoint.sh",
     ]);
-    expect(entrypoint).toContain('name: "semantyk"');
+    expect(entrypoint).toContain("process.env.SEED_WEBID");
+    expect(entrypoint).toContain("oidcIssuer: process.env.SEED_ISSUER");
+    expect(entrypoint).toContain("linkStorage: true");
+    expect(entrypoint).toContain("CSS_SEED_CONFIG");
   });
 
-  test("REQ.F.e55a4 — DEBE redirigir `https://id.semantyk.com` a la ficha del pod", () => {
+  test("REQ.F.e55a4 — DEBE servir la ficha del pod en `https://id.semantyk.com`", () => {
     expect(compose.services?.id?.image).toBe("caddy:2");
     expect(caddy).toContain("id.semantyk.com");
-    expect(caddy).toContain(
-      "redir https://auth.semantyk.com/semantyk/profile/card 303",
-    );
+    expect(caddy).toContain("rewrite * /{$SEED_POD}/profile/card");
+    expect(caddy).toContain("header_up Host data.semantyk.com");
+    expect(caddy).toContain("header_up -X-Forwarded-Host");
   });
 
   test("REQ.F.a17c4 — DEBE mostrar Semantyk en la raíz, no la página de Community Solid Server", () => {
@@ -110,10 +128,13 @@ describe("AUTH", () => {
   });
 
   test("REQ.F.f4605 — DEBE declarar el agente `https://id.semantyk.com` en la ficha", () => {
-    expect(card).toContain("foaf:primaryTopic <https://id.semantyk.com>");
-    expect(card).toContain("<https://id.semantyk.com>");
+    expect(card).toContain("foaf:primaryTopic <{{webId}}>");
     expect(card).toContain("a foaf:Organization");
     expect(card).toContain("solid:oidcIssuer <{{oidcIssuer}}>");
     expect(card).toContain("pim:storage <{{base.path}}>");
+    expect(card).not.toContain("https://");
+    expect(podAcl).toContain("acl:agent <{{webId}}>");
+    expect(podAcl).not.toContain("https://");
+    expect(podAcl).not.toContain("foaf:Agent");
   });
 });
