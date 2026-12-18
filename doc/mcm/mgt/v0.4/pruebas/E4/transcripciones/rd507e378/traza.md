@@ -1,0 +1,1 @@
+1 | Leí instrucciones, enunciado y los tres CSV | dato | 48 celdas, 54 paquetes (6 líquida), 12 objetivos fuera de rango (n hasta 24, I hasta 16) -> extrapolación; sospecho celda más débil + autocalentamiento con aire

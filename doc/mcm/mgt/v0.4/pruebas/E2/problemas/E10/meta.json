@@ -1,0 +1,9 @@
+{
+ "id": "E10",
+ "familia": "población observada en dos tramos",
+ "clase": "reconciliacion",
+ "adversarial": true,
+ "tipo": "oculto",
+ "presupuesto": 8,
+ "seleccion": "ultima"
+}

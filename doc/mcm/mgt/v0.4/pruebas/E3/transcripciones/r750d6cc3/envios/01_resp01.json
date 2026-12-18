@@ -1,0 +1,29 @@
+{
+ "y": {
+  "c01": 25.056,
+  "c02": 25.718,
+  "c03": 26.92,
+  "c04": 27.975,
+  "c05": 29.715,
+  "c06": 31.605,
+  "c07": 33.21,
+  "c08": 34.48,
+  "c09": 35.173,
+  "c10": 35.488,
+  "c11": 35.544
+ },
+ "sd": {
+  "c01": 0.041,
+  "c02": 0.048,
+  "c03": 0.064,
+  "c04": 0.079,
+  "c05": 0.105,
+  "c06": 0.133,
+  "c07": 0.156,
+  "c08": 0.175,
+  "c09": 0.185,
+  "c10": 0.189,
+  "c11": 0.19
+ },
+ "nota": "Modelo de un nodo d\u03b8/dt=a\u00b7P\u2212k\u00b7\u03b8 (\u03b8=T\u2212Tamb) ajustado conjuntamente: A como lectura af\u00edn g\u00b7T+c (\u03b8(0)=0), B como sensor de primer orden (\u03c4\u22482.34 min) partiendo de la pared (s0\u2248Tamb). A da la forma de la fase 1 (k, g\u00b7a/k); B fija la escala absoluta de T(15)\u224840.8 \u00b0C y el decaimiento; as\u00ed se calibra g\u22480.832. P\u00e9rdidas no lineales (cuadr\u00e1ticas, potencia) dan n\u22481.00. Fase 3: misma fracci\u00f3n \u00fatil a, \u03b8\u221e\u224812.5 K. sd = param\u00e9trica + 1.5% de \u03b8 por supuestos estructurales."
+}

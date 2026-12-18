@@ -1,0 +1,10 @@
+{
+ "id": "P05",
+ "id_original": "4.3",
+ "fase": "piloto",
+ "peldano": "N4",
+ "adversarial": true,
+ "tipo": "oculto",
+ "presupuesto": 12,
+ "seleccion": "ultima"
+}

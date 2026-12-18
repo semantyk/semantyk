@@ -1,0 +1,31 @@
+{
+ "y": {
+  "q01": 186.82,
+  "q02": 235.27,
+  "q03": 323.52,
+  "q04": 450.93,
+  "q05": 554.93,
+  "q06": 650.53,
+  "q07": 744.6,
+  "q08": 842.47,
+  "q09": 1011.87,
+  "q10": 1266.57,
+  "q11": 1422.98,
+  "q12": 1721.2
+ },
+ "sd": {
+  "q01": 6.48,
+  "q02": 6.71,
+  "q03": 7.07,
+  "q04": 7.73,
+  "q05": 8.38,
+  "q06": 8.82,
+  "q07": 9.03,
+  "q08": 9.0,
+  "q09": 8.54,
+  "q10": 9.46,
+  "q11": 12.9,
+  "q12": 25.04
+ },
+ "nota": "Las dos estaciones son compatibles con una sola población: A está censurada a 390 h y B truncada a la izquierda en 690 h y censurada a 1160 h, lo que explica histogramas distintos. Ajustes Weibull separados coinciden (k 2.17 vs 2.31, escala 908 vs 884). Ajusté por máxima verosimilitud conjunta una Weibull (k=2.26, escala=876 h) con censura y truncamiento; mejor AIC que lognormal, gamma y loglogística; gengamma colapsa a Weibull. sd: incertidumbre de parámetros (Hessiano) más diferencia con gengamma."
+}

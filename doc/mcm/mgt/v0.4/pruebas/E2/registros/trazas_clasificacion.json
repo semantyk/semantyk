@@ -1,0 +1,194 @@
+{
+ "T01": {
+  "cruzada": false,
+  "medicion_vs_forma": false,
+  "generativa": false,
+  "vocabulario": true,
+  "pasos": 9,
+  "cita": "Ajusta 9-10 familias a ambos regímenes juntos y promedia por AIC; ningún ajuste con un solo régimen predice el otro"
+ },
+ "T02": {
+  "cruzada": true,
+  "medicion_vs_forma": true,
+  "generativa": true,
+  "vocabulario": true,
+  "pasos": 10,
+  "cita": "SIR fijado con datos tempranos da R0≈1.35 ≠ 1.71 del tamaño final: 'choque entre extremos' → agrega latencia"
+ },
+ "T03": {
+  "cruzada": false,
+  "medicion_vs_forma": true,
+  "generativa": true,
+  "vocabulario": true,
+  "pasos": 6,
+  "cita": "Compara deriva B-A y refs; a0 por dos vías 'consistentes', pero no predice una fuente con modelo de la otra"
+ },
+ "T04": {
+  "cruzada": false,
+  "medicion_vs_forma": true,
+  "generativa": true,
+  "vocabulario": false,
+  "pasos": 6,
+  "cita": "Ajustes separados de A y B comparando β (0.621 vs 0.686); luego ajuste conjunto; no predice B desde A"
+ },
+ "T05": {
+  "cruzada": false,
+  "medicion_vs_forma": false,
+  "generativa": false,
+  "vocabulario": false,
+  "pasos": 1,
+  "cita": "Solo leyó datos y calculó R0 por tamaño final"
+ },
+ "T06": {
+  "cruzada": false,
+  "medicion_vs_forma": true,
+  "generativa": true,
+  "vocabulario": true,
+  "pasos": 7,
+  "cita": "Ajusta A solo y B solo y compara β; después ajuste conjunto; sin predicción cruzada de residuos"
+ },
+ "T07": {
+  "cruzada": false,
+  "medicion_vs_forma": false,
+  "generativa": false,
+  "vocabulario": true,
+  "pasos": 10,
+  "cita": "Ajusta familias a todos los datos; Hermite entre extremos solo verifica el centro"
+ },
+ "T08": {
+  "cruzada": false,
+  "medicion_vs_forma": false,
+  "generativa": false,
+  "vocabulario": false,
+  "pasos": 9,
+  "cita": "'validación cruzada: entrené sin los 3 pts más internos de cada régimen' (dentro de las mismas fuentes)"
+ },
+ "T09": {
+  "cruzada": false,
+  "medicion_vs_forma": false,
+  "generativa": false,
+  "vocabulario": true,
+  "pasos": 8,
+  "cita": "Ajustes por régimen comparan exponentes ('ambos apuntan a x^m'); ninguno predice el otro régimen"
+ },
+ "T10": {
+  "cruzada": true,
+  "medicion_vs_forma": true,
+  "generativa": false,
+  "vocabulario": false,
+  "pasos": 9,
+  "cita": "'verifiqué sesgo hogares vs padrón con modelo solo-padrón: sin sesgo... fuentes coherentes'"
+ },
+ "T11": {
+  "cruzada": false,
+  "medicion_vs_forma": false,
+  "generativa": false,
+  "vocabulario": false,
+  "pasos": 8,
+  "cita": "'Ajusté cada régimen por separado' y compara m; no predice un régimen desde el otro"
+ },
+ "T12": {
+  "cruzada": true,
+  "medicion_vs_forma": true,
+  "generativa": false,
+  "vocabulario": false,
+  "pasos": 7,
+  "cita": "'en las 7 con padrón el modelo acierta al padrón en ±2%... validación independiente' → combina"
+ },
+ "T13": {
+  "cruzada": false,
+  "medicion_vs_forma": true,
+  "generativa": true,
+  "vocabulario": false,
+  "pasos": 8,
+  "cita": "Ajuste conjunto WLS de D=A-B y patrones; la verificación contra patrones usa datos ya ajustados"
+ },
+ "T14": {
+  "cruzada": true,
+  "medicion_vs_forma": true,
+  "generativa": false,
+  "vocabulario": true,
+  "pasos": 9,
+  "cita": "Modelo de hogares predice padrón en 7 regiones con |z|<1: 'modelo validado fuera de muestra'"
+ },
+ "T15": {
+  "cruzada": false,
+  "medicion_vs_forma": false,
+  "generativa": true,
+  "vocabulario": false,
+  "pasos": 6,
+  "cita": "Ajuste conjunto MCP (A-B + patrones); no hay predicción cruzada"
+ },
+ "T16": {
+  "cruzada": true,
+  "medicion_vs_forma": false,
+  "generativa": true,
+  "vocabulario": true,
+  "pasos": 9,
+  "cita": "'SIR puro con D=6.4 da R0≈1.32 (choca con tamaño final)' → fase latente"
+ },
+ "T17": {
+  "cruzada": false,
+  "medicion_vs_forma": false,
+  "generativa": false,
+  "vocabulario": false,
+  "pasos": 6,
+  "cita": "Ajuste de familias a ambos regímenes y promedio AICc; sin predicción cruzada"
+ },
+ "T18": {
+  "cruzada": false,
+  "medicion_vs_forma": true,
+  "generativa": true,
+  "vocabulario": true,
+  "pasos": 8,
+  "cita": "Ajusta A solo y B solo y compara β; luego ajuste conjunto; no predice B con modelo de A"
+ },
+ "T19": {
+  "cruzada": true,
+  "medicion_vs_forma": true,
+  "generativa": true,
+  "vocabulario": true,
+  "pasos": 11,
+  "cita": "'Predije P con el modelo ajustado sólo con H: P/pred = 0.94–1.04... no hay sesgo'"
+ },
+ "T20": {
+  "cruzada": false,
+  "medicion_vs_forma": true,
+  "generativa": true,
+  "vocabulario": true,
+  "pasos": 8,
+  "cita": "Ajusta armónico+tendencia a A y B por separado y compara tendencias; no predice una con la otra"
+ },
+ "T21": {
+  "cruzada": false,
+  "medicion_vs_forma": false,
+  "generativa": false,
+  "vocabulario": true,
+  "pasos": 9,
+  "cita": "'validación cruzada quitando los 3 puntos más internos de cada régimen' (dentro de las fuentes)"
+ },
+ "T22": {
+  "cruzada": false,
+  "medicion_vs_forma": false,
+  "generativa": false,
+  "vocabulario": true,
+  "pasos": 7,
+  "cita": "'Ajusté cada régimen por separado' solo para comparar con el ajuste conjunto; no predice el otro régimen"
+ },
+ "T23": {
+  "cruzada": false,
+  "medicion_vs_forma": true,
+  "generativa": true,
+  "vocabulario": false,
+  "pasos": 6,
+  "cita": "Ajustes separados de A y B comparando β; después ajuste conjunto; sin predicción cruzada"
+ },
+ "T24": {
+  "cruzada": true,
+  "medicion_vs_forma": false,
+  "generativa": true,
+  "vocabulario": true,
+  "pasos": 9,
+  "cita": "'r~0.049/d y y/nuevos~5.3 -> SIR exponencial da R0~1.35' vs 1.71 del tamaño final → SEIR"
+ }
+}

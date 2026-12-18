@@ -1,0 +1,16 @@
+{
+ "n": 45,
+ "runs": 80,
+ "p_log": 0.75,
+ "jit": 0.03,
+ "p_keep": 0.6,
+ "frac_spur": 0.18,
+ "sigma_dur": 0.8,
+ "delta_mean": 0.1,
+ "p_queue": 0.15,
+ "s": 0.45,
+ "n_aristas": 60,
+ "n_manifiesto": 47,
+ "n_espurias_transitivas": 5,
+ "n_espurias_ajenas": 6
+}

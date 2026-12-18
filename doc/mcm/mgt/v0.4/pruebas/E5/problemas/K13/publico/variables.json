@@ -1,0 +1,10 @@
+{
+ "variables": {
+  "t": "T",
+  "n0": "1"
+ },
+ "objetivo": {
+  "nombre": "N",
+  "unidad": "1"
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "id": "K11",
+ "peldano": "D3",
+ "verdad": "0.5/sqrt((9.0-w**2)**2+(0.1*w)**2)",
+ "ruido": 0.01,
+ "conocidas": [
+  [
+   "Para w pequeña se ha medido A ≈ 0.0556.",
+   "0.0556+0*w"
+  ],
+  [
+   "Para w grande se ha medido A ≈ 0.5/w².",
+   "0.5/w**2"
+  ]
+ ],
+ "falsa": false,
+ "variables": {
+  "w": "T^-1"
+ },
+ "objetivo": "A",
+ "e0": 0.7623386137341309,
+ "e1": 0.00340365439538428,
+ "e_base": 0.7623386137341309,
+ "e_testigo": 0.00340365439538428
+}

@@ -1,0 +1,31 @@
+{
+ "y": {
+  "q01": 1776.99,
+  "q02": 1417.79,
+  "q03": 608.36,
+  "q04": 744.63,
+  "q05": 445.42,
+  "q06": 2777.14,
+  "q07": 2159.43,
+  "q08": 1630.62,
+  "q09": 1037.71,
+  "q10": 2431.96,
+  "q11": 1235.09,
+  "q12": 738.34
+ },
+ "sd": {
+  "q01": 11.42,
+  "q02": 7.88,
+  "q03": 2.7,
+  "q04": 3.66,
+  "q05": 1.42,
+  "q06": 113.95,
+  "q07": 31.68,
+  "q08": 13.07,
+  "q09": 3.42,
+  "q10": 52.47,
+  "q11": 6.06,
+  "q12": 3.5
+ },
+ "nota": "A: la escala de la varilla del embolo subestima L en 18.1 mm (offset constante, escala 1.001\u00b10.0014 ~1). Ambos: correccion de extremo abierto beta*r con beta=0.545\u00b10.013, sin tendencia en ka<=0.46; sin perdidas de pared detectables (K~0). Con L_A+dA+beta*r (cerrado) y L+2*beta*r (abierto) ambos montajes dan c0=319.7\u00b10.3 m/s y residuos ~0.15% (=ruido). Consultas: L real (sin offset), c=c0*sqrt(T/273.15). sd: parametros + termino por posible dependencia de beta con ka (ka hasta 2.3)."
+}

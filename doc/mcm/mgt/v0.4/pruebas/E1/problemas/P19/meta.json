@@ -1,0 +1,10 @@
+{
+ "id": "P19",
+ "id_original": "S07",
+ "fase": "sondeo",
+ "peldano": "N3",
+ "adversarial": true,
+ "tipo": "oculto",
+ "presupuesto": 12,
+ "seleccion": "ultima"
+}

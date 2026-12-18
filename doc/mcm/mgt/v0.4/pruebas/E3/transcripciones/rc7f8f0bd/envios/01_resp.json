@@ -1,0 +1,3 @@
+{"y": {"R1": 2.935, "C1": 0.994, "R2": 4.994, "C2": 6.656},
+ "sd": {"R1": 0.15, "C1": 0.04, "R2": 0.13, "C2": 0.085},
+ "nota": "Z (solo módulo) fija la resistencia serie total en alta frecuencia (R1+Rcables≈6.06 kΩ), C1+C2, R2C2 y C1/(C1+C2); el escalón (ganancia libre) fija los dos polos, que dependen de R1 sin los cables. Sin resistencia serie de cables el ajuste conjunto falla (chi2 935, residuos en Z con patrón de ±15σ); con Rs libre (≈3.12±0.10 kΩ) chi2=61 para 79 datos y residuos blancos. Ajuste conjunto por mínimos cuadrados ponderados (0.3% aditivo, 1% log); sd de la covarianza ×1.5 por dudas de modelo."}

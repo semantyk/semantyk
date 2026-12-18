@@ -1,0 +1,21 @@
+{
+ "id": "K12",
+ "peldano": "D5",
+ "verdad": "6.0*S/(0.5+S+S**2/40)",
+ "ruido": 0.01,
+ "conocidas": [
+  [
+   "Se ha establecido que v = V·S/(Km + S), que se satura en un valor V cuando S es alta.",
+   "6.0*S/(0.5+S)"
+  ]
+ ],
+ "falsa": true,
+ "variables": {
+  "S": "M L^-3"
+ },
+ "objetivo": "v",
+ "e0": 0.03258383780210217,
+ "e1": 0.002,
+ "e_base": 0.03258383780210217,
+ "e_testigo": 0.0014678274590064662
+}

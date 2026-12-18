@@ -1,0 +1,27 @@
+{
+ "y": {
+  "i01": 0.36334,
+  "i02": 0.58126,
+  "i03": 0.93044,
+  "i04": 1.49032,
+  "e01": 0.5299,
+  "e02": 0.67748,
+  "e03": 0.85219,
+  "e04": 0.1677,
+  "e05": 0.23876,
+  "e06": 0.51626
+ },
+ "sd": {
+  "i01": 0.01792,
+  "i02": 0.03024,
+  "i03": 0.04526,
+  "i04": 0.06682,
+  "e01": 0.00712,
+  "e02": 0.00861,
+  "e03": 0.01389,
+  "e04": 0.00185,
+  "e05": 0.00212,
+  "e06": 0.00974
+ },
+ "nota": "Lab (10-14 C): g exponencial, nivel con ~4% de error, pendiente poco precisa (0.158±0.031). Estanques: tasa = eficiencia·media temporal de g(Tm+A·sen); con g=exp(a+bT) la media es exp(a+bTm)·I0(bA). Ignorar la amplitud sesga b (0.133). Ajuste conjunto en log: b=0.1174±0.002/C, curvatura ≈0 (Arrhenius peor), eficiencia 0.72. El lab fija el nivel absoluto; los estanques la forma y eficiencia·nivel."
+}

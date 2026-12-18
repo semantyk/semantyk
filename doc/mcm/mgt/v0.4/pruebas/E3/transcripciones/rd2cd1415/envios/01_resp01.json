@@ -1,0 +1,31 @@
+{
+ "y": {
+  "q01": 2.39485,
+  "q02": 1.81078,
+  "q03": 1.61808,
+  "q04": 1.50753,
+  "q05": 1.3773,
+  "q06": 1.00092,
+  "q07": 0.02435,
+  "q08": 0.02315,
+  "q09": 0.02078,
+  "q10": 0.01065,
+  "q11": 0.01048,
+  "q12": 0.00878
+ },
+ "sd": {
+  "q01": 0.0888,
+  "q02": 0.05831,
+  "q03": 0.05059,
+  "q04": 0.04653,
+  "q05": 0.04202,
+  "q06": 0.03008,
+  "q07": 0.00074,
+  "q08": 0.0007,
+  "q09": 0.00064,
+  "q10": 0.00039,
+  "q11": 0.00038,
+  "q12": 0.00034
+ },
+ "nota": "A (fija): h constante, inercial. B: h_B=h0-Ω r² con Ω=-0.0617 rad/s idéntico en 3 órbitas => B rota uniformemente; derroté B y obtuve |a| inercial por Savitzky-Golay. Pendiente log-log -2.07 (A) a -2.40 (B): no es potencia pura ni Yukawa. Ajusté formas; r^-n e^{-r/λ} (n≈1.78, λ≈5.4), Yukawa suavizada, log-poly cúbico y r^-n e^{-(r/λ)^m} empatan; promedio de los 4, sd = dispersión + 3%."
+}

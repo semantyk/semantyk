@@ -1,0 +1,9 @@
+{
+ "id": "E04",
+ "familia": "dos métodos analíticos: saturación y ruido",
+ "clase": "reconciliacion",
+ "adversarial": true,
+ "tipo": "oculto",
+ "presupuesto": 8,
+ "seleccion": "ultima"
+}

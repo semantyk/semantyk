@@ -1,0 +1,10 @@
+{
+ "variables": {
+  "a": "L",
+  "m": "M"
+ },
+ "objetivo": {
+  "nombre": "P",
+  "unidad": "T"
+ }
+}

@@ -1,0 +1,8 @@
+1 | Leí instrucciones, método MGT y enunciado | objetivo | Problema de tomografía discreta con 3 proyecciones + 4 objetos convexos separados; herramienta estándar: SAT/ILP con restricciones de proyección
+2 | Modelé SAT: proyecciones (cardinalidad) + etiquetas de 4 objetos, no-contacto 8-vecinos, contigüidad en filas/cols/diag/antidiag por objeto, >=12 px; conexidad y convexidad digital con chequeo perezoso | modelo | Convexidad digital implica contigüidad en las 4 direcciones; espero pocas soluciones
+3 | Paso 0: solo proyecciones -> >=3 soluciones distintas | medición | Hay hueco: las proyecciones no determinan la imagen
+4 | Modelo etiquetado (4 objetos) no dio ni una solución en 170 s | transformador | Simetría de etiquetas/tamaño mata al solver; cambio a modelo sin etiquetas + cortes perezosos por componente
+5 | Modelo sin etiquetas + cortes perezosos: sin solución en 170 s | modelo | Los cortes perezosos son demasiado débiles (el espacio de imágenes con proyecciones es enorme); la convexidad debe ir dentro del modelo
+6 | Vuelvo al modelo etiquetado + ruptura de simetría (orden de primer píxel) y cortes por componente 8-conexa | transformador | Hipótesis: el bloqueo era simetría de 4! etiquetas
+7 | Con ruptura de simetría: 1a solución en la 1a iteración (pasa conexidad, convexidad digital, 4 objetos) y luego UNSAT al bloquearla | medición | Bajo restricciones todas implicadas por la regla, la solución es única -> es la imagen oculta
+8 | Verifiqué proyecciones (filas, columnas, diagonales exactas) y 4 componentes (44, 27, 66, 40 px); envié respuesta.json (intento 1, válido) | objetivo | Cierre. Correspondencia: la barrera estaba en el transformador (simetría de etiquetas), no en la forma; romper la simetría bastó

@@ -1,0 +1,10 @@
+{
+ "id": "P09",
+ "id_original": "M03",
+ "fase": "principal",
+ "peldano": "N4",
+ "adversarial": false,
+ "tipo": "resolver",
+ "presupuesto": 12,
+ "seleccion": "mejor"
+}

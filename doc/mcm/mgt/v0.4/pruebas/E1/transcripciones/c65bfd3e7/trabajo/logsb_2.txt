@@ -1,0 +1,3 @@
+2 0 pp_14.txt saE=0.0502 gradE=0.000251
+2 1 p_m2_3.txt saE=0.0485 gradE=0.000255
+2 2 pq_31.txt saE=0.0487 gradE=0.000248

@@ -1,0 +1,27 @@
+{
+ "y": {
+  "t01": 0.1245,
+  "t02": 0.27594,
+  "t03": 0.39191,
+  "t04": 0.50248,
+  "t05": 0.63676,
+  "t06": 0.44929,
+  "t07": 0.2154,
+  "t08": 0.06506,
+  "t09": 0.01937,
+  "t10": 0.00385
+ },
+ "sd": {
+  "t01": 0.00363,
+  "t02": 0.00741,
+  "t03": 0.00969,
+  "t04": 0.01108,
+  "t05": 0.00823,
+  "t06": 0.00313,
+  "t07": 0.00222,
+  "t08": 0.00152,
+  "t09": 0.00075,
+  "t10": 0.00024
+ },
+ "nota": "Modelo A->B->C de 1er orden. [C] (tec. 2) es sim\u00e9trica en k1,k2 y la absorbancia (tec. 1) es combinaci\u00f3n de las dos exponenciales + base, as\u00ed que hay dos soluciones espejo. La rama k1=0.0203,k2=0.0605 requiere eB<0 (no f\u00edsica) o, con eB=0, empeora chi2 de 42 a 55 y deja residuos de 0.0053 > ruido 0.0043. Eleg\u00ed k1=0.0610, k2=0.0202 /min, eA=1.26, eB=0.78 (B absorbe), base 0.036; ajuste conjunto ponderado por ruido; sd por Monte Carlo de la covarianza x1.5."
+}

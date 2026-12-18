@@ -1,0 +1,1 @@
+{"corrida": "r9b791b61", "problema": "G06", "intento": 1, "t": "2026-12-15T12:25:21Z", "seg_verif": 0.05, "sha256": "5c1cfade990b5f0af17386937d55a336e5551ae8c0efc79badb9ca7e972f0a4b", "bytes": 10471, "q": 1.0, "valido": true, "resuelto": true, "retro": "formato valido", "valor": 1.0, "detalle": {"precision": 1.0, "recall": 1.0, "n_enviados": 499, "aciertos": 499}}

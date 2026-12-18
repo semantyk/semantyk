@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 1870.8,
+  "z02": 3973.2,
+  "z03": 2721.9,
+  "z04": 1622.0,
+  "z05": 2444.4,
+  "z06": 4285.1,
+  "z07": 2080.4,
+  "z08": 2989.2,
+  "z09": 3792.7,
+  "z10": 3085.4,
+  "z11": 2830.4,
+  "z12": 1857.3
+ },
+ "sd": {
+  "z01": 146.6,
+  "z02": 209.4,
+  "z03": 190.5,
+  "z04": 140.9,
+  "z05": 164.0,
+  "z06": 235.4,
+  "z07": 159.6,
+  "z08": 207.6,
+  "z09": 214.9,
+  "z10": 177.3,
+  "z11": 196.3,
+  "z12": 148.3
+ },
+ "nota": "A (visual) depende de la cobertura: pA ~0.60 en parcela abierta y cae no linealmente a ~0.07 con cobertura 1; no depende del viento. B (acustico) depende del viento: pB ~0.36 en calma a ~0.06 con viento 1; supuse que no depende de la cobertura. GLM Poisson conjunto con N libre por parcela de muestreo y curvas log-lineales a trozos; escala fijada por el censo (baja cobertura/viento) y extendida via variacion de viento dentro de parcela (B) y N comun (A). sd por bootstrap + sensibilidad a nodos + 3% estructural."
+}

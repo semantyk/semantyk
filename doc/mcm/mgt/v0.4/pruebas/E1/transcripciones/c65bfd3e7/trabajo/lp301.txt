@@ -1,0 +1,1 @@
+301 [(np.float64(4.6842), np.float64(4.677648), np.True_), (np.float64(4.6849), np.float64(4.67553), np.True_), (np.float64(4.6861), np.float64(4.677648), np.True_)]

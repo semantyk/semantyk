@@ -1,0 +1,27 @@
+{
+ "y": {
+  "i01": 0.36224,
+  "i02": 0.57955,
+  "i03": 0.92723,
+  "i04": 1.4835,
+  "e01": 0.53016,
+  "e02": 0.67754,
+  "e03": 0.85187,
+  "e04": 0.16767,
+  "e05": 0.23877,
+  "e06": 0.51587
+ },
+ "sd": {
+  "i01": 0.0163,
+  "i02": 0.02608,
+  "i03": 0.04173,
+  "i04": 0.06676,
+  "e01": 0.00795,
+  "e02": 0.01016,
+  "e03": 0.01278,
+  "e04": 0.00251,
+  "e05": 0.00358,
+  "e06": 0.00774
+ },
+ "nota": "Lab (10-14C) da nivel g(12)~0.14 pero pendiente ruidosa (0.158\u00b10.03). Campo: tasa = eta*media temporal de g(Tm+A sen) (desigualdad de Jensen); ignorar la amplitud sesga la pendiente (0.133). Ajuste conjunto ponderado (15% lab, 4% campo): g=0.1415*exp(0.1175(T-12)), eta=0.72; termino cuadratico en log g = 0.0000\u00b10.0003 (sin optimo hasta ~35C). Residuos sin patron. Individuales = g(T); estanques = eta*<g> integrado numericamente."
+}

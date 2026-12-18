@@ -1,0 +1,19 @@
+{
+  "forma": "cruce_potencias",
+  "parametros": {
+    "A": 427.9871781345131,
+    "x0": 70.72925610350349,
+    "a": -0.757112644585936,
+    "b": -3.4300713504480425,
+    "s": 2.0133074587939443
+  },
+  "intentos_muestreo": 1,
+  "err_relativo_medio_base_loglog": 0.5070934866048857,
+  "err_relativo_medio_asintotas_en_zona": [
+    2.4994233022928185,
+    2.4994221434595985
+  ],
+  "umbral_datos": 0.15,
+  "umbral_zona": 0.3,
+  "ruido_relativo": 0.01
+}

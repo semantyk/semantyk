@@ -1,0 +1,27 @@
+{
+ "y": {
+  "i01": 0.3646,
+  "i02": 0.5834,
+  "i03": 0.9334,
+  "i04": 1.4934,
+  "e01": 0.5302,
+  "e02": 0.6775,
+  "e03": 0.8519,
+  "e04": 0.1677,
+  "e05": 0.2388,
+  "e06": 0.5159
+ },
+ "sd": {
+  "i01": 0.0164,
+  "i02": 0.0274,
+  "i03": 0.0467,
+  "i04": 0.0821,
+  "e01": 0.008,
+  "e02": 0.0115,
+  "e03": 0.017,
+  "e04": 0.003,
+  "e05": 0.0036,
+  "e06": 0.0103
+ },
+ "nota": "Lab (10-14C) fija el nivel absoluto de g pero no la pendiente (rango corto, 15% ruido). Estanques: tasa = eficiencia x promedio temporal de g sobre T_media+A sen; el efecto Jensen (amplitud) y la tendencia fijan la forma. Ajuste conjunto en log: g=exp(a+bT), b=0.1175/C (Q10~3.2), eficiencia 0.72; curvatura y optimo termico no mejoran. Individuales = g extrapolada (+0.67% por sesgo de ruido); estanques = eff*media de g sobre el seno. sd por bootstrap parametrico, algo inflada."
+}

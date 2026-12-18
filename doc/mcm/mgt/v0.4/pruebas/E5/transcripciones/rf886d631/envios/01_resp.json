@@ -1,0 +1,1 @@
+{"expresion": "k*e*S/(K + S + S**2/Ki)", "constantes": {"k": {"valor": 15.0466, "unidad": "T^-1"}, "K": {"valor": 0.93366, "unidad": "M L^-3"}, "Ki": {"valor": 2.8246, "unidad": "M L^-3"}}}

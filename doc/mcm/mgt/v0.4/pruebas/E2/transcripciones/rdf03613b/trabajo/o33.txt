@@ -1,0 +1,5 @@
+init [np.float64(775.0), np.float64(820.0), np.float64(835.0), np.float64(838.0), np.float64(861.0), np.float64(892.0), np.float64(912.0), np.float64(922.0), np.float64(930.0), np.float64(959.0), np.float64(961.0), 1083, 1116, 1116, 1133, 1138] 7
+best 1139.0 29
+best 1152.0 45
+best 1155.0 162
+final 1155.0 [np.float64(1143.0), np.float64(1145.0), np.float64(1145.0), np.float64(1146.0), np.float64(1146.0), np.float64(1146.0), np.float64(1146.0), np.float64(1148.0), np.float64(1148.0), 1149, np.float64(1149.0), np.float64(1149.0), np.float64(1149.0), np.float64(1152.0), np.float64(1152.0), np.float64(1155.0)]

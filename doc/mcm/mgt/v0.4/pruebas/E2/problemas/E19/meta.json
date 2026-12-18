@@ -1,0 +1,9 @@
+{
+ "id": "E19",
+ "familia": "coloración con restricciones extra",
+ "clase": "construccion",
+ "adversarial": false,
+ "tipo": "resolver",
+ "presupuesto": 8,
+ "seleccion": "mejor"
+}

@@ -1,0 +1,22 @@
+{
+ "id": "K07",
+ "peldano": "D2",
+ "verdad": "13.0*e*S/(0.8+S)",
+ "ruido": 0.01,
+ "conocidas": [
+  [
+   "Para S pequeña se ha medido v ≈ 16.25·e·S.",
+   "16.25*e*S"
+  ]
+ ],
+ "falsa": false,
+ "variables": {
+  "S": "M L^-3",
+  "e": "M L^-3"
+ },
+ "objetivo": "v",
+ "e0": 2.257331019286423,
+ "e1": 0.017579015394818376,
+ "e_base": 2.257331019286423,
+ "e_testigo": 0.017579015394818376
+}

@@ -1,0 +1,13 @@
+id,tipo,radio_m,longitud_m,temperatura_C,modo
+q01,cerrado,0.032,0.1197,9.3,2
+q02,abierto,0.032,0.1932,6.7,2
+q03,cerrado,0.046,0.1103,17.4,1
+q04,abierto,0.040,0.1757,12.5,1
+q05,cerrado,0.047,0.1558,6.4,1
+q06,abierto,0.044,0.1301,18.2,3
+q07,cerrado,0.042,0.1638,5.1,3
+q08,abierto,0.034,0.1712,35.6,2
+q09,cerrado,0.041,0.2118,7.5,2
+q10,abierto,0.036,0.1610,9.1,3
+q11,cerrado,0.041,0.1733,4.5,2
+q12,abierto,0.039,0.1768,7.7,1

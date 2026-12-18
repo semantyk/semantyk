@@ -1,0 +1,17 @@
+# Traza
+1 | Leí INSTRUCCIONES, metodo y enunciado | objetivo | Problema: clasificar 2885 candidatos como aristas reales usando dos vistas ruidosas
+2 | Conté solapamientos: ambos=1101, solo V1=229, solo V2=2079, ninguna=577 | dato | V1 (1330) no puede ser la que pierde menos y mete falsas (tendría ≥3180 verdaderas); => V1 limpia, V2 ruidosa. Solo-V1 son verdaderas.
+3 | Medí vecinos comunes (CN) en V1 por grupo: CN>0 en solo-V1 53%, solo-V2 30%, ninguna 30%, pares al azar 11% | medición | Mezcla: estimo ~44% de solo-V2 verdaderas (~916), p1≈0.55, p2≈0.83 (de ambos/solo-V1), coherente con ~1160 falsas; ninguna ~190/577 verdaderas
+4 | Calculé features (CN/AA en V1,V2,cruzado, grados) con leave-one-out para P=aristas V1, U=solo-V2, N=ninguna | medición | Falsas no difieren en grado (¿degree-matched?); 'ninguna' tiene CN en V2 >0 en 99.5% => negativos duros elegidos por vecinos comunes en V2
+5 | PU logístico P vs U y P vs N con 5-fold | modelo | Separación débil (AUC 0.69/0.79); features locales no bastan, busco estructura latente (comunidades/geometría)
+6 | Espectro y Louvain en V1 | modelo | Fuerte estructura de 8 comunidades (SBM); verdaderas 82% intra, solo-V2 40%, ninguna 28% => bloque es feature clave
+7 | Conteos por par de bloques: ajuste o2 = k*both + f*n | modelo | p1≈0.586, falsas uniformes al azar con densidad f≈0.017 (igual intra/inter). Intra solo-V2 ~77% verdaderas, inter ~10%; ninguna intra ~80%, inter ~6%. F1 esperado solo por bloque ≈0.84
+8 | Refiné bloques con reasignación SBM (V1 + solo-V2), 8 bloques; reestimé p1, p2, f por bloques | modelo | Intra solo-V2 ~673/869 verdaderas, inter ~130/1210; ninguna intra ~140/166
+9 | Envío 1: solo-V1 + intra (solo-V2 y ninguna) | objetivo | Línea base, F1 esperado ~0.84
+10 | LR supervisado: verdaderas (V1, LOO) vs pares al azar (las falsas son uniformes) con bloque+CN+grados; posterior bayesiano con p1,p2,f | modelo | AUC 0.91; suma posterior solo-V2=893 vs 803 por conteo (algo sobreconfiado). Para 'ninguna' EM PU da 73 verdaderas vs 140 por conteo: dudoso
+11 | Comparé distribución de CN en V2 de 'ninguna' vs azar vs verdaderas | dato | Señuelos elegidos con CN22≈2 (53%), no al azar con CN22>0: modelo de 'ninguna' estaba mal especificado; estratifico por CN22 y estimo g(c) por mezcla
+12 | Prueba discriminante: fracción intra-bloque y CN11>0 de 'ninguna' vs verdaderas vs azar, estratificando por CN22 | medición | 'ninguna' es MENOS intra que el azar a igual CN22 => casi todo señuelos (t≈0); hipótesis de 140 verdaderas en 'ninguna' refutada; EM daba ~31
+13 | Miré CN en unión V1∪V2 | dato | TODOS los 'ninguna' tienen CN_unión≥2 (azar 23%, verdaderas 70%): el generador filtra por CN_unión≥2; re-estratifico por CN_unión
+14 | Prueba estratificada por CN_unión: intra y CN11>0 de 'ninguna' ≈ azar en cada estrato | medición | 'ninguna' ≈ todo señuelos (t≈0, esperado 112 si se incluyeran las verdaderas): no declaro 'ninguna' salvo evidencia fuerte
+15 | Calibré posteriores de solo-V2 por grupo intra/inter a los conteos de bloque (673/130) y elegí umbral maximizando F1 esperado (t=0.42) | objetivo | F1 esperado ≈0.848; 1074 pares (229 solo-V1, ~843 intra solo-V2, ~2 inter). Envío 2 = final
+16 | Resumen | otro | Dificultad: separar falsas uniformes de verdaderas faltantes; la clave fue la estructura SBM de 8 bloques. Supuesto falso: que 'ninguna' contenía las verdaderas perdidas por ambas vistas; la prueba estratificada por CN_unión lo refutó

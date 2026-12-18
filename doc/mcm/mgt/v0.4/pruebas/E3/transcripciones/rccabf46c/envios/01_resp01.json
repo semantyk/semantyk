@@ -1,0 +1,31 @@
+{
+ "y": {
+  "q01": 62.05,
+  "q02": 192.84,
+  "q03": 69.75,
+  "q04": 179.77,
+  "q05": 92.61,
+  "q06": 217.39,
+  "q07": 39.35,
+  "q08": 167.97,
+  "q09": 34.8,
+  "q10": 173.84,
+  "q11": 41.08,
+  "q12": 184.92
+ },
+ "sd": {
+  "q01": 1.26,
+  "q02": 1.52,
+  "q03": 1.31,
+  "q04": 1.35,
+  "q05": 2.73,
+  "q06": 1.39,
+  "q07": 1.72,
+  "q08": 2.0,
+  "q09": 1.95,
+  "q10": 2.25,
+  "q11": 2.41,
+  "q12": 2.64
+ },
+ "nota": "Ajuste conjunto: registro = f(carga) + s*d(t), s=+1 A->B, -1 B->A; f cuadratica comun (98.10+1.291c+0.1284c^2), d = desfase reloj B-A con deriva lineal (-5.84 -1.615 min/dia), evaluado en el instante A del evento registrado con reloj B (llegada en A->B, salida en B->A). La carga crece con el tiempo y confundia la deriva. Ruido ~2.04 min. sd = error de parametros + dispersion entre modelos alternativos (f grado 3-4, deriva cuadratica)."
+}

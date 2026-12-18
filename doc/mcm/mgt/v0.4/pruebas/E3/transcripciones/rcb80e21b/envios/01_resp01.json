@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 1974.2,
+  "z02": 4001.7,
+  "z03": 2875.1,
+  "z04": 1711.4,
+  "z05": 2407.7,
+  "z06": 4284.8,
+  "z07": 2063.9,
+  "z08": 2987.7,
+  "z09": 3786.7,
+  "z10": 3069.8,
+  "z11": 2824.3,
+  "z12": 1844.5
+ },
+ "sd": {
+  "z01": 147.0,
+  "z02": 190.0,
+  "z03": 193.6,
+  "z04": 133.2,
+  "z05": 137.1,
+  "z06": 207.7,
+  "z07": 136.8,
+  "z08": 192.2,
+  "z09": 193.8,
+  "z10": 158.6,
+  "z11": 183.0,
+  "z12": 124.9
+ },
+ "nota": "A (visual) depende solo de la cobertura y cae de forma no lineal (~0.57 a cob<0.4, ~0.08 a cob>0.9); B (acústico) depende solo del viento (~0.36 en calma, ~0.06 con viento fuerte). El censo cubre solo cob y viento bajos, así que no basta para extrapolar. Ajusté un modelo conjunto binomial negativo con N libre en las 40 parcelas de muestreo (ambos métodos), curvas logit-polinómicas pA(cob) y pB(viento), anclado en N del censo; promedié grados 4-6. sd = Hessiana + dispersión entre modelos + 3%."
+}

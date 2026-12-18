@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hiperesfera con dirección</title>
+<meta name="claude:search" content="Visualización interactiva de la hiperesfera en 4D proyectada a 3D, donde cada número de la esfera de Riemann es un círculo de Hopf y cada punto del círculo es una dirección. Tiene dos vistas en pestañas: la hiperesfera, con esferas que barren todas las elecciones posibles, y las esferas de los focos, cada uno con su forma y su dirección. Se gira con el mouse y se anima en 4D.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.59.0/dist/tabler-icons.min.css">
+<style>
+/* Un solo sistema, sin bordes: un mismo tono (--t) con más o menos luz separa fondo, panel, fila y estado activo. */
+:root{--t:225 14%;--bg:hsl(var(--t) 7%);--panel:hsl(var(--t) 11%);--row:hsl(var(--t) 15%);--track:hsl(var(--t) 26%);
+ --text:hsl(var(--t) 92%);--muted:hsl(var(--t) 64%);
+ --m:10px;--gap:4px;--pad:4px;--rp:10px;--rc:7px;--h:30px;--hs:24px;--fs:13px;--ic:16px}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font:var(--fs)/1.2 system-ui,sans-serif;overflow:hidden;user-select:none}
+canvas,#s{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+text{pointer-events:none}#fx{position:absolute;width:0;height:0}
+/* La interfaz es una capa encima del dibujo: arriba la barra y las pestañas, debajo a la izquierda el panel de la pestaña. */
+#ui{position:fixed;inset:var(--m);z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:var(--m);pointer-events:none}
+#top{align-self:stretch;display:grid;grid-template-columns:1fr auto 1fr;align-items:start;gap:var(--m)}
+@media (max-width:900px){#top{display:flex;flex-direction:column;align-items:flex-start}#tabs{order:-1}}
+.panel{pointer-events:auto;display:flex;flex-wrap:wrap;gap:var(--gap);padding:var(--pad);background:var(--panel);border-radius:var(--rp)}
+#bar{justify-self:start}#tabs{grid-column:2}
+/* Todos los botones tienen el mismo fondo, sobre panel, fila o dibujo: 19 % de luz, 23 % al pasar encima y 27 % al pulsar.
+   Lo encendido (la pestaña elegida, lo que está corriendo) pone su texto e ícono en el color del texto. */
+button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:var(--h);padding:0 12px;border:0;border-radius:var(--rc);background:hsl(var(--t) 19%);color:var(--muted);font:inherit;cursor:pointer;white-space:nowrap}
+button:hover{background:hsl(var(--t) 23%);color:var(--text)}button:active{background:hsl(var(--t) 27%)}button.on{color:var(--text)}
+button:disabled{background:hsl(var(--t) 19%);opacity:.4;cursor:default;color:var(--muted)}
+/* Pestañas, representaciones y botones de varias partes: el elegido con el fondo de botón; los otros sin fondo, y al pasar encima o pulsar apenas más luz que el panel. */
+#tabs button:not(.on),.seg button:not(.on),#reps button:not(.on){background:none}#tabs button:not(.on):hover,.seg button:not(.on):hover,#reps button:not(.on):hover{background:hsl(var(--t) 14%)}#tabs button:not(.on):active,.seg button:not(.on):active,#reps button:not(.on):active{background:hsl(var(--t) 17%)}
+.seg button:disabled{background:none}
+/* Abajo a la izquierda, solo en Esferas, cómo se representa cada foco: con su flecha, con tres esferas dentro de la suya o con una esfera por atributo. */
+#reps{margin-top:auto}
+button .ti{font-size:var(--ic);line-height:1}
+.lado{flex-direction:column;flex-wrap:nowrap;min-height:0}
+.fila{display:flex;gap:var(--gap)}.fila.mas{justify-content:center}
+/* El panel de filas crece hasta el espacio que le queda en la columna de la izquierda (en Esferas, hasta las representaciones);
+   de ahí en adelante la lista se recorre dentro del panel. La fila de abajo tapa con el color del panel el espacio que separa
+   a la última fila, así que la lista se corta siempre a esa distancia de ella. */
+.lado>.lista{min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:hsl(var(--t) 23%) transparent}
+.lado>.fila.mas{position:relative;z-index:1;margin-top:calc(-1*var(--gap));padding-top:var(--gap);background:var(--panel)}
+/* Abajo a la derecha, botones sueltos sobre el dibujo: solo íconos, sin panel detrás. */
+#abajo{position:fixed;right:var(--m);bottom:var(--m);z-index:2;display:flex;flex-direction:column;gap:var(--gap)}#abajo button{width:var(--h);padding:0}
+/* Una fila por foco, en tres renglones. Arriba lo que nombra al foco: su símbolo (el representamen), y a la derecha el ojo
+   y la ×; el foco, sin nombre, es la fila misma, teñida del color de su símbolo. Debajo, sus atributos matemáticos. Al fondo,
+   el significado (el interpretante), opcional. Los tres campos tienen el mismo estilo. La lista tiene ancho fijo, así que no cambia aunque se vacíe. */
+.lista{display:flex;flex-direction:column;width:240px;--hi:calc(var(--h) + 3*var(--hs) + 2*var(--gap) + 2*var(--pad));margin-bottom:calc(-1*var(--gap));--e:cubic-bezier(.33333,0,.66667,1)}
+.item{box-sizing:border-box;height:var(--hi);margin-bottom:var(--gap);display:flex;align-items:unsafe center;gap:var(--gap);padding:0 var(--pad);--k:14%;border-radius:var(--rc);transition:height var(--dis) var(--e),margin-bottom var(--dis) var(--e),background var(--dis) var(--e),translate var(--dis) var(--e),transform var(--dis) var(--e)}
+/* Al entrar o salir, la fila crece o encoge con el panel: su alto (y el espacio que la separa de la siguiente) va de 0 a su
+   valor en DIS segundos con la curva e (cubic-bezier(1/3, 0, 2/3, 1) es exactamente 3x² − 2x³). Su contenido está siempre a
+   su tamaño final, centrado en ella, y solo se funde: al entrar aparece en la segunda mitad, al salir se va en la primera,
+   cuando ya o todavía cabe. La lista quita el espacio de la última. */
+.caja.fuera{pointer-events:none}.caja.fuera .item{height:0;margin-bottom:0}
+.cols{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--gap)}
+/* En Esferas la lista se lee de arriba abajo como una expresión: un grip a la izquierda de cada fila para reordenarla, y entre
+   cada dos filas su operador, ≠, = o /, que se elige en un menú propio. Sobre la primera fila no hay operador; su lugar crece y encoge
+   como las filas. Un ≠ o = se pinta como los campos, fondo y borde: verde si se cumple, rojo si no, ámbar si se cumple a medias;
+   uno que no se puede evaluar, y el /, con el fondo de todo botón. */
+.grip{flex:none;align-self:stretch;width:14px;display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:grab;touch-action:none}
+.grip .ti{font-size:14px}
+/* Al arrastrar, la fila sigue al puntero por encima de las demás y deja en su lugar un hueco un poco más oscuro que el panel,
+   donde caerá; las demás se recorren en DIS segundos con la curva e, y al soltar la fila entra al hueco igual. */
+.caja{position:relative}.caja.arr::before{content:'';position:absolute;left:0;right:0;bottom:var(--gap);height:var(--hi);background:hsl(var(--t) 9%);border-radius:var(--rc)}
+.caja.arr .item{position:relative;z-index:1;box-shadow:0 6px 16px hsl(0 0% 0% / .35)}.caja.arr .grip{cursor:grabbing;color:var(--text)}
+.opr{height:var(--hs);margin-bottom:var(--gap);display:flex;justify-content:center;transition:height var(--dis) var(--e),margin-bottom var(--dis) var(--e)}
+.sel{position:relative;transition:opacity calc(var(--dis)/2) var(--e) calc(var(--dis)/2)}
+.sel>button{height:var(--hs);padding:0 6px 0 10px;gap:4px;font:400 15px system-ui,sans-serif}.sel>button .ti{font-size:12px}
+.sel>button.si,.sel>button.no,.sel>button.medio{color:var(--text);background:hsl(var(--h) 40% 12%);box-shadow:inset 0 0 0 1px hsl(var(--h) 60% 50% / .55)}
+.sel>button.si:hover,.sel>button.no:hover,.sel>button.medio:hover{background:hsl(var(--h) 40% 15%)}.sel>button.si:active,.sel>button.no:active,.sel>button.medio:active{background:hsl(var(--h) 40% 9%)}
+.sel>button.si{--h:140}.sel>button.no{--h:0}.sel>button.medio{--h:38}
+/* El menú del operador: debajo del botón, encima de las filas; sus opciones sin fondo hasta pasar encima, la elegida con fondo. */
+.menu{display:none;position:fixed;margin-top:var(--gap);transform:translateX(-50%);z-index:5;flex-direction:column;gap:2px;padding:var(--pad);background:hsl(var(--t) 15%);border-radius:var(--rc);box-shadow:0 6px 16px hsl(0 0% 0% / .35)}
+.menu.abierto{display:flex}.menu button{height:var(--hs);justify-content:flex-start;gap:8px;padding:0 10px;background:none}
+.menu button:hover{background:hsl(var(--t) 19%)}.menu button:active{background:hsl(var(--t) 23%)}.menu button.on{background:hsl(var(--t) 19%)}
+.menu b{font-weight:400;font-size:15px;width:12px;text-align:center;color:var(--text)}
+/* Un solo tooltip para toda la interfaz, con el fondo, el radio y la sombra del menú: un renglón, o una lista con viñetas
+   (el nombre en el color del texto y su valor tenue). */
+.tip{display:none;position:fixed;z-index:10;margin:0;padding:6px 10px;list-style:none;background:hsl(var(--t) 15%);border-radius:var(--rc);box-shadow:0 6px 16px hsl(0 0% 0% / .35);color:var(--text);font:var(--fs)/1.2 system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+.tip.on{display:block}.tip li{line-height:18px}.tip.varias li{color:var(--muted)}.tip.varias li::before{content:'•';margin-right:6px}.tip b{font-weight:400;color:var(--text)}
+.caja.fuera .opr,.caja.primera .opr{height:0;margin-bottom:0}.caja.fuera .sel,.caja.primera .sel{opacity:0;pointer-events:none;transition:opacity calc(var(--dis)/2) var(--e)}
+.item>*{transition:opacity calc(var(--dis)/2) var(--e) calc(var(--dis)/2),filter var(--dis) var(--e)}
+.caja.fuera .item>*{opacity:0;transition:opacity calc(var(--dis)/2) var(--e),filter var(--dis) var(--e)}
+.r{flex:none;display:flex;align-items:center;gap:var(--gap)}
+.item button{flex:none;width:var(--h);padding:0}
+/* Dentro de la fila nada es gris: cada fondo es el mismo tinte de la fila a otra luz (--l), así los botones y los campos
+   dejan ver el color de su foco. Botones 19, 23 y 27 %; lo encendido (la magnitud) 25, 29 y 33 %; todos los campos 8 %, 11 % encima (los 3 % de las
+   pestañas) y 5 % al escribir; el riel del regulador 26 %. */
+.item{--l:15%}.item,.item button,.item .val,.item .ico{background:color-mix(in srgb,var(--c) var(--k),hsl(var(--t) var(--l)))}
+.item button,.item .ico{--l:19%}.item button:hover{--l:23%}.item button:active{--l:27%}
+.item button.on{--l:25%}.item button.on:hover{--l:29%}.item button.on:active{--l:33%}.item button:disabled{--l:19%}
+.item .val{--l:8%}.item .val:hover:not(:focus):not(:disabled){--l:11%}.item .val:focus{--l:5%}
+.item input[type=range]::-webkit-slider-runnable-track{background:color-mix(in srgb,var(--c) var(--k),hsl(var(--t) 26%))}
+.item input[type=range]::-moz-range-track{background:color-mix(in srgb,var(--c) var(--k),hsl(var(--t) 26%))}
+/* Botones de varias partes (la vista 4D o 3D, las opciones del sandbox): juntos, redondeados solo en sus extremos. */
+.seg{display:flex}.seg button{border-radius:0}.seg button:first-child{border-radius:var(--rc) 0 0 var(--rc)}.seg button:last-child{border-radius:0 var(--rc) var(--rc) 0}
+/* Cada atributo matemático (magnitud, sentido, dirección) es un bloque: su ícono arriba, su campo abajo y sus reguladores a los
+   costados, de todo el alto (< y >; en el sentido, rotar a la izquierda y a la derecha). El ícono es un botón si hace algo
+   (quitar o devolver la magnitud, rotar el sentido). */
+.r.at{align-items:stretch}.r.at input[type=range]{flex:1;min-width:0;width:auto;height:var(--hs);align-self:center}
+.atr{flex:1;min-width:0;display:grid;grid-template-columns:14px minmax(0,1fr) 14px;grid-template-rows:var(--hs) var(--hs)}
+.item .atr button{width:auto;height:auto;border-radius:0}.atr .ti{font-size:14px}
+.atr>button:first-child{grid-column:1;grid-row:1/3;border-radius:var(--rc) 0 0 var(--rc)}.atr>button:last-child{grid-column:3;grid-row:1/3;border-radius:0 var(--rc) var(--rc) 0}
+.atr>button:first-child .ti,.atr>button:last-child .ti{font-size:12px}
+.atr>:nth-child(2){grid-column:2;grid-row:1}.atr .val{grid-column:2;grid-row:2;height:auto;border-radius:0;padding:0 2px;text-align:center;font-size:13px}
+.ico{display:flex;align-items:center;justify-content:center;color:var(--muted)}.ico.off{opacity:.4}
+.val.sig{height:var(--hs)}.val::placeholder{color:var(--muted)}
+/* Ocultar un foco atenúa su tinte, sus campos y su regulador (filter, para no mezclarse con la opacidad de entrar y salir), en DIS con e. */
+.item.oculta{--k:5%}.item.oculta .val,.item.oculta input[type=range]{filter:opacity(.4)}
+.item input:disabled{opacity:.4;cursor:default}
+.val{box-sizing:border-box;display:flex;color:var(--text);align-items:center;justify-content:center;flex:1;min-width:0;height:var(--h);padding:0 8px;border:0;border-radius:var(--rc);font:400 14px system-ui,sans-serif;text-align:left;outline:0}
+.val.rep{text-decoration:line-through}
+/* Una forma no aprobada: el campo y su borde en rojo suave. */
+.val.ajena{background:hsl(0 40% 12%);box-shadow:inset 0 0 0 1px hsl(0 60% 50% / .55)}.val.ajena:hover:not(:focus){background:hsl(0 40% 15%)}.val.ajena:focus{background:hsl(0 40% 9%)}
+/* El sandbox: sus controles en columna, y cada lectura en el texto tenue. */
+.col{display:flex;flex-direction:column;gap:var(--gap)}.lec{margin:0;padding:0 6px;min-width:36px;display:flex;align-items:center;color:var(--muted)}#sb input[type=range],#sm input[type=range]{width:120px}#lm{width:300px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:var(--h);margin:0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--track);border-radius:2px}
+input[type=range]::-moz-range-track{height:4px;background:var(--track);border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border:0;border-radius:50%;background:var(--text)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--text)}
+</style></head><body>
+<div id="ui">
+ <div id="top">
+  <div id="bar" class="panel"><button id="f"><i class="ti ti-ripple"></i><span>Detener flujo</span></button></div>
+  <div id="tabs" class="panel"><button id="t1" class="on"><i class="ti ti-sphere"></i><span>Hiperesfera</span></button><button id="t2"><i class="ti ti-circles"></i><span>Esferas</span></button><button id="t3"><i class="ti ti-flask"></i><span>Sandbox</span></button></div>
+ </div>
+ <div id="ctl1" class="panel lado"><div id="lista1" class="lista"></div><div class="fila mas"><button id="mas1" data-tip="Agregar un foco" aria-label="Agregar un foco"><i class="ti ti-plus"></i></button></div></div>
+ <div id="ctl2" class="panel lado"><div id="lista2" class="lista"></div><div class="fila mas"><span id="modo" class="seg"><button id="m4" data-tip="4D: el zoom de su esfera en la hiperesfera">4D</button><button id="m3" data-tip="3D: polos opuestos">3D</button></span><button id="mas2" data-tip="Agregar un foco" aria-label="Agregar un foco"><i class="ti ti-plus"></i></button></div></div>
+ <div id="ctl3" class="panel lado"><span class="seg"><button id="d0">Conmutación</button><button id="d1">= y ≠</button><button id="d2">Cadena</button><button id="d3">Monopolo</button></span>
+  <div id="sa" class="col"><div class="fila"><span class="seg"><button id="s0" data-tip="El producto no depende del orden: ab = ba">Conmuta</button><button id="s1" data-tip="Cambiar el orden cambia el signo: ij = −ji">Con signo</button></span><button id="sx"><i class="ti ti-arrows-exchange"></i><span>Intercambiar</span></button></div><p id="la" class="lec"></p></div>
+  <div id="sb" class="col"><p id="lb" class="lec"></p></div>
+  <div id="sm" class="col"><div class="fila"><span class="seg"><button id="mo0" data-tip="Un monopolo de carga n en el centro de la esfera de símbolos">Carga</button><button id="mo1" data-tip="Una carga +1 y una −1, y un anillo alrededor de la recta que las une">Dipolo</button></span><span id="mq" class="seg"></span></div><p id="lm" class="lec"></p></div></div>
+ <div id="reps" class="panel"><button id="r0" data-tip="Flecha: su largo es la magnitud, su punta el sentido y su ángulo la dirección"><i class="ti ti-arrow-up-right"></i><span>Flecha</span></button><button id="r1" data-tip="Anidadas: tres esferas dentro de la del foco, una por atributo"><i class="ti ti-circle-dot"></i><span>Anidadas</span></button><button id="r2" data-tip="Separadas: una esfera por atributo, juntas por donde se tocan"><i class="ti ti-circles-relation"></i><span>Separadas</span></button></div>
+</div>
+<div id="abajo"><button id="b"><i class="ti ti-radar"></i></button><button id="g"><i class="ti ti-rotate-3d"></i></button><button id="p"><i class="ti ti-camera-rotate"></i></button><button id="c" data-tip="Centrar" aria-label="Centrar"><i class="ti ti-minimize"></i></button></div>
+<canvas id="cv"></canvas><svg id="s"></svg>
+<!-- El contorno de las letras sale de lo que el navegador pintó de cada una, así que sigue sus curvas y no puede correrse:
+     ese relleno, difuminado 1 px y con su opacidad por 4 (un borde redondo de cerca de 2 px, sólido en su primera mitad), y con su color a
+     35 % de luz (en sRGB, multiplicar el color por .35 es multiplicar su luminosidad HSL por .35), va debajo. -->
+<svg id="fx" aria-hidden="true"><filter id="ol" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+ <feGaussianBlur in="SourceGraphic" stdDeviation="1"/>
+ <feComponentTransfer><feFuncR type="linear" slope=".35"/><feFuncG type="linear" slope=".35"/><feFuncB type="linear" slope=".35"/><feFuncA type="linear" slope="4"/></feComponentTransfer>
+ <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter></svg>
+<script>
+{
+// ---------- álgebra mínima ----------
+const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0);
+const add=(a,b,k=1)=>a.map((x,i)=>x+k*b[i]);
+const mul=(a,k)=>a.map(x=>x*k);
+const unit=a=>mul(a,1/Math.hypot(...a));
+const orth=(v,base)=>base.reduce((u,e)=>add(u,e,-dot(u,e)),v);
+const cross=(x,y)=>[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]];
+// Un punto de R⁴ es el cuaternión x₀ + x₁i + x₂j + x₃k: su producto (con ij = k) y su conjugado.
+const qm=(a,b)=>[a[0]*b[0]-a[1]*b[1]-a[2]*b[2]-a[3]*b[3],a[0]*b[1]+a[1]*b[0]+a[2]*b[3]-a[3]*b[2],a[0]*b[2]-a[1]*b[3]+a[2]*b[0]+a[3]*b[1],a[0]*b[3]+a[1]*b[2]-a[2]*b[1]+a[3]*b[0]],
+ cj=a=>[a[0],-a[1],-a[2],-a[3]];
+const AX=[[1,0,0,0],[0,1,0,0],[0,0,1,0],[0,0,0,1]];
+const TAU=2*Math.PI,RAD=Math.PI/180;
+// Todo cambio dura DIS segundos con la curva e(x) = 3x² − 2x³, que arranca y frena suave.
+const DIS=.35,ease=x=>x*x*(3-2*x);
+// x está a menos de 1e-9 de un múltiplo de m
+const cerca=(x,m)=>{const r=(x%m+m)%m;return Math.min(r,m-r)<1e-9};
+
+// Fibra de Hopf sobre w (w = null es ∞), punto de ángulo t.
+function fib(w,t){if(!w)return[Math.cos(t),Math.sin(t),0,0];const k=1/Math.sqrt(1+w[0]**2+w[1]**2),c=Math.cos(t)*k,d=Math.sin(t)*k;return[w[0]*c-w[1]*d,w[0]*d+w[1]*c,c,d]}
+
+// ---------- las cuatro formas: 0, ∞, 1 e i ----------
+// El signo no es parte de la forma: es su dirección, + o −, un punto de su círculo. o es el punto antípoda de la forma en la
+// esfera de Riemann (−1/w̄), sin nombre: de su círculo cada esfera elige un punto. Una sola paleta (Material, tono 300).
+const B=[{n:'0',g:'Cero',w:[0,0],o:null,c:'#4fc3f7'},{n:'∞',g:'Infinito',w:null,o:[0,0],c:'#ffb74d'},{n:'1',g:'Unidad',w:[1,0],o:[-1,0],c:'#81c784'},{n:'i',g:'Imaginario',w:[0,1],o:[0,-1],c:'#ba68c8'}];
+for(const b of B){b.u=fib(b.w,0);b.v=fib(b.w,Math.PI/2)}
+
+// ---------- proyección estereográfica desde P y giro 4D ----------
+const P=fib([-.4,.4],.4);
+const E=[];for(const e of AX){const r=orth(e,[P,...E]);if(Math.hypot(...r)>.3&&E.length<3)E.push(unit(r))}
+const SC=.25;
+const YAW=-.5,PITCH=.3;let a4=0,yaw=YAW,pitch=PITCH,zoom=1,panX=0,panY=0,run=true,run4=true,flow=true,sweep=true,tab=1,cuatro=true,md=1,rp=0,rw=[1,0,0];
+const rot4=x=>{const c=Math.cos(a4),s=Math.sin(a4),c2=Math.cos(.6*a4),s2=Math.sin(.6*a4);return[c*x[0]-s*x[3],c2*x[1]-s2*x[2],s2*x[1]+c2*x[2],s*x[0]+c*x[3]]};
+const st=x=>{x=rot4(x);const d=Math.max(1e-9,1-dot(x,P));return E.map(e=>dot(x,e)/d*SC)};
+// La esfera máxima {x : n·x = 0} se proyecta exactamente en la esfera de centro −m/n₀ y radio 1/|n₀|.
+function sphere(n){n=rot4(n);const n0=dot(n,P);if(Math.abs(n0)<1e-4)return null;return{c:E.map(e=>-dot(n,e)/n0*SC),r:SC/Math.abs(n0)}}
+function normal(b,phi){const q=fib(b.o,phi);let best=null;for(const e of AX){const r=orth(e,[b.u,b.v,q]);if(!best||Math.hypot(...r)>Math.hypot(...best))best=r}return unit(best)}
+
+// ---------- cámara 3D ortogonal ----------
+const s=document.getElementById('s'),cv=document.getElementById('cv');let W,H,DPR;
+const size=()=>{W=innerWidth;H=innerHeight;DPR=devicePixelRatio||1;s.setAttribute('viewBox',`0 0 ${W} ${H}`);cv.width=W*DPR;cv.height=H*DPR};size();addEventListener('resize',size);
+function rot(v){let[x,y,z]=v;let c=Math.cos(yaw),q=Math.sin(yaw);[x,y]=[c*x-q*y,q*x+c*y];c=Math.cos(pitch);q=Math.sin(pitch);[y,z]=[c*y-q*z,q*y+c*z];return[x,y,z]}
+// y su inversa
+const unrot=([x,y,z])=>{let c=Math.cos(pitch),q=Math.sin(pitch);[y,z]=[c*y+q*z,-q*y+c*z];c=Math.cos(yaw);q=Math.sin(yaw);[x,y]=[c*x+q*y,-q*x+c*y];return[x,y,z]};
+// zoom escala y (panX, panY) corre en píxeles todo lo dibujado, en el trazo y en la tarjeta gráfica por igual.
+const R0=()=>Math.min(W,H)*.42*zoom;
+const scr=r=>({x:W/2+panX+R0()*r[0],y:H/2+panY-R0()*r[2],d:r[1]});
+const f=v=>v.toFixed(2);
+// Un solo estilo para las dos pestañas.
+// Superficie (esferas y flechas, en la tarjeta gráfica con el mismo sombreado): luz L = .42 + .58·|n·vista|, y cada capa
+// translúcida al 30 %, compuesta en su orden exacto de profundidad por pelado: un rayo corta una esfera a lo más 2 veces y
+// una flecha 4, así que basta una capa por cada corte posible, sin aproximación.
+// Trazo: círculo de número de 3 px, anillo de 1.5 px y 6.5 px de radio. Texto: todo en el color de su número, sin borde; la
+// forma al centro a 22 px en la letra del sistema, peso normal, y cada signo, + o −, con su ícono de Tabler a 17 px.
+// Lo que una superficie tapa se dibuja igual, encima, al 40 %.
+const SURF=.3,BACK=.4,WN=3,WF=1.5,RD=6.5,FT=22,FD=17,LA=.42,LB=.58,EPS=1e-6;
+
+// ---------- círculos exactos ----------
+// Todo círculo de S³ (una fibra, o cualquier otro) se proyecta a un círculo exacto de R³, el que pasa por la proyección de tres
+// de sus puntos; en pantalla es una elipse exacta, que se dibuja con arcos, sin segmentos. circle(u, v) es el máximo de u y v
+// ortonormales.
+function circle(u,v){return por3(st(u),st(add(mul(u,Math.cos(TAU/3)),v,Math.sin(TAU/3))),st(add(mul(u,Math.cos(2*TAU/3)),v,Math.sin(2*TAU/3))))}
+function por3(X0,X1,X2){const a=X0,bb=add(X1,a,-1),cc=add(X2,a,-1),w=cross(bb,cc),ww=dot(w,w);if(ww<1e-18)return null;
+ const c=add(a,add(mul(cross(w,bb),dot(cc,cc)),mul(cross(cc,w),dot(bb,bb))),1/(2*ww)),r=Math.hypot(...add(X0,c,-1));
+ return circ3(c,mul(add(X0,c,-1),1/r),unit(orth(add(X1,c,-1),[mul(add(X0,c,-1),1/r)])),r)}
+// Círculo de R³ de centro c, radio r, en el plano de e1, e2 (ortonormales); en pantalla, su elipse exacta.
+function circ3(c,e1,e2,r){
+ // en coordenadas de cámara
+ const C=rot(c),U=rot(e1),V=rot(e2),p0=scr(C),k=R0()*r;
+ const Us=[k*U[0],-k*U[2]],Vs=[k*V[0],-k*V[2]];
+ const A=Us[0]**2+Vs[0]**2,Bm=Us[0]*Us[1]+Vs[0]*Vs[1],Cm=Us[1]**2+Vs[1]**2,h=Math.hypot((A-Cm)/2,Bm);
+ return{c,C,r,U,V,p0,Us,Vs,rx:Math.sqrt(Math.max(0,(A+Cm)/2+h)),ry:Math.sqrt(Math.max(0,(A+Cm)/2-h)),rotd:.5*Math.atan2(2*Bm,A-Cm)*180/Math.PI,sweep:Us[0]*Vs[1]-Us[1]*Vs[0]>0?1:0,
+  at:th=>({x:p0.x+Math.cos(th)*Us[0]+Math.sin(th)*Vs[0],y:p0.y+Math.cos(th)*Us[1]+Math.sin(th)*Vs[1]}),
+  cam:th=>add(C,add(mul(U,r*Math.cos(th)),V,r*Math.sin(th)))}}
+// Arco de la elipse de th1 a th2 (creciente).
+// El tramo de K de p a q que pasa por m (tres puntos de S³ de su círculo), como t1 < t2 de K.
+function tramo(K,p,q,m){const par=X=>{const r=add(rot(st(X)),K.C,-1);return Math.atan2(dot(r,K.V),dot(r,K.U))},va=x=>(x%TAU+TAU)%TAU,t1=par(p),t2=par(q);
+ return va(par(m)-t1)<va(t2-t1)?{t1,t2:t1+va(t2-t1)}:{t1:t2,t2:t2+va(t1-t2)}}
+function arc(K,t1,t2){const pts=[];const n=Math.ceil((t2-t1)/Math.PI)+1;for(let i=0;i<=n;i++)pts.push(K.at(t1+(t2-t1)*i/n));
+ let d=`M${f(pts[0].x)} ${f(pts[0].y)}`;for(let i=1;i<pts.length;i++)d+=`A${f(K.rx)} ${f(K.ry)} ${f(K.rotd)} 0 ${K.sweep} ${f(pts[i].x)} ${f(pts[i].y)}`;return d}
+// Cuánto deja ver lo que tapa: 1 sin nada delante; detrás de una superficie de opacidad a (de 0 a 1 al aparecer o
+// desaparecer), 1 − a(1 − BACK), que con a = 1 es BACK. Detrás de varias cuenta la más opaca.
+const hide=a=>1-a*(1-BACK);
+// Partes del arco de t1 a t2 (por omisión, el círculo entero) según lo que las tapa: fr las que se ven (occ = 1) y bk, una lista
+// de [valor, trazo], las tapadas. occ(q) da, en coordenadas de cámara, ese valor para el punto. Se muestrea cada 2° y cada cambio
+// se afina por bisección hasta 1e-7 rad; si en un tramo hay más de un cambio, se sigue afinando desde el último hasta llegar al
+// valor de la muestra.
+function pieces(K,occ,t1=0,t2=TAU){const N=Math.max(1,Math.ceil(180*(t2-t1)/TAU)),cut=[],o0=occ(K.cam(t1));let prev=o0;
+ for(let i=1;i<=N;i++){const t=t1+(t2-t1)*i/N,o=occ(K.cam(t));let a=t1+(t2-t1)*(i-1)/N;
+  while(o!==prev){let lo=a,hi=t;for(let k=0;k<26;k++){const m=(lo+hi)/2;if(occ(K.cam(m))===prev)lo=m;else hi=m}const v=occ(K.cam(hi));cut.push([(lo+hi)/2,v]);prev=v;a=hi}}
+ const seg=[[t1,o0],...cut].map(([t,v],i,c)=>[t,i+1<c.length?c[i+1][0]:t2,v]),B=new Map;let fr='';
+ for(const[t1,t2,v]of seg){const d=arc(K,t1,t2);if(v===1)fr+=d;else B.set(v,(B.get(v)||'')+d)}
+ return{bk:[...B],fr}}
+
+// Lo mismo para una curva dada por sus puntos Q (en coordenadas de cámara), unidos por rectas: cada cambio de lo que la tapa
+// se afina por bisección sobre la recta entre dos puntos.
+function trazos(Q,occ){const B=new Map,xy=c=>{const q=scr(c);return`${f(q.x)} ${f(q.y)}`},en=(a,b,t)=>add(a,add(b,a,-1),t);let fr='',v=occ(Q[0]),d='M'+xy(Q[0]);
+ const deja=()=>{if(v===1)fr+=d;else B.set(v,(B.get(v)||'')+d)};
+ for(let i=1;i<Q.length;i++){const a=Q[i-1],b=Q[i],o=occ(b);let t0=0;
+  while(o!==v){let lo=t0,hi=1;for(let k=0;k<26;k++){const m=(lo+hi)/2;if(occ(en(a,b,m))===v)lo=m;else hi=m}const m=xy(en(a,b,(lo+hi)/2));d+='L'+m;deja();v=occ(en(a,b,hi));d='M'+m;t0=hi}
+  d+='L'+xy(b)}
+ deja();return{bk:[...B],fr}}
+// Cada dirección se dibuja con su signo en su punto exacto: + en el ángulo 0 y − a un cuarto de vuelta (opuestas en el plano
+// tangente, que en la cubierta doble S³ es π/2), y a media vuelta, tenue, la copia de cada una.
+const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),   // el valor de un foco lo escribe el usuario
+ txt=(x,y,t,sz,c,op,fam='')=>`<text x="${f(x)}" y="${f(y)}" fill="${c}"${op<1?` opacity="${op}"`:''} font-size="${sz}"${fam?` font-family="${fam}"`:''} font-weight="400" text-anchor="middle" dominant-baseline="central" filter="url(#ol)">${esc(t)}</text>`,
+ // los signos son los íconos plus y minus de Tabler (los mismos de la interfaz)
+ MAS='\ueb0b',MENOS='\ueaf2';
+// Cada punto es el punto exacto de la fibra en el ángulo t0 + 2πg, proyectado (no un ángulo de la elipse).
+// al: la opacidad de la cosa misma.
+const fp=(b,t)=>add(mul(b.u,Math.cos(t)),b.v,Math.sin(t));
+function marks(b,t0,occ,al){
+ return dots(b,[0,.25,.5,.75].map((g,j)=>({cam:rot(st(fp(b,t0+TAU*g))),main:j<2,lab:j%2?MENOS:MAS})),occ,al)}
+function dots(b,M,occ,al=1){let pb='',pf='';
+ M.forEach(({cam,main,lab})=>{const q=scr(cam),k=occ(cam);
+  const o=txt(q.x,q.y,lab,FD,b.c,(main?1:BACK)*k*al,'tabler-icons');
+  if(k<1)pb+=o;else pf+=o});return{pb,pf}}
+const path=(d,c,w,op)=>d?`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"${op<1?` stroke-opacity="${op}"`:''} stroke-linecap="round"/>`:'';
+// Mismo orden de capas en las dos pestañas: trazos tapados, puntos tapados, trazos visibles, puntos visibles, etiquetas.
+// Cada trazo lleva su opacidad propia l.a (1 si no la tiene) por la de lo que lo tapa.
+function layers(L,P,T){L.sort((a,b)=>b.z-a.z);return L.map(l=>l.bk.map(([k,d])=>path(d,l.c,l.w,k*(l.a??1))).join('')).join('')+P.map(p=>p.pb).join('')+L.map(l=>path(l.fr,l.c,l.w,l.a??1)).join('')+P.map(p=>p.pf).join('')+T}
+const label=(x,y,t,c,al=1)=>txt(x,y,t,FT,c,al);
+// Un punto queda tapado por cada esfera que tiene su cara delantera entre él y la vista (la misma regla en las dos pestañas);
+// s.a es la opacidad de la esfera (1 si no la tiene).
+const occS=S=>q=>S.reduce((m,s)=>{const dx=q[0]-s.C[0],dz=q[2]-s.C[2],h=s.r*s.r-dx*dx-dz*dz;return h>0&&q[1]>s.C[1]-Math.sqrt(h)+EPS?Math.min(m,hide(s.a??1)):m},1);
+const LIM=4e4; // un círculo más grande que esto en pantalla es, a esta escala, una recta que pasa por el infinito
+
+// ---------- los focos, en las dos pestañas ----------
+// Cada pestaña tiene su lista de focos. Un foco tiene una forma (el símbolo que el usuario escribe en su fila), que puede
+// estar aprobada (0, ∞, 1 o i, cada una con su color) o no (en gris, y su campo en rojo suave); dos focos de una lista no
+// comparten forma. Y tiene estos estados, cada uno con su valor animado de 0 a 1 en DIS segundos:
+//  enfocado (d): al agregarse crece de 0 a 1 y al desenfocarse (×) vuelve a 0 y sale de la lista;
+//  visible (o): mostrar u ocultar solo cambia la opacidad e(o), ningún tamaño;
+//  magnitud (r, un número ≥ 0; m es la que se dibuja y va de m0 a r en DIS segundos): solo en Esferas; con 0 el foco es
+//   un punto y no tiene sentido ni dirección (va, de 0 a 1 en DIS segundos, dice si la tiene); mk es la última que no fue 0;
+//  sentido (n, el número de rotaciones; q): con n par es + su dirección, con n impar la opuesta;
+//  dirección (th, en grados): el ángulo; ta es el que se dibuja y va de t0 a th por el camino corto en DIS segundos.
+const SINF='#969db0',   // el gris del texto tenue (--muted)
+ TXT='#e8e9ed',   // el color del texto (--text)
+ forma=v=>B.find(b=>b.n===v),
+ color=F=>(forma(F.v)||{c:SINF}).c,
+ signif=v=>(forma(v)||{g:''}).g,   // el significado que trae cada forma aprobada; se puede cambiar
+ foco=(v,d)=>({v,sig:signif(v),d,o:1,show:true,gone:false,r:1,m:1,m0:1,mp:1,mk:1,va:1,n:0,q:0,nt:0,q0:0,tq:0,th:0,ta:0,t0:0,tp:1,phi:0,h:false,op:'≠',eq:null,mv:null}),
+ I1=B.map(b=>foco(b.n,1)),FC=[foco('0',1)];
+const dirigir=(F,th)=>{F.t0=F.ta;F.th=th;F.tp=0},medir=(F,r)=>{F.m0=F.m;F.r=r;F.mp=0;if(r>0)F.mk=r};
+// La flecha es un sólido: un cilindro del foco hasta la base de la punta y un cono hasta la punta. Todo escala con su largo
+// L, así que con L = 0 colapsa en el foco. Medidas: punta de largo .2L y radio .06L; cuerpo de radio .025L.
+// punta equilátera: su perfil es un triángulo de base 2·rh y alto √3·rh
+const arrow=(c,a,L,col,op)=>{const rh=.06*L;return{c,a,L,hl:Math.sqrt(3)*rh,rh,rs:.016*L,col,op}};
+// El foco mismo: una esferita de radio RF en el centro, de donde sale la flecha.
+const RF=.022;
+
+// Las rotaciones del sentido de un foco: n hechas, alcanzadas por q, una por una y con la curva e en cada una (Q).
+// Cada una suma media vuelta a la dirección (a la izquierda) o la quita (a la derecha): dos llevan a la otra raíz y cuatro devuelven.
+const vueltas=F=>{const k=Math.floor(F.q);return k+ease(F.q-k)};
+// Cuando n cambia, q parte de donde va (q0) y recorre las rotaciones que faltan: la primera (lo que falte de la actual, o una
+// entera) en DIS segundos por rotación, y cada siguiente en r = 1 − DIS/TMAX veces lo que tardó la anterior: las rotaciones
+// 1, 2, 3… tardan DIS, DIS·r, DIS·r²…, y todas juntas, por muchas que sean, menos que DIS/(1 − r) = TMAX = 2 s.
+// Para un tiempo x (en unidades de DIS) después de la primera, las k rotaciones enteras que caben son las de r + … + r^k ≤ x.
+const TMAX=2,RV=1-DIS/TMAX;
+function rota(F,dt){if(F.n!==F.nt){F.nt=F.n;F.q0=F.q;F.tq=0}if(F.q===F.n)return;
+ const s=Math.sign(F.n-F.q0),D=Math.abs(F.n-F.q0),c=s>0?Math.ceil(F.q0)-F.q0:F.q0-Math.floor(F.q0),f=Math.min(D,c||1),x=(F.tq+=dt)/DIS;
+ let u=x;if(x>f){const y=(x-f)*(1-RV)/RV,k=y<1?Math.floor(Math.log(1-y)/Math.log(RV)):Infinity;
+  u=k===Infinity?D:f+k+Math.min(1,Math.max(0,(y-1+RV**k)/((1-RV)*RV**k)))}
+ F.q=u>=D?F.n:F.q0+s*u}
+// ---------- pestaña 1: la hiperesfera ----------
+// Un foco de forma aprobada es su círculo de Hopf: todas sus direcciones. Su símbolo va al centro del círculo, sobre la esferita del foco. La dirección
+// θ es el punto de ángulo t = θ/2 del círculo, porque S³ cubre dos veces las direcciones: + está en θ/2 y − (θ + 180°) un
+// cuarto de vuelta después, y cada uno se repite, tenue, a media vuelta. La flecha va del foco al punto de su sentido:
+// cada rotación la gira de + a − y sigue (θ + 180°·Q). Su esfera contiene el círculo y el punto phi del círculo antípoda (el
+// Giro de Forma), marcado con un anillo. En S³ todo tiene magnitud 1 (|z| = 1), así que aquí no hay botón de magnitud.
+function vista1(){const S=[],A=[],C=[];
+ for(const F of I1){const b=forma(F.v),a=ease(F.d)*ease(F.o);if(!b||!(a>0))continue;
+  const Q=sphere(normal(b,F.phi));if(Q)S.push({col:b.c,C:rot(Q.c),r:Q.r,a});
+  const K=circle(b.u,b.v);if(!K||K.rx>LIM)continue;
+  const t0=F.ta*RAD/2,pt=st(fp(b,(F.ta+180*vueltas(F))*RAD/2)),v=add(pt,K.c,-1),L=Math.hypot(...v);
+  S.push({col:b.c,C:rot(K.c),r:RF,a});A.push(arrow(K.c,mul(v,1/L),L,b.c,a));C.push({F,b,a,K,t0})}
+ return{S,A,C}}
+function drawSpheres({S,A,C}){
+ const oS=occS(S),oA=arrowOcc(A),occ=q=>Math.min(oS(q),oA(q));
+ const L=[],P=[];let T='';
+ for(const{F,b,a,K,t0}of C){L.push({z:K.C[1],c:b.c,w:WN,a,...pieces(K,occ)});P.push(marks(b,t0,occ,a));
+  // el anillo: el punto del círculo antípoda que elige esta esfera
+  const qc=rot(st(fib(b.o,F.phi))),qs=scr(qc),oc=occ(qc),k=oc*a,o=`<circle cx="${f(qs.x)}" cy="${f(qs.y)}" r="${RD}" fill="none" stroke="${b.c}" stroke-width="${WF}"${k<1?` stroke-opacity="${k}"`:''}/>`;
+  P.push(oc<1?{pb:o,pf:''}:{pb:'',pf:o});T+=label(K.p0.x,K.p0.y,b.n,b.c,a)}
+ return layers(L,P,T)}
+
+// ---------- pestaña 2: las esferas de los focos ----------
+// Con magnitud, el foco es su esfera de radio RM·m·e(d); con 0 es un punto. En el centro, siempre, la esferita del
+// foco, de radio RF·e(d), de donde sale la flecha. Dos vistas, que se funden una en otra en DIS segundos con e (md):
+// · 4D: la esfera es el zoom, sin la deformación de la proyección, de una esfera máxima de la hiperesfera que contiene el
+//   círculo de Hopf del foco. Ese círculo, en el plano de la fila (0 arriba, contra el reloj), son todas sus direcciones, y
+//   se marca como en la hiperesfera: + en θ/2 y − un cuarto de vuelta después, cada uno repetido, tenue, a media vuelta.
+//   La flecha va del foco al punto (θ + 180°·Q)/2 del círculo: cada rotación la lleva un cuarto, de + a −, a la
+//   izquierda o a la derecha; un anillo marca ese punto y otro, tenue, su gemelo a media vuelta. Los polos de esta esfera son puntos del círculo antípoda; aquí no hay regulador que elija cuál, así que no se marcan.
+// · 3D: la dirección θ gira el eje de los polos en el plano de la fila, n = (−sen θ, 0, cos θ), con + en n y − enfrente.
+//   La flecha va del foco al polo de su sentido y mide el radio por σ = ±(1 − 2(Q − ⌊Q⌋)): al rotar se encoge hasta el
+//   foco y crece del otro lado, y la esfera no cambia.
+// Esa es la representación Flecha. Las otras dos muestran cada atributo como una esfera propia, del color del foco:
+// · Anidadas: tres esferas iguales dentro de la del foco, tangentes entre sí y a ella (radio R(2√3 − 3)), en el plano de la
+//   fila: arriba la magnitud, con su valor escrito; abajo a la izquierda el sentido, con sus polos + arriba y − abajo (el de
+//   su paridad pleno y el otro tenue) y su número de rotaciones escrito; abajo a la derecha la dirección, con su círculo y
+//   un anillo en el ángulo θ, y sus grados escritos.
+// · Separadas: la esfera del foco es la de la magnitud (su radio); la del sentido la toca por arriba y la de la dirección por
+//   abajo, de radio RA, iguales a las de Anidadas pero sin valor de magnitud. Lo único que las relaciona es que comparten el
+//   eje del foco y tocan la esfera de la magnitud; sin magnitud desaparecen, porque sin ella no hay sentido ni dirección.
+// Las tres se funden una en otra en DIS segundos con e (rw), como 4D y 3D, que solo cambian la Flecha.
+// Cada foco ocupa un lugar de ancho e(d)·máx(SP, 2·RM·m + SP − 2·RM) (su esfera y el mismo espacio entre esferas), así
+// que al aparecer, irse o cambiar de magnitud los demás se corren sin saltos. Si la suma T de los lugares, menos SP (con
+// lugares iguales, la distancia entre el primer y el último centro), pasa de LF, todo (lugares, esferas y flechas) se
+// reduce por el mismo factor z.
+const RM=.45,SP=1.1,LF=1.6,RP=10,KI=2*Math.sqrt(3)-3,RA=.5*RM,FG=15;
+function focos(){const e=FC.map(F=>ease(F.d)),sp=FC.map((F,i)=>e[i]*Math.max(SP,2*RM*F.m+SP-2*RM)),T=sp.reduce((s,x)=>s+x,0),z=Math.min(1,LF/Math.max(0,T-SP));let w=0;
+ return FC.map((F,i)=>{const R=z*RM*F.m*e[i],Q=vueltas(F),k=Math.floor(Q),sg=(k%2?-1:1)*(1-2*(Q-k)),op=ease(F.o),n=eje(F.ta*RAD),
+  tq=(F.ta+180*Q)*RAD/2,
+  x=z*(w+sp[i]/2-T/2),o={F,c:[F.mv?F.mv.x0+(x-F.mv.x0)*ease(F.mv.p):x,0,0],R,n,a4:eje(tq),tq,L:R*Math.abs(sg),a:sg<0?mul(n,-1):n,t0:F.ta*RAD/2,rf:z*RF*e[i],ra:z*RA*e[i]*ease(F.va),lab:F.v,col:color(F),op,opl:op*e[i]};w+=sp[i];return o})}
+// Las esferas de los atributos de un foco en Anidadas (con peso w1) y en Separadas (w2): k, centro, radio y opacidad.
+function glifos(o,w1,w2){const g=[];
+ if(w1>0){const ri=o.R*KI,d=o.R-ri;for(const[k,an]of[['mag',90],['sen',210],['dir',330]])g.push({k,c:add(o.c,[d*Math.cos(an*RAD),0,d*Math.sin(an*RAD)]),r:ri,a:o.op*w1})}
+ if(w2>0)for(const[k,u]of[['sen',1],['dir',-1]])g.push({k,c:add(o.c,[0,0,u*(o.R+o.ra)]),r:o.ra,a:o.op*w2});
+ return g.filter(x=>x.r>0&&x.a>0)}
+function vista2(){const fo=focos(),M=ease(md),[w0,w1,w2]=rw.map(ease);
+ const esf=(o,c,r,a)=>({col:o.col,C:rot(c),r,a});
+ return{fo,M,w0,w1,w2,S:[...fo.filter(o=>o.R>0&&o.op>0).map(o=>esf(o,o.c,o.R,o.op)),...fo.filter(o=>o.rf>0&&o.op>0).map(o=>esf(o,o.c,o.rf,o.op)),
+   ...fo.flatMap(o=>glifos(o,w1,w2).map(g=>esf(o,g.c,g.r,g.a)))],
+  A:[...fo.map(o=>arrow(o.c,o.a4,o.R,o.col,o.op*M*w0)),...fo.map(o=>arrow(o.c,o.a,o.L,o.col,o.op*(1-M)*w0))].filter(x=>x.L>0&&x.op>0)}}
+// Intervalos de s donde A s² + B s + C ≤ 0.
+function qle(A,B,C){const M=Math.max(Math.abs(A),Math.abs(B),Math.abs(C));if(Math.abs(A)<=1e-12*M){if(Math.abs(B)<=1e-12*M)return C<=0?[[-Infinity,Infinity]]:[];const r=-C/B;return B>0?[[-Infinity,r]]:[[r,Infinity]]}
+ const D=B*B-4*A*C;if(D<0)return A>0?[]:[[-Infinity,Infinity]];const q=Math.sqrt(D),r1=(-B-q)/(2*A),r2=(-B+q)/(2*A),lo=Math.min(r1,r2),hi=Math.max(r1,r2);
+ return A>0?[[lo,hi]]:[[-Infinity,lo],[hi,Infinity]]}
+// Intervalo de s donde lo ≤ t0 + s·tD ≤ hi.
+function lin(t0,tD,lo,hi){if(Math.abs(tD)<1e-15)return t0>=lo&&t0<=hi?[-Infinity,Infinity]:null;const s1=(lo-t0)/tD,s2=(hi-t0)/tD;return[Math.min(s1,s2),Math.max(s1,s2)]}
+// Cuánto deja ver de un punto lo que las flechas tapan: si el rayo de vista entra al sólido de una flecha de opacidad op
+// antes de llegar al punto, hide(op), y entre varias la más opaca. Exacto: cilindro y cono son cuádricas.
+function arrowOcc(A4){const D=unrot([0,1,0]);return q=>{const sd=q[1]-EPS,y0=unrot([q[0],0,q[2]]);let m=1;
+ for(const{c,a,L,hl,rh,rs,op}of A4){const w0=add(y0,c,-1),t0=dot(w0,a),tD=dot(D,a),ww=dot(w0,w0),wD=dot(w0,D),DD=dot(D,D),k=rh/hl;
+  const parts=[[qle(DD-tD*tD,2*(wD-t0*tD),ww-t0*t0-rs*rs),lin(t0,tD,0,L-hl)],
+   [qle(DD-tD*tD-k*k*tD*tD,2*(wD-t0*tD)+2*k*k*(L-t0)*tD,ww-t0*t0-k*k*(L-t0)**2),lin(t0,tD,L-hl,L)]];
+  if(parts.some(([I,J])=>J&&I.some(([lo,hi])=>Math.max(lo,J[0])<Math.min(hi,J[1],sd))))m=Math.min(m,hide(op))}
+ return m}}
+// Malla de la flecha en coordenadas de escena, con normales exactas: [x,y,z,nx,ny,nz] por vértice, triángulos. La base:
+// e2, el eje de coordenadas que menos se alinea con a quitándole su parte en a, y e1 = e2 × a.
+function arrowMesh(A4){const v=[],n=96;
+ for(const{c,a,L,hl,rh,rs}of A4){const ax=[[1,0,0],[0,1,0],[0,0,1]].sort((x,y)=>Math.abs(dot(x,a))-Math.abs(dot(y,a)))[0],e2=unit(orth(ax,[a])),e1=cross(e2,a),P=(t,r,th)=>add(add(c,a,t),add(mul(e1,r*Math.cos(th)),e2,r*Math.sin(th))),R_=th=>add(mul(e1,Math.cos(th)),e2,Math.sin(th));
+  const push=(p,m)=>v.push(...p,...m),k=Math.hypot(hl,rh);
+  for(let i=0;i<n;i++){const t1=TAU*i/n,t2=TAU*(i+1)/n,r1=R_(t1),r2=R_(t2),na=mul(a,-1);
+   // cuerpo
+   const a1=P(0,rs,t1),a2=P(0,rs,t2),b1=P(L-hl,rs,t1),b2=P(L-hl,rs,t2);push(a1,r1);push(a2,r2);push(b2,r2);push(a1,r1);push(b2,r2);push(b1,r1);
+   // tapa del cuerpo en el centro
+   push(c,na);push(a2,na);push(a1,na);
+   // anillo de la base de la punta
+   const c1=P(L-hl,rh,t1),c2=P(L-hl,rh,t2);push(b1,na);push(b2,na);push(c2,na);push(b1,na);push(c2,na);push(c1,na);
+   // cono: normal ∝ hl·radial + rh·a
+   const m1=mul(add(mul(r1,hl),a,rh),1/k),m2=mul(add(mul(r2,hl),a,rh),1/k),mt=unit(add(m1,m2));const tp=add(c,a,L);push(c1,m1);push(c2,m2);push(tp,mt)}}
+ return new Float32Array(v)}
+// El círculo de las direcciones (4D): en el plano de la fila, con el ángulo medido como θ (0 arriba, contra el reloj); eje(t) es su
+// punto de ángulo t, desde el centro.
+const direcciones=o=>circ3(o.c,[0,0,1],[-1,0,0],o.R),eje=th=>[-Math.sin(th),0,Math.cos(th)];
+// Un anillo de selección en el punto qc (en cámara), de opacidad al por lo que lo tapa.
+const anillo=(qc,col,al,occ)=>{const qs=scr(qc),oc=occ(qc),k=oc*al,d=`<circle cx="${f(qs.x)}" cy="${f(qs.y)}" r="${RP}" fill="none" stroke="${col}" stroke-width="${WF}"${k<1?` stroke-opacity="${k}"`:''}/>`;
+ return oc<1?{pb:d,pf:''}:{pb:'',pf:d}};
+// El círculo de las direcciones de un foco en 4D, de opacidad a: un anillo en el punto tq de su sentido, donde llega la flecha, y
+// otro, tenue, en su gemelo a media vuelta; y, si tiene dirección t0, sus signos.
+function circulo4(o,a,occ,L,P){const K=direcciones(o);L.push({z:K.C[1],c:o.col,w:WN,a,...pieces(K,occ)});
+ if(o.t0!=null)P.push(dots({c:o.col},[0,.25,.5,.75].map((g,j)=>({cam:K.cam(o.t0+TAU*g),main:j<2,lab:j%2?MENOS:MAS})),occ,a));
+ for(const[t,al]of[[o.tq,1],[o.tq+Math.PI,BACK]])P.push(anillo(K.cam(t),o.col,al*a,occ))}
+function drawSize({fo,M,w0,w1,w2,S,A}){const oS=occS(S),oA=arrowOcc(A),occ=q=>Math.min(oS(q),oA(q)),L=[],P=[];let lab='';
+ for(const o of fo){const p=scr(rot(o.c)),b={c:o.col};
+  if(o.R>0&&o.op>0&&w0>0){const a=o.op*w0;
+   if(M>0)circulo4(o,a*M,occ,L,P);
+   if(M<1)P.push(dots(b,[{cam:rot(add(o.c,o.n,o.R)),main:true,lab:MAS},{cam:rot(add(o.c,o.n,-o.R)),main:true,lab:MENOS}],occ,a*(1-M)))}
+  for(const g of glifos(o,w1,w2)){const q=scr(rot(g.c)),F=o.F;
+   if(g.k==='mag')lab+=txt(q.x,q.y,num(F.r),FG,o.col,g.a);
+   else if(g.k==='sen'){const im=F.n%2!==0;P.push(dots(b,[{cam:rot(add(g.c,[0,0,g.r])),main:!im,lab:MAS},{cam:rot(add(g.c,[0,0,-g.r])),main:im,lab:MENOS}],occ,g.a));
+    lab+=txt(q.x,q.y,String(F.n),FG,o.col,g.a)}
+   else{const K=circ3(g.c,[0,0,1],[-1,0,0],g.r);L.push({z:K.C[1],c:o.col,w:WN,a:g.a,...pieces(K,occ)});P.push(anillo(K.cam(F.ta*RAD),o.col,g.a,occ));
+    lab+=txt(q.x,q.y,grados(F.th),FG,o.col,g.a)}}
+  if(o.opl>0)lab+=txt(p.x,p.y,o.lab,FT,o.col,o.opl)}
+ return layers(L,P,lab)}
+
+// ---------- pestaña 3: el sandbox ----------
+// La preimagen en S³ de un punto p = (x, y, z) de la esfera de símbolos (∞ en +z, 0 en −z, 1 en +x, i en +y): el (z₁, z₂) con
+// 2 z₁ z̄₂ = x + iy y |z₁|² − |z₂|² = z, que con w = z₁/z₂ es la fibra de fib(w, ·). Se elige con z₁ real arriba y z₂ real abajo
+// (cada fórmula vale en su mitad). En R⁴, z₁ = x₀ + i x₁ y z₂ = x₂ + i x₃.
+const pre=([x,y,z])=>{if(z>=0){const k=1/Math.sqrt(2*(1+z));return[Math.sqrt((1+z)/2),0,x*k,-y*k]}const k=1/Math.sqrt(2*(1-z));return[x*k,y*k,Math.sqrt((1-z)/2),0]},
+ fase=(q,a)=>{const c=Math.cos(a),s=Math.sin(a);return[q[0]*c-q[1]*s,q[0]*s+q[1]*c,q[2]*c-q[3]*s,q[2]*s+q[3]*c]},   // e^{ia}·q: correr a por su fibra
+ argip=(x,y)=>Math.atan2(x[0]*y[1]-x[1]*y[0]+x[2]*y[3]-x[3]*y[2],dot(x,y)),   // el ángulo de ⟨x, y⟩ = x̄₁y₁ + x̄₂y₂
+ vuelta=a=>(a%TAU+TAU)%TAU;
+// Llevar un lazo de la esfera de símbolos a S³ sin girar sobre la fibra: cada punto es el de su fibra más cercano al anterior
+// (el levantamiento horizontal, cuando los pasos tienden a 0). Al cerrar el lazo se llega a la fibra de salida corrido D.
+function levanta(P){const Q=[pre(P[0])];for(let k=1;k<P.length;k++){const t=pre(P[k]);Q.push(fase(t,argip(t,Q[k-1])))}return{Q,D:argip(Q[0],Q[Q.length-1])}}
+const NL=720;   // pasos de cada lazo; el último punto es el primero
+
+// Cuatro demostraciones con el dibujo de las otras pestañas. Las dos primeras son puntos de la hiperesfera, con un anillo y su
+// nombre, sobre las fibras que tocan; la cadena dibuja cada foco como en Esferas 4D: su esfera, su círculo de direcciones y la
+// flecha al punto t = Θ/2 de ese círculo, con la dirección en 4D Θ = θ + 180°·n (la dirección y las rotaciones juntas).
+// · Conmutación: dos puntos de S³ cambian de lugar y se dibuja su producto, calculado en cada cuadro. Conmuta: a = e^{30°i}
+//   y b = e^{60°i}, en la fibra de ∞, se cruzan por ella (se pasan uno por el otro en 45°) y ab queda fijo en e^{90°i}. Con
+//   signo: i = (0, 1, 0, 0) y j = (0, 0, 1, 0) en sus puntos; los cambia de lugar el giro de media vuelta alrededor de
+//   u = (i + j)/√2 (x ↦ r x r̄, con r de 1 a u), que los lleva por un círculo, uno por cada lado, y su producto va por un
+//   círculo máximo de ij = k = (0, 0, 0, 1) a ji = −k, pasando por (i − j)/√2. k y −k están en la fibra de 0, a media
+//   vuelta: 360° de dirección en 4D.
+// · = y ≠: dos focos, A y B, en la hiperesfera, cada uno en el punto Θ/2 de la fibra de su símbolo, y el arco más corto
+//   de S³ entre ellos, en el color del =: verde si coinciden (el arco mide 0), ámbar si comparten símbolo (el arco corre por
+//   su fibra, que se dibuja; a 720° de distancia en Θ hay dos más cortos y se dibuja uno) y rojo si no, con la frontera
+//   entre ellos: la esfera máxima de los puntos a la misma distancia de los dos, {x : (A − B)·x = 0}.
+// · Cadena: el = como una esfera que toca a la de A y a la de B, con las dos flechas en su círculo. Las esferas y sus
+//   tamaños no miden nada; si los símbolos difieren, B se separa y la cadena se rompe.
+// · Monopolo: un lazo cerrado en la esfera de símbolos, llevado a S³ sin girar sobre la fibra, vuelve al mismo símbolo con la
+//   dirección corrida la mitad del ángulo sólido que encierra (el monopolo de Dirac como fibración de Hopf). Con carga se
+//   dibujan en S³ el lazo (las fibras de sus puntos), el camino y el corrimiento sobre la fibra de salida; con dipolo, en R³,
+//   las dos cargas y el anillo. En las dos, lo medido junto a lo calculado.
+const VER={si:'#33cc66',medio:'#cc9433',no:'#cc3333'},   // los colores del operador: tonos 140, 38 y 0, a 60 % y 50 %
+SB={d:0,sg:0,p:0,to:0,sep:0,f:[{b:0,ph:0},{b:0,ph:180}],m:{dp:0,n:1,a:90,i:0,g:0,c:-.4,u:1/3}},
+ // El monopolo. Carga: el lazo es el borde del casquete de radio angular a alrededor del centro c (inclinación i desde ∞, giro
+ // g), recorrido contra el reloj visto desde fuera; encierra la fracción fr = (1 − cos a)/2 de la esfera, un ángulo sólido
+ // Ω = 4π·fr. Llevado a S³ sin girar, llega corrido D; con carga n la fibra es la de S³/Zₙ (los puntos de S³ a 360°/|n| son
+ // uno solo), cuyo ángulo es n veces el de S³: medido n·D, calculado n·Ω/2 = n·360°·fr. Dipolo: +1 en (−d, 0, 0) y −1 en
+ // (d, 0, 0), y el anillo de radio r = 0,02·1000ᵘ (de 0,02 a 20) en el plano x = c, alrededor del eje x. Cada carga ve el anillo con ángulo sólido
+ // Ω = 2π(1 − (c − x)/√((c − x)² + r²)); calculado (Ω₊ − Ω₋)/2. Medido: cada carga lleva su punto de S³, el de la dirección
+ // hacia ella (el −1 con la orientación contraria), y se suman los corrimientos de cada paso.
+ DD=.4,monopolo=()=>{const M=SB.m;
+  if(!M.dp){const a=M.a*RAD,i=M.i*RAD,g=M.g*RAD,c=[Math.sin(i)*Math.cos(g),Math.sin(i)*Math.sin(g),Math.cos(i)],e1=unit(Math.abs(c[2])<.9?cross([0,0,1],c):cross([1,0,0],c)),e2=cross(c,e1),
+    P=Array.from({length:NL+1},(_,k)=>{const u=TAU*(k%NL)/NL;return add(mul(c,Math.cos(a)),add(mul(e1,Math.cos(u)),e2,Math.sin(u)),Math.sin(a))}),
+    {Q,D}=levanta(P),fr=(1-Math.cos(a))/2;return{P,Q,D,fr,med:vuelta(M.n*D),cal:vuelta(M.n*TAU*fr)}}
+  const r=.02*1000**M.u,om=x=>{const h=M.c-x;return(1-h/Math.hypot(h,r))/2},fm=om(-DD),fn=om(DD),Xs=[[-DD,0,0],[DD,0,0]];let D=0,ant=null;
+  const P=Array.from({length:NL+1},(_,k)=>{const u=TAU*(k%NL)/NL;return[M.c,r*Math.cos(u),r*Math.sin(u)]});
+  for(const x of P){const t=Xs.map(X=>pre(unit(add(x,X,-1))));if(ant)D+=argip(t[0],ant[0])-argip(t[1],ant[1]);ant=t}
+  return{P,r,fm,fn,med:vuelta(D),cal:vuelta(TAU*(fm-fn))}},
+ sbCompara=()=>{const[a,b]=SB.f,p=fib(B[a.b].w,a.ph*RAD/2),q=fib(B[b.b].w,b.ph*RAD/2),misma=a.b===b.b,igual=misma&&cerca(a.ph-b.ph,720);
+  return{p,q,misma,v:!misma?'no':igual?'si':'medio',ang:igual?0:Math.acos(Math.max(-1,Math.min(1,dot(p,q))))}};
+function vista3(){const S=[],A=[],F4=[],Ln=[],Rg=[],Tx=[],Cv=[],
+  esfera=(c,r,col)=>S.push({col,C:rot(c),r}),
+  rotulo=(c,t,col)=>{const q=scr(rot(c));Tx.push({x:q.x,y:q.y,t,col,sz:FT})},
+  foco4=(c,R,col,tq,lab)=>{esfera(c,R,col);esfera(c,RF,col);A.push(arrow(c,eje(tq),R,col,1));F4.push({c,R,col,tq});rotulo(c,lab,col)},
+  // en la hiperesfera: la fibra de la forma k, con su símbolo; un punto X de S³ con su anillo (color rc) y su nombre arriba
+  // (dy −1) o abajo (dy 1); y un camino gris por el círculo K, entero o su tramo de p a q por m
+  fibra=k=>{const K=circle(B[k].u,B[k].v);if(K&&K.rx<=LIM){Ln.push({K,col:B[k].c,w:WF});Tx.push({x:K.p0.x,y:K.p0.y,t:B[k].n,col:B[k].c,sz:FT})}},
+  punto=(X,t,col,dy,a=1,rc=col)=>{const c=rot(st(X)),sp=scr(c);Rg.push({q:c,col:rc,a});Tx.push({x:sp.x,y:sp.y+dy*(RP+10),t,col,sz:FG,a})},
+  camino=(K,...pqm)=>{if(K&&K.rx<=LIM)Ln.push({K,col:SINF,w:WF,...pqm.length?tramo(K,...pqm):{}})},
+  // una curva por los puntos X (de S³, o de R³ con R3), cortada donde se sale de la escala de LIM
+  curva=(X,col,w,R3)=>{let Q=[];const fin=()=>{if(Q.length>1)Cv.push({Q,col,w});Q=[]};
+   for(const x of X){const c=rot(R3?x:st(x)),q=scr(c);if(Math.abs(q.x)>LIM||Math.abs(q.y)>LIM)fin();else Q.push(c)}fin()};
+ if(SB.d===3){const M=SB.m,m=monopolo(),col=Math.min(m.med,TAU-m.med)<1e-3?VER.si:VER.medio;
+  // Carga: las fibras de 12 puntos del lazo (el toro que es el lazo en S³), la fibra de salida, el camino sin girar y, en esa
+  // fibra, el corrimiento: de la salida a la llegada. Con |n| > 1, tenues, los puntos que en S³/Zₙ son la salida misma.
+  if(!M.dp){const{P,Q,D}=m,q0=Q[0],q1=fase(q0,D),K=circle(q0,fase(q0,Math.PI/2));
+   for(let j=0;j<12;j++){const u=pre(P[j*NL/12]),Kj=circle(u,fase(u,Math.PI/2));if(Kj&&Kj.rx<=LIM)Ln.push({K:Kj,col:SINF,w:WF,a:BACK})}
+   if(K&&K.rx<=LIM){Ln.push({K,col:SINF,w:WF});if(Math.abs(D)>1e-3)Ln.push({K,col,w:WN,...tramo(K,q0,q1,fase(q0,D/2))})}
+   curva(Q,TXT,WF);for(let k=1;k<Math.abs(M.n);k++)punto(fase(q0,TAU*k/Math.abs(M.n)),'',TXT,-1,BACK);
+   punto(q0,'salida',TXT,-1);punto(q1,'llegada',col,1)}
+  // Dipolo: las dos cargas y el anillo, en R³.
+  else{const K=circ3([M.c,0,0],[0,1,0],[0,0,1],m.r);for(const[x,t]of[[-DD,'+1'],[DD,'−1']]){const c=[x,0,0],q=scr(rot(c));esfera(c,RF,TXT);Tx.push({x:q.x,y:q.y-RP-10,t,col:TXT,sz:FG})}
+   Ln.push({K,col,w:WN});Rg.push({q:K.cam(0),col:TXT});const q=K.at(0);Tx.push({x:q.x,y:q.y-RP-10,t:'salida y llegada',col:TXT,sz:FG})}
+  return{S,A,F4,Ln,Rg,Tx,Cv}}
+ if(SB.d===0){const s=ease(SB.p),Q1=[1,0,0,0],I=[0,1,0,0],J=[0,0,1,0],Kq=[0,0,0,1];
+  if(SB.sg){const u=unit([0,1,1,0]),r=t=>add(mul(Q1,Math.cos(Math.PI*t/2)),u,Math.sin(Math.PI*t/2)),gira=(x,t)=>qm(qm(r(t),x),cj(r(t))),a=gira(I,s),b=gira(J,s);
+   fibra(1);fibra(0);camino(por3(st(I),st(gira(I,.5)),st(J)));camino(circle(Kq,gira(Kq,.5)),Kq,mul(Kq,-1),gira(Kq,.5));
+   punto(Kq,'k',B[0].c,1,BACK);punto(mul(Kq,-1),'−k',B[0].c,1,BACK);punto(a,'i',B[1].c,-1);punto(b,'j',B[0].c,-1);punto(qm(a,b),SB.to?'ji':'ij',B[0].c,-1)}
+  else{const e=t=>[Math.cos(t),Math.sin(t),0,0],a=e((30+30*s)*RAD),b=e((60-30*s)*RAD);
+   fibra(1);punto(a,'a',B[1].c,-1);punto(b,'b',B[1].c,1);punto(qm(a,b),SB.to?'ba':'ab',B[1].c,-1)}}
+ else{const{p,q,misma,v}=sbCompara(),col=VER[v],[a,b]=SB.f;
+  if(SB.d===1){
+   if(v==='no'){const Q=sphere(unit(add(p,q,-1)));if(Q)esfera(Q.c,Q.r,col)}
+   for(const k of misma?[a.b]:[a.b,b.b])fibra(k);
+   // el arco: por la fibra, del lado de su punto medio, o por la esfera máxima que pasa por los dos
+   if(v!=='si'){const tp=a.ph*RAD/2,d=((b.ph-a.ph)*RAD/2%TAU+TAU+Math.PI)%TAU-Math.PI,
+     K=misma?circle(B[a.b].u,B[a.b].v):circle(p,unit(orth(q,[p]))),m=misma?fib(B[a.b].w,tp+d/2):unit(add(p,q));
+    if(K&&K.rx<=LIM)Ln.push({K,col,w:WN,...tramo(K,p,q,m)})}
+   punto(p,'A',B[a.b].c,-1,1,col);punto(q,'B',B[b.b].c,1,1,col)}
+  else{const rs=.3,re=.4,s=ease(SB.sep),tA=a.ph*RAD/2,tB=b.ph*RAD/2,cA=B[a.b].c,cB=B[b.b].c,O=[0,0,0],K=circ3(O,[0,0,1],[-1,0,0],re);
+   foco4([-re-rs,0,0],rs,cA,tA,B[a.b].n);foco4([re+rs+.3*s,0,0],rs,cB,tB,B[b.b].n);
+   esfera(O,re,col);esfera(O,RF,col);A.push(arrow(O,eje(tA),re,cA,1),arrow(O,eje(tB),re,cB,1));
+   Ln.push({K,col,w:WN});Rg.push({q:K.cam(tA),col:cA},{q:K.cam(tB),col:cB},{q:rot([-re,0,0]),col},{q:rot([re,0,0]),col,a:1-s});rotulo(O,v==='no'?'≠':'=',col)}}
+ return{S,A,F4,Ln,Rg,Tx,Cv}}
+function drawSandbox({S,A,F4,Ln,Rg,Tx,Cv}){const oS=occS(S),oA=arrowOcc(A),occ=q=>Math.min(oS(q),oA(q)),L=[],P=[];
+ for(const o of F4)circulo4(o,1,occ,L,P);
+ for(const l of Ln)L.push({z:l.K.C[1],c:l.col,w:l.w,a:l.a,...pieces(l.K,occ,l.t1,l.t2)});
+ for(const c of Cv)L.push({z:c.Q.reduce((s,q)=>s+q[1],0)/c.Q.length,c:c.col,w:c.w,...trazos(c.Q,occ)});
+ for(const r of Rg)P.push(anillo(r.q,r.col,r.a??1,occ));
+ return layers(L,P,Tx.map(t=>txt(t.x,t.y,t.t,t.sz,t.col,t.a??1)).join(''))}
+
+// ---------- tarjeta gráfica ----------
+const gl=cv.getContext('webgl2',{antialias:false,alpha:true,premultipliedAlpha:true});
+const FS=`#version 300 es
+precision highp float;in vec3 vn;uniform vec3 c;uniform highp sampler2D pd;uniform float first,al;out vec4 o;
+void main(){if(first<.5&&gl_FragCoord.z<=texelFetch(pd,ivec2(gl_FragCoord.xy),0).r)discard;vec3 n=normalize(vn);o=vec4(c*(${LA}+${LB}*abs(n.y)),al);}`;
+const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+// Esferas: cada esfera máxima ya es, en R³, una esfera exacta (centro C en cámara, radio r). Se dibuja su disco en pantalla
+// como polígono de lado tan corto que se separa del círculo menos de 0.05 px, y cada píxel calcula su punto delantero
+// exacto: profundidad d = C_y − √(r² − ρ²) (la misma escala que la flecha) y luz con |n·vista| = √(r² − ρ²)/r.
+const VS2=`#version 300 es
+in vec2 q;uniform vec3 C;uniform vec2 k,m;out vec2 o;
+void main(){o=q;gl_Position=vec4((C.x+q.x)*k.x+m.x,(C.z+q.y)*k.y+m.y,0.,1.);}`;
+const FS2=`#version 300 es
+precision highp float;in vec2 o;uniform vec3 C,c;uniform float r,side,first,al;uniform highp sampler2D pd;out vec4 f;
+void main(){float h=sqrt(max(0.,r*r-dot(o,o))),d=C.y+side*h,z=.5+.5*d/(1.+abs(d));
+ if(first<.5&&z<=texelFetch(pd,ivec2(gl_FragCoord.xy),0).r)discard;gl_FragDepth=z;f=vec4(c*(${LA}+${LB}*h/r),al);}`;
+const prog2=gl.createProgram();gl.attachShader(prog2,sh(gl.VERTEX_SHADER,VS2));gl.attachShader(prog2,sh(gl.FRAGMENT_SHADER,FS2));gl.linkProgram(prog2);
+const U2=n=>gl.getUniformLocation(prog2,n),u2C=U2('C'),u2K=U2('k'),u2M=U2('m'),u2c=U2('c'),u2r=U2('r'),u2s=U2('side'),u2pd=U2('pd'),u2f=U2('first'),u2a=U2('al');
+const vaoS=gl.createVertexArray();gl.bindVertexArray(vaoS);const vbS=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vbS);
+{const a=gl.getAttribLocation(prog2,'q');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0)}
+const rgbOf=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+// Mallas en coordenadas de escena (la flecha): misma luz y misma profundidad que las esferas.
+const VS3=`#version 300 es
+in vec3 pos,nor;uniform mat3 RC;uniform vec2 k,m;out vec3 vn;
+void main(){vec3 p=RC*pos;vn=RC*nor;gl_Position=vec4(p.x*k.x+m.x,p.z*k.y+m.y,p.y/(1.+abs(p.y)),1.);}`;
+const prog3=gl.createProgram();gl.attachShader(prog3,sh(gl.VERTEX_SHADER,VS3));gl.attachShader(prog3,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(prog3);
+const u3=Object.fromEntries(['pd','first','RC','k','m','c','al'].map(n=>[n,gl.getUniformLocation(prog3,n)])),vaoM=gl.createVertexArray();gl.bindVertexArray(vaoM);const vbM=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vbM);
+{const a=gl.getAttribLocation(prog3,'pos'),b=gl.getAttribLocation(prog3,'nor');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(b);gl.vertexAttribPointer(b,3,gl.FLOAT,false,24,12)}
+// Pelado de profundidad: la pasada i guarda en cada píxel la superficie más cercana que está detrás de la de la pasada i−1,
+// y se compone debajo de lo ya acumulado (de adelante hacia atrás): C += (1−A)·α·c, A += (1−A)·α, con α = SURF·al y al la
+// opacidad propia de la superficie (1, o e(d) mientras aparece o desaparece), que la pasada guarda en el canal alfa.
+const FSV=`#version 300 es
+void main(){gl_Position=vec4(vec2(gl_VertexID&1,gl_VertexID>>1)*4.-1.,0.,1.);}`;
+const mk=fs=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,FSV));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,`#version 300 es
+precision highp float;uniform highp sampler2D t;uniform float a;out vec4 o;void main(){vec4 c=texelFetch(t,ivec2(gl_FragCoord.xy),0);${fs}}`));gl.linkProgram(p);return p};
+const progC=mk('o=vec4(c.rgb*a*c.a,a*c.a);'),progF=mk('o=c;'),vao0=gl.createVertexArray(),uCt=gl.getUniformLocation(progC,'t'),uCa=gl.getUniformLocation(progC,'a'),uFt=gl.getUniformLocation(progF,'t');
+const F16=!!gl.getExtension('EXT_color_buffer_float');let fbW=0,fbH=0,pe,acc;
+const tex=(f,w,h,fm,ty)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texImage2D(gl.TEXTURE_2D,0,f,w,h,0,fm,ty,null);
+ for(const k of[gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST);
+ for(const k of[gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);return t};
+const fbo=(c,d)=>{const b=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,b);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,c,0);
+ if(d)gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,d,0);return b};
+function alloc(){const w=cv.width,h=cv.height;if(w===fbW&&h===fbH)return;fbW=w;fbH=h;
+ pe=[0,1].map(()=>{const c=tex(gl.RGBA8,w,h,gl.RGBA,gl.UNSIGNED_BYTE),d=tex(gl.DEPTH_COMPONENT32F,w,h,gl.DEPTH_COMPONENT,gl.FLOAT);return{c,d,b:fbo(c,d)}});
+ const c=F16?tex(gl.RGBA16F,w,h,gl.RGBA,gl.HALF_FLOAT):tex(gl.RGBA8,w,h,gl.RGBA,gl.UNSIGNED_BYTE);acc={c,b:fbo(c,null)}}
+// Lo que comparten las mallas de la cámara: giro de la escena a la cámara, escala a pantalla y corrimiento.
+const camRC=()=>[[1,0,0],[0,1,0],[0,0,1]].flatMap(rot),camK=()=>[2*R0()/W,2*R0()/H],camM=()=>[2*panX/W,-2*panY/H];
+function scene(S,A,nv,first){
+ {gl.useProgram(prog2);gl.bindVertexArray(vaoS);gl.bindBuffer(gl.ARRAY_BUFFER,vbS);gl.uniform1i(u2pd,0);gl.uniform1f(u2f,first);gl.uniform2f(u2K,...camK());gl.uniform2f(u2M,...camM());
+  for(const s of S){gl.bufferData(gl.ARRAY_BUFFER,s.v,gl.STREAM_DRAW);gl.uniform3f(u2C,...s.C);gl.uniform1f(u2r,s.r);gl.uniform1f(u2a,s.a??1);gl.uniform3f(u2c,...rgbOf(s.col));
+   for(const side of[-1,1]){gl.uniform1f(u2s,side);gl.drawArrays(gl.TRIANGLE_FAN,0,s.v.length/2)}}
+  if(A.length){gl.useProgram(prog3);gl.bindVertexArray(vaoM);gl.uniform1i(u3.pd,0);gl.uniform1f(u3.first,first);
+   gl.uniformMatrix3fv(u3.RC,false,camRC());gl.uniform2f(u3.k,...camK());gl.uniform2f(u3.m,...camM());
+   A.forEach((w,j)=>{gl.uniform3f(u3.c,...rgbOf(w.col));gl.uniform1f(u3.al,w.op);gl.drawArrays(gl.TRIANGLES,j*nv,nv)})}}}
+function paint(S,A){alloc();gl.viewport(0,0,cv.width,cv.height);
+ if(S)for(const s of S){const Rpx=R0()*s.r*DPR,n=Math.min(1<<15,Math.max(64,Math.ceil(Math.PI/Math.acos(Math.max(-1,1-.05*DPR/Rpx))))),v=new Float32Array(2*(n+2));
+  for(let i=0;i<=n;i++){v[2*i+2]=s.r*Math.cos(TAU*i/n);v[2*i+3]=s.r*Math.sin(TAU*i/n)}s.v=v}
+ gl.bindFramebuffer(gl.FRAMEBUFFER,acc.b);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ // capas que hacen falta: 2 por esfera, 4 por flecha (cilindro y cono, cada uno convexo)
+ // la malla de las flechas, una tras otra, cada una con nv vértices; se dibujan por separado con su color y su opacidad
+ const M=arrowMesh(A),nv=A.length&&M.length/6/A.length;if(A.length){gl.bindBuffer(gl.ARRAY_BUFFER,vbM);gl.bufferData(gl.ARRAY_BUFFER,M,gl.STREAM_DRAW)}
+ const nl=2*S.length+4*A.length;
+ for(let i=0;i<nl;i++){const cur=pe[i&1],prev=pe[(i+1)&1];
+  gl.bindFramebuffer(gl.FRAMEBUFFER,cur.b);gl.clearColor(0,0,0,0);gl.clearDepth(1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.disable(gl.BLEND);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,prev.d);
+  scene(S,A,nv,i?0:1);gl.bindTexture(gl.TEXTURE_2D,null);
+  gl.bindFramebuffer(gl.FRAMEBUFFER,acc.b);gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFuncSeparate(gl.ONE_MINUS_DST_ALPHA,gl.ONE,gl.ONE_MINUS_DST_ALPHA,gl.ONE);
+  gl.useProgram(progC);gl.bindVertexArray(vao0);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,cur.c);gl.uniform1i(uCt,0);gl.uniform1f(uCa,SURF);gl.drawArrays(gl.TRIANGLES,0,3)}
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.BLEND);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+ gl.useProgram(progF);gl.bindVertexArray(vao0);gl.bindTexture(gl.TEXTURE_2D,acc.c);gl.uniform1i(uFt,0);gl.drawArrays(gl.TRIANGLES,0,3);gl.bindTexture(gl.TEXTURE_2D,null)}
+
+// ---------- pestañas ----------
+const $=id=>document.getElementById(id);
+// En Esferas no hay flujo de direcciones, Giro ni Giro de Forma, así que esos botones no se muestran; en el sandbox solo el giro
+// 4D, en Conmutación y en = y ≠, las demostraciones en la hiperesfera. La cámara está en todas.
+function setTab(n){tab=n;for(const i of[1,2,3]){$('t'+i).classList.toggle('on',n==i);$('ctl'+i).style.display=n==i?'':'none'}
+ for(const id of['bar','b'])$(id).style.display=n==1?'':'none';$('reps').style.display=n==2?'':'none';sbPinta()}
+for(const i of[1,2,3])$('t'+i).onclick=()=>setTab(i);
+// La vista de Esferas: 4D o 3D.
+const modo=v=>{cuatro=v;$('m4').classList.toggle('on',v);$('m3').classList.toggle('on',!v)};$('m4').onclick=()=>modo(true);$('m3').onclick=()=>modo(false);modo(true);
+// La representación de los focos en Esferas; 4D y 3D solo cambian la Flecha, así que con las otras no se eligen.
+const repr=k=>{rp=k;for(const j of[0,1,2])$('r'+j).classList.toggle('on',j===k);$('m4').disabled=$('m3').disabled=k!==0};for(const j of[0,1,2])$('r'+j).onclick=()=>repr(j);repr(0);
+// Un solo tooltip para toda la interfaz: el de lo que está bajo el puntero, o lo que tiene el foco del teclado. Su texto es
+// el data-tip del elemento, o la lista que da su función lineas (el operador: un renglón por comparación). Va centrado
+// abajo del elemento, o arriba si no cabe, y se quita al pulsar.
+const TIP=document.createElement('ul');TIP.className='tip';TIP.id='tip';TIP.setAttribute('role','tooltip');document.body.appendChild(TIP);
+let tipDe=null;
+const muestra=e=>{if(tipDe&&tipDe!==e)tipDe.removeAttribute('aria-describedby');tipDe=e;if(!e){TIP.classList.remove('on');return}
+ const ls=e.lineas?e.lineas():[e.dataset.tip];TIP.classList.toggle('varias',ls.length>1);
+ TIP.replaceChildren(...ls.map(l=>{const li=document.createElement('li');if(Array.isArray(l)){const b=document.createElement('b');b.textContent=l[0];li.append(b,': '+l[1])}else li.textContent=l;return li}));
+ e.setAttribute('aria-describedby','tip');TIP.classList.add('on');
+ const r=e.getBoundingClientRect(),w=TIP.offsetWidth,h=TIP.offsetHeight,g=4,y=r.bottom+g+h>innerHeight-g?r.top-g-h:r.bottom+g;
+ TIP.style.left=Math.max(g,Math.min(innerWidth-w-g,r.left+r.width/2-w/2))+'px';TIP.style.top=y+'px'};
+addEventListener('pointerover',e=>{if(e.pointerType!=='mouse')return;const t=e.target.closest?.('[data-tip]')||null;if(t!==tipDe)muestra(t)});
+addEventListener('pointerout',e=>{if(!e.relatedTarget)muestra(null)});addEventListener('pointerdown',()=>muestra(null),true);
+addEventListener('focusin',e=>{const t=e.target.closest?.('[data-tip]');if(t&&t.matches(':focus-visible'))muestra(t)});addEventListener('focusout',()=>muestra(null));
+// ---------- el panel izquierdo, igual en las dos pestañas ----------
+// Una fila por foco: el ojo (mostrar u ocultar), su símbolo (un campo, en su color), sus atributos y la × (desenfocar). En la
+// hiperesfera: sentido, dirección y el regulador del Giro de Forma (phi), activos si su símbolo tiene lugar en ella. En Esferas:
+// magnitud, sentido y dirección; sentido y dirección solo con magnitud. Cada atributo es un bloque de ícono, campo y
+// reguladores: la magnitud de 1 en 1 (su ícono la quita o devuelve la última), el sentido de una rotación en una (el regulador
+// izquierdo rota a la izquierda, contra el reloj como crece la dirección: una más; el derecho a la derecha: una menos; su ícono
+// rota a la izquierda, y con Mayús a la derecha), y la dirección de 90° en 90°; en sus campos se escribe cualquier valor, con decimales en la magnitud y la dirección. Una forma vacía no se toma, ni en la hiperesfera una
+// que ya tiene otro foco (se tacha, y al salir del campo vuelve la anterior); en Esferas varios focos pueden tener la misma
+// forma, del mismo color: los distinguen sus atributos. Una forma no aprobada se toma y su campo se pinta de rojo suave.
+// Un foco nuevo llega sin forma, así que no se agrega otro hasta que tenga una. Cada fila entra y sale creciendo o
+// encogiendo su alto en DIS segundos, junto con su foco, y al terminar de salir deja la lista.
+$('ui').style.setProperty('--dis',DIS+'s');
+// x de 0 a 1 hacia t (verdadero 1, falso 0) en DIS segundos
+const hacia=(x,t,dt)=>t?Math.min(1,x+dt/DIS):Math.max(0,x-dt/DIS);
+const libre=(lista,F,t)=>t!==''&&!lista.some(G=>G!==F&&!G.gone&&G.v===t);
+// el menú de operador abierto, si hay uno, bajo su botón y encima de todo (así la lista no lo corta); se cierra al elegir,
+// al tocar fuera de él, con Esc, al recorrer la lista o al cambiar el tamaño de la ventana
+let abierto=null;const abre=m=>{if(abierto)abierto.classList.remove('abierto');abierto=m;
+ if(m){const r=m.parentNode.getBoundingClientRect();m.style.left=r.left+r.width/2+'px';m.style.top=r.bottom+'px';m.classList.add('abierto');muestra(null)}};
+addEventListener('scroll',()=>abre(null),true);addEventListener('resize',()=>abre(null));
+addEventListener('pointerdown',e=>{if(abierto&&!abierto.parentNode.contains(e.target))abre(null)});addEventListener('keydown',e=>{if(e.key==='Escape')abre(null)});
+// la magnitud, y la dirección en grados de 0° a menos de 360°, con hasta dos decimales
+const num=x=>String(Math.round(x*100)/100),grados=th=>num(((th%360)+360)%360)%360+'°';
+// un botón de la fila; ic es su ícono, o nada si pinta() lo cambia según el estado
+const bot=(k,t,ic='')=>`<button data-k="${k}" data-tip="${t}" aria-label="${t}"><i class="ti${ic&&' ti-'+ic}"></i></button>`,
+ campo=(k,t,im='')=>`<input class="val" data-k="${k}" data-tip="${t}" aria-label="${t}"${im&&` inputmode="${im}"`} spellcheck="false" autocomplete="off">`,
+ bloque=(...p)=>`<span class="atr">${p.join('')}</span>`;
+function fila(lista,F,uno,mas,mueve){const caja=document.createElement('div');caja.className='caja'+(F.d<1?' fuera':'');
+ caja.innerHTML=(uno?'':`<div class="opr"><div class="sel"><button data-k="op" data-tip="" aria-haspopup="menu"><span></span><i class="ti ti-chevron-down"></i></button><div class="menu" role="menu">${['≠','=','/'].map(o=>`<button data-o="${o}" role="menuitem"><b>${o}</b>${OPN[o]}</button>`).join('')}</div></div></div>`)+`<div class="item">`
+  +(uno?'':`<span class="grip" data-tip="Arrastrar para reordenar" aria-label="Reordenar"><i class="ti ti-grip-vertical"></i></span>`)+`<div class="cols"><div class="r"><input class="val" data-k="forma" data-tip="Símbolo" aria-label="Símbolo" spellcheck="false" autocomplete="off">${bot('ojo','Mostrar u ocultar')+bot('x','Desenfocar','x')}</div>`
+  +`<div class="r at">${(uno?'':bloque(bot('magm','Magnitud: 1 menos','chevron-left'),bot('mag','Magnitud: quitar o devolver','resize'),campo('magv','Magnitud','decimal'),bot('magp','Magnitud: 1 más','chevron-right')))
+   +bloque(bot('izq','Sentido: rotar a la izquierda (una rotación más)','rotate-2'),bot('sen','Sentido: rotar a la izquierda (Mayús: a la derecha)','view-360-arrow'),campo('senv','Sentido (rotaciones)'),bot('der','Sentido: rotar a la derecha (una rotación menos)','rotate-clockwise-2'))
+   +bloque(bot('dirm','Dirección: 90° menos','chevron-left'),`<span class="ico" data-tip="Dirección"><i class="ti ti-angle"></i></span>`,campo('dir','Dirección (grados)','numeric'),bot('dirp','Dirección: 90° más','chevron-right'))}`
+  +(uno?`<input type="range" data-k="phi" data-tip="Giro de Forma" aria-label="Giro de Forma" min="0" max="1" step="0.001">`:'')+`</div>`
+  +`<div class="r"><input class="val sig" data-k="sig" placeholder="significado" data-tip="Significado" aria-label="Significado" spellcheck="false" autocomplete="off"></div></div></div>`;
+ const q=k=>caja.querySelector(`[data-k="${k}"]`),row=caja.querySelector('.item'),ojo=q('ojo'),fm=q('forma'),mag=q('mag'),sen=q('sen'),der=q('der'),izq=q('izq'),op=q('op'),menu=caja.querySelector('.menu'),magm=q('magm'),magp=q('magp'),magv=q('magv'),senv=q('senv'),dirm=q('dirm'),dirp=q('dirp'),ico=caja.querySelector('.ico'),grip=caja.querySelector('.grip'),dir=q('dir'),phi=q('phi'),sig=q('sig');
+ const pinta=()=>{const vale=uno?!!forma(F.v):F.r>0,ya=x=>document.activeElement===x;
+  ojo.firstChild.className='ti ti-'+(F.show?'eye':'eye-off');row.classList.toggle('oculta',!F.show);
+  row.style.setProperty('--c',color(F));fm.classList.toggle('ajena',F.v!==''&&!forma(F.v)&&!fm.classList.contains('rep'));
+  if(mag){mag.classList.toggle('on',F.r>0);magm.disabled=!(F.r>0);if(!ya(magv))magv.value=num(F.r)}
+  if(!ya(senv))senv.value=F.n;
+  for(const x of[der,sen,izq,senv,dirm,dirp,dir])x.disabled=!vale;ico.classList.toggle('off',!vale);
+  if(op){const e=F.op!=='/'&&F.eq;op.firstChild.textContent=F.op;for(const c of['si','no','medio'])op.classList.toggle(c,!!e&&e.s===c);
+   op.lineas=()=>e?e.t:[OPN[F.op]];if(tipDe===op)muestra(op);for(const b of menu.querySelectorAll('button'))b.classList.toggle('on',b.dataset.o===F.op)}
+  if(phi)phi.disabled=!vale};
+ ojo.onclick=()=>{F.show=!F.show;pinta()};
+ fm.value=F.v;fm.oninput=()=>{const t=fm.value.trim(),ok=uno?libre(lista,F,t):t!=='';if(ok&&t!==F.v){if(F.sig===signif(F.v))sig.value=F.sig=signif(t);F.v=t}fm.classList.toggle('rep',!ok);pinta();mas()};
+ fm.onblur=()=>{fm.value=F.v;fm.classList.remove('rep');pinta()};
+ // un campo de atributo: lee lo escrito si es válido (si no, lo tacha) y al salir vuelve a mostrar el valor
+ const lee=(x,re,pon,ver)=>{x.oninput=()=>{const t=x.value.replace('°','').replace(',','.').trim(),ok=re.test(t);if(ok){pon(+t);F.h=true;mas()}x.classList.toggle('rep',!ok)};
+  x.onblur=()=>{x.value=ver();x.classList.remove('rep')}};
+ if(mag){const mide=r=>{medir(F,Math.max(0,Math.round(r*100)/100));F.h=true;mas()};
+  mag.onclick=()=>mide(F.r>0?0:F.mk);magm.onclick=()=>mide(F.r-1);magp.onclick=()=>mide(F.r+1);lee(magv,/^(\d+\.?\d*|\.\d+)$/,r=>medir(F,r),()=>num(F.r))}
+ // rotar a la izquierda suma una rotación y a la derecha la quita; el ícono rota a la izquierda, y con Mayús a la derecha
+ const gira=d=>{F.n+=d;F.h=true;mas()};izq.onclick=()=>gira(1);der.onclick=()=>gira(-1);sen.onclick=e=>gira(e.shiftKey?-1:1);lee(senv,/^-?\d+$/,n=>F.n=n,()=>String(F.n));
+ const gradua=d=>{dirigir(F,F.th+d);F.h=true;dir.value=grados(F.th);mas()};dirm.onclick=()=>gradua(-90);dirp.onclick=()=>gradua(90);
+ dir.value=grados(F.th);lee(dir,/^-?(\d+\.?\d*|\.\d+)$/,th=>dirigir(F,th),()=>grados(F.th));
+ if(phi)phi.oninput=()=>F.phi=+phi.value*TAU;
+ sig.value=F.sig;sig.oninput=()=>F.sig=sig.value;
+ q('x').onclick=()=>{F.gone=true;caja.classList.add('fuera');mas()};
+ if(op){op.onclick=()=>abre(abierto===menu?null:menu);for(const b of menu.querySelectorAll('button'))b.onclick=()=>{F.op=b.dataset.o;abre(null);mas()}}
+ // arrastrar el grip: la fila toma el lugar que corresponde a la altura del puntero entre las demás
+ // arrastrar el grip: la fila sigue al puntero en cada cuadro (transform, sin transición; su hueco puede moverse aunque el puntero no) y su lugar en la lista es el que le toca a su centro
+ // entre los centros de las demás, medidos donde están en la lista (sin su desplazamiento). Cuando cambia, las que se
+ // recorrieron parten de donde se veían (translate) hacia su nuevo lugar.
+ if(grip){let arr=false,ag=0,fin=0,py=0;const base=c=>c.getBoundingClientRect().top+c.querySelector('.item').offsetTop,
+  sigue=y=>row.style.transform=`translateY(${y-ag-base(caja)}px)`,cuadro=()=>{if(!arr)return;sigue(py);requestAnimationFrame(cuadro)};
+  grip.onpointerdown=e=>{e.preventDefault();grip.setPointerCapture(e.pointerId);arr=true;clearTimeout(fin);ag=e.clientY-row.getBoundingClientRect().top;
+   caja.classList.add('arr');row.style.transition='none';py=e.clientY;cuadro()};
+  grip.onpointermove=e=>{if(!arr)return;const otras=lista.filter(G=>!G.gone&&G!==F),c=e.clientY-ag+row.offsetHeight/2,
+    i=otras.filter(G=>base(G.fila.caja)+G.fila.caja.querySelector('.item').offsetHeight/2<c).length,
+    antes=new Map(otras.map(G=>[G,G.fila.caja.querySelector('.item').getBoundingClientRect().top]));
+   if(mueve(F,i))for(const G of otras){const it=G.fila.caja.querySelector('.item'),d=antes.get(G)-base(G.fila.caja);if(Math.abs(d)<.5)continue;
+    it.style.transition='none';it.style.translate=`0 ${d}px`;void it.offsetHeight;it.style.transition='';it.style.translate=''}
+   py=e.clientY};
+  grip.onpointerup=grip.onpointercancel=()=>{if(!arr)return;arr=false;row.style.transition='';row.style.transform='';fin=setTimeout(()=>caja.classList.remove('arr'),DIS*1000)}}
+ // lo que el flujo y el Giro de Forma mueven, en sus campos (salvo el que se está escribiendo)
+ const sigue=()=>{if(document.activeElement!==dir)dir.value=grados(F.th);if(phi)phi.value=((F.phi/TAU)%1+1)%1};
+ pinta();sigue();F.fila={caja,sigue,fm,pinta};return caja}
+// Un foco nuevo llega con d = 0, así que su fila se pone en alto 0 (clase fuera), se mide para que el navegador la tenga ahí y
+// se le quita la clase: crece. Mientras crece, la lista se queda recorrida hasta abajo, para que se vea entrar aunque no quepa.
+// El campo toma el foco sin desplazar la fila.
+// El orden de las filas en pantalla es el de la lista (order de CSS, así ninguna fila se saca del documento al reordenar).
+// Reordenar mueve el foco y deja los operadores en su lugar; en Esferas cada foco va de su x a la nueva en DIS segundos.
+// cambio, si lo hay, se avisa antes de pintar, cada vez que algo de la lista cambia.
+function lista(id,L,uno,cambio){const el=$('lista'+id),plus=$('mas'+id),ordena=()=>L.forEach((G,k)=>G.fila.caja.style.order=k),
+ mas=()=>{plus.disabled=L.some(F=>!F.gone&&F.v==='');if(cambio)cambio(L);const vis=L.filter(G=>!G.gone);
+  for(const G of L)if(G.fila){G.fila.caja.classList.toggle('primera',G===vis[0]);G.fila.pinta()}},
+ mueve=(F,i)=>{const vis=L.filter(G=>!G.gone),k=vis.indexOf(F);if(k<0||i===k)return false;const ops=vis.map(G=>G.op),pos=L.map((G,j)=>G.gone?-1:j).filter(j=>j>=0),
+  xs=new Map(focos().map((o,j)=>[FC[j],o.c[0]]));vis.splice(k,1);vis.splice(i,0,F);vis.forEach((G,j)=>{L[pos[j]]=G;G.op=ops[j]});
+  for(const G of L)G.mv={x0:xs.get(G),p:0};ordena();mas();return true},
+ nuevo=F=>{L.push(F);const c=fila(L,F,uno,mas,mueve);el.appendChild(c);ordena();void c.offsetHeight;c.classList.remove('fuera');mas();
+  const t0=performance.now(),baja=t=>{el.scrollTop=el.scrollHeight;if(t-t0<DIS*1000)requestAnimationFrame(baja)};requestAnimationFrame(baja)};
+ for(const F of L)el.appendChild(fila(L,F,uno,mas,mueve));ordena();
+ plus.onclick=()=>{const F=foco('',0);nuevo(F);F.fila.fm.focus({preventScroll:true})};
+ mas()}
+// La expresión de Esferas: las filas de arriba abajo con sus operadores, ≠ (distinción, el de omisión), = (isología) y /
+// (división), en ese orden en su menú. Cada ≠ o = separa dos lados; cada lado es una cadena de divisiones de izquierda a
+// derecha entre los símbolos 0, 1 e ∞ (x/y da 0 si x es menor, ∞ si es mayor y 1 si son iguales y 1; 0/0 y ∞/∞ son
+// indeterminados). Sus atributos se dividen como z₁/z₂ = (r₁/r₂)·e^{i(φ₁−φ₂)}: la magnitud es el cociente de las
+// magnitudes y, en la cubierta doble t = t₁ − t₂, la dirección θ = θ₁ − θ₂ y las rotaciones n = n₁ − n₂, así que el
+// sentido en 3D, (−1)ⁿ, es el producto de los sentidos. Un foco sin magnitud no entra: sin ella no tiene dirección.
+// El tooltip del operador compara, un renglón por atributo, primero los semióticos: el símbolo que da cada lado y su
+// significado (solo si los dos lados son un foco; una división no tiene uno), y luego los matemáticos: magnitud, sentido
+// (n módulo 2), dirección (θ módulo 360) y, si sentido y dirección coinciden, la vuelta en 4D (θ + 180n módulo 720 da lo
+// mismo o 360 más): lo que el 3D no ve. El = se cumple si coinciden el símbolo, la magnitud y θ + 180n módulo 720, a medias
+// si solo el símbolo, y no se cumple si el símbolo difiere; el significado se muestra pero no cuenta. Si el lado derecho
+// es un solo foco al que nadie le ha dado atributos (ni magnitud, ni dirección, ni rotaciones), toma los del izquierdo; si
+// ya tiene otros, el = no se cumple. El ≠ es su espejo: se cumple si el símbolo difiere, a medias si solo difieren los
+// atributos, y no se cumple si todo coincide; no da atributos.
+const MAG={'0':0,'1':1,'∞':2},NOM=['0','1','∞'],OPN={'≠':'Distinguir','=':'Igualar','/':'Dividir'},
+ lado=fs=>{let k,th=0,n=0,m=1;for(const[j,F]of fs.entries()){if(!(F.v in MAG))return{t:`${F.v||'Un símbolo vacío'} no entra en la expresión`};
+   if(!(F.r>0))return{t:`${F.v} sin magnitud no tiene dirección`};const y=MAG[F.v],s=j?-1:1;th+=s*F.th;n+=s*F.n;m=j?m/F.r:F.r;
+   if(!j)k=y;else{if(k===y&&y!==1)return{t:`${NOM[k]} / ${NOM[k]} es indeterminado`};k=Math.max(0,Math.min(2,k-y+1))}}
+  return{k,th,n,m,solo:fs.length===1?fs[0]:null}},
+ iguala=L=>{const vis=L.filter(G=>!G.gone),S=[];vis.forEach((F,j)=>{if(!j||F.op!=='/')S.push([F]);else S[S.length-1].push(F)});
+  for(const F of vis)F.eq=null;
+  for(let j=1;j<S.length;j++){const a=lado(S[j-1]),b=lado(S[j]),F=S[j][0];
+   if(a.t||b.t){F.eq={s:null,t:[a.t||b.t]};continue}
+   const ig=F.op==='=';if(ig&&a.k===b.k&&b.solo&&!b.solo.h){const G=b.solo;medir(G,a.m);dirigir(G,a.th);G.n=a.n;G.h=true;G.fila.sigue();b.m=a.m;b.th=a.th;b.n=a.n}
+   const misma=a.k===b.k,mg=Math.abs(a.m-b.m)<=1e-9*Math.max(1,a.m,b.m),
+    v4=cerca(a.th+180*a.n-b.th-180*b.n,720),sen=cerca(a.n-b.n,2),dir=cerca(a.th-b.th,360),
+    sig=a.solo&&b.solo?(a.solo.sig.trim()===b.solo.sig.trim()?'el mismo':'distinto'):'no se compara: un lado es una división',
+    t=[['Símbolo',misma?'el mismo':`${NOM[a.k]} y ${NOM[b.k]}`],['Significado',sig],['Magnitud',mg?'la misma':'distinta'],
+     ['Sentido',sen?'el mismo':'distinto'],['Dirección',dir?'la misma':'distinta'],...sen&&dir?[['Vuelta en 4D',v4?'la misma':'distinta']]:[]];
+   F.eq={s:!misma?(ig?'no':'si'):mg&&v4?(ig?'si':'no'):'medio',t}}};
+lista(1,I1,true);lista(2,FC,false,iguala);
+// El panel del sandbox: la demostración; en Conmutación el caso y el intercambio, y en las otras dos el símbolo y la dirección en 4D de A
+// y de B (de 0° a 720°: la dirección más 180° por cada rotación) y lo que mide el arco. En Monopolo: carga o dipolo; con carga,
+// n y el lazo (tamaño, inclinación y giro de su centro); con dipolo, la posición y el tamaño del anillo; y lo que miden.
+const MR=[[0,'a','Tamaño',0,180,1,'El radio angular del lazo, desde su centro'],[0,'i','Inclinación',0,180,1,'El centro del lazo: su ángulo desde ∞'],
+ [0,'g','Giro',0,360,1,'El centro del lazo: su giro alrededor del eje de 0 e ∞'],[1,'c','Posición',-1.5,1.5,.01,'Dónde corta el anillo el eje de las cargas'],
+ [1,'u','Tamaño',0,1,.001,'El radio del anillo, de 0,02 a 20']];
+$('mq').innerHTML=[-2,-1,1,2].map(n=>`<button data-n="${n}" data-tip="Carga ${n<0?'−'+-n:n}">${n<0?'−'+-n:n}</button>`).join('');
+$('lm').insertAdjacentHTML('beforebegin',MR.map(([d,k,t,a,b,st,tip])=>`<div class="fila" data-dp="${d}"><span class="lec">${t}</span><input type="range" data-m="${k}" min="${a}" max="${b}" step="${st}" data-tip="${tip}" aria-label="${t}"><span class="lec" data-mv="${k}"></span></div>`).join(''));
+$('sb').insertAdjacentHTML('afterbegin',SB.f.map((F,k)=>`<div class="fila"><span class="lec">${'AB'[k]}</span><span class="seg">${B.map((b,j)=>`<button data-f="${k}" data-b="${j}" data-tip="${b.g}">${b.n}</button>`).join('')}</span><input type="range" data-f="${k}" min="0" max="720" step="1" data-tip="Dirección en 4D: la dirección más 180° por cada rotación" aria-label="Dirección en 4D de ${'AB'[k]}"><span class="lec" data-v="${k}"></span></div>`).join(''));
+const VEREDICTO={si:'iguales',medio:'iguales a medias: el mismo símbolo, otra dirección en 4D',no:'distintos: otro símbolo'},
+ sbPinta=()=>{for(const j of[0,1,2,3])$('d'+j).classList.toggle('on',SB.d===j);$('sa').style.display=SB.d?'none':'';$('sb').style.display=SB.d===1||SB.d===2?'':'none';$('sm').style.display=SB.d===3?'':'none';
+  $('s0').classList.toggle('on',!SB.sg);$('s1').classList.toggle('on',!!SB.sg);$('la').textContent=SB.sg?'ij = k y ji = −k: media vuelta de su fibra':'ab = ba: el cruce no cambia nada';
+  for(const x of $('sb').querySelectorAll('button'))x.classList.toggle('on',SB.f[x.dataset.f].b===+x.dataset.b);
+  for(const x of $('sb').querySelectorAll('[data-v]'))x.textContent=SB.f[x.dataset.v].ph+'°';
+  const c=sbCompara();$('lb').textContent=`Arco en S³: ${num(c.ang/RAD)}°, ${VEREDICTO[c.v]}`;
+  const M=SB.m,m=monopolo(),pc=x=>num(100*x)+' %',gr=a=>grados(a/RAD);$('mo0').classList.toggle('on',!M.dp);$('mo1').classList.toggle('on',!!M.dp);$('mq').style.display=M.dp?'none':'';
+  for(const x of $('mq').children)x.classList.toggle('on',+x.dataset.n===M.n);for(const x of $('sm').querySelectorAll('[data-dp]'))x.style.display=+x.dataset.dp===M.dp?'':'none';
+  for(const x of $('sm').querySelectorAll('[data-mv]'))x.textContent=x.dataset.mv==='c'?num(M.c):x.dataset.mv==='u'?num(m.r):M[x.dataset.mv]+'°';
+  $('lm').textContent=M.dp?`Visto desde +1, el anillo encierra ${pc(m.fm)} de la esfera; desde −1, ${pc(m.fn)}. Corrimiento de la dirección: calculado (Ω₊ − Ω₋)/2 = ${gr(m.cal)}, medido ${gr(m.med)}.`
+   :`El lazo encierra ${pc(m.fr)} de la esfera. Corrimiento de la dirección sobre la fibra: calculado n·Ω/2 = ${gr(m.cal)}, medido ${gr(m.med)}.`+(Math.abs(M.n)===1?` En dirección en 4D: ${num(((2*m.med/RAD)%720+720)%720%720)}°.`:'');
+  $('g').style.display=tab==1||tab==3&&(SB.d<2||SB.d===3&&!M.dp)?'':'none'};
+for(const j of[0,1,2,3])$('d'+j).onclick=()=>{SB.d=j;sbPinta()};for(const j of[0,1])$('mo'+j).onclick=()=>{SB.m.dp=j;sbPinta()};
+for(const x of $('mq').children)x.onclick=()=>{SB.m.n=+x.dataset.n;sbPinta()};for(const x of $('sm').querySelectorAll('input')){x.value=SB.m[x.dataset.m];x.oninput=()=>{SB.m[x.dataset.m]=+x.value;sbPinta()}}
+for(const j of[0,1])$('s'+j).onclick=()=>{SB.sg=j;sbPinta()};$('sx').onclick=()=>SB.to=1-SB.to;
+for(const x of $('sb').querySelectorAll('button'))x.onclick=()=>{SB.f[x.dataset.f].b=+x.dataset.b;sbPinta()};
+for(const x of $('sb').querySelectorAll('input')){x.value=SB.f[x.dataset.f].ph;x.oninput=()=>{SB.f[x.dataset.f].ph=+x.value;sbPinta()}}
+// d, o, m, q y ta de cada foco hacia su estado; el desenfocado que llega a d = 0 deja la lista. Y en el sandbox el cruce (p) y
+// la separación de la cadena (sep).
+function paso(dt){md=hacia(md,cuatro,dt);rw=rw.map((x,k)=>hacia(x,rp===k,dt));SB.p+=Math.max(-dt/DIS,Math.min(dt/DIS,SB.to-SB.p));SB.sep=hacia(SB.sep,SB.f[0].b!==SB.f[1].b,dt);for(const L of[I1,FC])for(let i=L.length;i--;){const F=L[i];
+ F.d=hacia(F.d,!F.gone,dt);if(F.mv){F.mv.p=Math.min(1,F.mv.p+dt/DIS);if(F.mv.p===1)F.mv=null}F.o=hacia(F.o,F.show,dt);if(F.mp<1){F.mp=Math.min(1,F.mp+dt/DIS);F.m=F.m0+(F.r-F.m0)*ease(F.mp)}F.va=hacia(F.va,F.r>0,dt);rota(F,dt);
+ if(F.tp<1){F.tp=Math.min(1,F.tp+dt/DIS);F.ta=F.t0+(((F.th-F.t0)%360+540)%360-180)*ease(F.tp)}
+ if(F.gone&&F.d===0){F.fila.caja.remove();L.splice(i,1)}}}
+// Un botón que alterna algo: dice qué hará al pulsarlo (en su texto, o en su tooltip si es solo ícono) y queda marcado
+// mientras eso ocurre.
+const tg=(id,get,set,on,off)=>{const e=$(id),show=()=>{const t=get()?on:off,l=e.querySelector('span');e.classList.toggle('on',get());if(l)l.textContent=t;else{e.dataset.tip=t;e.setAttribute('aria-label',t);if(tipDe===e)muestra(e)}};e.onclick=()=>{set(!get());show()};show()};
+tg('p',()=>run,v=>run=v,'Cámara','Cámara');tg('g',()=>run4,v=>run4=v,'Pausar Giro','Giro');tg('f',()=>flow,v=>flow=v,'Detener flujo','Flujo de direcciones');tg('b',()=>sweep,v=>sweep=v,'Pausar Giro de Forma','Giro de Forma');
+setTab(1);
+
+// Centrar vuelve, en DIS segundos con la curva e, a la vista de inicio: zoom 1 por su razón (z₀^(1−e)), sin corrimiento en
+// línea recta, y la orientación de la cámara (yaw por el camino corto, pitch); mover la vista mientras tanto lo cancela.
+let centro=null;$('c').onclick=()=>centro={z:zoom,x:panX,y:panY,y0:yaw,dy:((YAW-yaw)%TAU+TAU*1.5)%TAU-Math.PI,p0:pitch,p:0};
+const centrar=dt=>{if(!centro)return;const c=centro;c.p=Math.min(1,c.p+dt/DIS);const e=ease(c.p);zoom=c.z**(1-e);panX=c.x*(1-e);panY=c.y*(1-e);
+ yaw=c.y0+c.dy*e;pitch=c.p0+(PITCH-c.p0)*e;if(c.p===1)centro=null};
+function draw(){const V=[vista1,vista2,vista3][tab-1]();paint(V.S,V.A);s.innerHTML=[drawSpheres,drawSize,drawSandbox][tab-1](V)}
+// El flujo gira la dirección de cada foco de la hiperesfera (57.6°/s) y el Giro de Forma su phi; los dos se ven en sus campos.
+let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000);last=t;if(run)yaw+=dt*.15;if(run4)a4+=dt*.12;
+ for(const F of I1){if(flow){const x=57.6*dt;F.th+=x;F.ta+=x;F.t0+=x}if(sweep)F.phi+=dt*.3;if(tab==1&&(flow||sweep))F.fila.sigue()}
+ centrar(dt);paso(dt);draw();requestAnimationFrame(loop)}requestAnimationFrame(loop);
+// Con el mouse: arrastrar gira la cámara; arrastrar con el botón derecho o el central, o con Mayúsculas, corre la vista (pan);
+// la rueda (o pellizcar en el trackpad) acerca o aleja hacia el puntero, que queda sobre el mismo punto del dibujo.
+let drag=null;s.addEventListener('contextmenu',e=>e.preventDefault());
+s.addEventListener('pointerdown',e=>{e.preventDefault();centro=null;drag={x:e.clientX,y:e.clientY,pan:e.button>0||e.shiftKey};s.setPointerCapture(e.pointerId)});
+s.addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;
+ if(drag.pan){panX+=dx;panY+=dy}else{yaw+=dx*.008;pitch=Math.max(-1.5,Math.min(1.5,pitch+dy*.008))}});
+s.addEventListener('pointerup',()=>drag=null);s.addEventListener('pointercancel',()=>drag=null);
+s.addEventListener('wheel',e=>{e.preventDefault();centro=null;const z=Math.max(.2,Math.min(20,zoom*Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)))),k=z/zoom,
+ mx=e.clientX-W/2,my=e.clientY-H/2;panX=mx-(mx-panX)*k;panY=my-(my-panY)*k;zoom=z},{passive:false});
+}
+</script></body></html>

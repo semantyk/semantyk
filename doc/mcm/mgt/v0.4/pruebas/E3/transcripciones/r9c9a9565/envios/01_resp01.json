@@ -1,0 +1,27 @@
+{
+ "y": {
+  "i01": 0.3622,
+  "i02": 0.5795,
+  "i03": 0.9272,
+  "i04": 1.4835,
+  "e01": 0.5302,
+  "e02": 0.6775,
+  "e03": 0.8519,
+  "e04": 0.1677,
+  "e05": 0.2388,
+  "e06": 0.5159
+ },
+ "sd": {
+  "i01": 0.0163,
+  "i02": 0.029,
+  "i03": 0.051,
+  "i04": 0.0964,
+  "e01": 0.008,
+  "e02": 0.0122,
+  "e03": 0.0187,
+  "e04": 0.0025,
+  "e05": 0.0036,
+  "e06": 0.0103
+ },
+ "nota": "Lab (10-14 C): g exponencial, pendiente 0.158+-0.03 pero ruidosa; fija el nivel absoluto. Estanques: tasa=eff*media diaria de g(Tm+A sen) = eff*exp(a+bTm)*I0(bA); la amplitud crece con Tm, asi que la pendiente ingenua (0.133) esta inflada por Jensen. Ajuste conjunto en log (pesos 15% y 4%): b=0.1175/C, eff=0.72, sin curvatura (cuadratico y cubico ~0). Residuos ~ruido declarado. Individuales extrapolan exp; estanques usan eff e I0."
+}

@@ -1,0 +1,29 @@
+{
+ "y": {
+  "c01": 25.052,
+  "c02": 25.715,
+  "c03": 26.917,
+  "c04": 27.973,
+  "c05": 29.713,
+  "c06": 31.603,
+  "c07": 33.208,
+  "c08": 34.48,
+  "c09": 35.173,
+  "c10": 35.489,
+  "c11": 35.545
+ },
+ "sd": {
+  "c01": 0.039,
+  "c02": 0.046,
+  "c03": 0.063,
+  "c04": 0.078,
+  "c05": 0.104,
+  "c06": 0.133,
+  "c07": 0.156,
+  "c08": 0.175,
+  "c09": 0.185,
+  "c10": 0.189,
+  "c11": 0.19
+ },
+ "nota": "Modelo dT/dt=b*P(t)-k*(T-Tamb). A: lectura=c0+g*T (g,c0 libres). B: primer orden dB/dt=(T-B)/tau con B(15)=Tamb (pared). Ajuste conjunto por minimos cuadrados (chi2 76/100). b=0.0742 C/(W min), k=0.1304/min, tau=2.34 min, g=0.8315, T(15)=40.81. k estimado por A solo (0.1307) y B solo (0.1298) coincide; termino cuadratico/radiativo ~0. Fase 3 extrapolada con la misma fraccion util; sd = parametros + 1.5% de dT por riesgo de modelo."
+}

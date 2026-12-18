@@ -1,0 +1,9 @@
+{
+ "variables": {
+  "T": "K"
+ },
+ "objetivo": {
+  "nombre": "C",
+  "unidad": "M L^2 T^-2 K^-1"
+ }
+}

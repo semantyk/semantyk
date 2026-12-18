@@ -1,0 +1,31 @@
+{
+ "y": {
+  "P01": 0.04628,
+  "P02": 0.03525,
+  "P03": 0.03639,
+  "P04": 0.02789,
+  "P05": 0.07442,
+  "P06": 0.01657,
+  "P07": 0.0158,
+  "P08": 0.00395,
+  "P09": 0.01303,
+  "P10": 0.0113,
+  "P11": 0.04108,
+  "P12": 0.01226
+ },
+ "sd": {
+  "P01": 0.01186,
+  "P02": 0.01516,
+  "P03": 0.00786,
+  "P04": 0.0134,
+  "P05": 0.02132,
+  "P06": 0.01197,
+  "P07": 0.01478,
+  "P08": 0.01077,
+  "P09": 0.01463,
+  "P10": 0.01296,
+  "P11": 0.01246,
+  "P12": 0.0091
+ },
+ "nota": "Por brazo, las probabilidades de los 6 subgrupos se infieren de las 5 restricciones (est.1 por edad, est.2 por severidad, con sus dise\u00f1os como pesos). Al faltar 1 g.l. por brazo, uso un modelo logit edad+severidad con interacci\u00f3n con prior normal (sd 0.25-0.4), MCMC con verosimilitud binomial; el efecto por poblaci\u00f3n es la media ponderada de p1-p0 por subgrupo. La contradicci\u00f3n cruda se explica por la distinta asignaci\u00f3n del tratamiento entre subgrupos (Simpson)."
+}

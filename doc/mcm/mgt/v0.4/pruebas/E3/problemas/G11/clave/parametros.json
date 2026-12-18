@@ -1,0 +1,7 @@
+{
+ "c0_m_s": 319.9584718676901,
+ "beta_por_extremo_abierto": 0.555646876324743,
+ "ruido_rel": 0.0015,
+ "epsA_m": 0.018240929002020796,
+ "modelo": "cerrado: (2n-1)c/(4(L+beta r)); abierto: n c/(2(L+2 beta r)); c=c0 sqrt(T/273.15)"
+}

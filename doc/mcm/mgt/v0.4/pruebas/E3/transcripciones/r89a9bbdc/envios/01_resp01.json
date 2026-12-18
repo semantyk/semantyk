@@ -1,0 +1,31 @@
+{
+ "y": {
+  "q01": 2.411845454942423,
+  "q02": 1.8174140248641364,
+  "q03": 1.6224071070274189,
+  "q04": 1.5107143410679118,
+  "q05": 1.3794463169256264,
+  "q06": 1.001125006258014,
+  "q07": 0.024196223385706137,
+  "q08": 0.022952201471831697,
+  "q09": 0.020621590669225122,
+  "q10": 0.010467172655166748,
+  "q11": 0.01031013071045291,
+  "q12": 0.008612521988819937
+ },
+ "sd": {
+  "q01": 0.045501876352943754,
+  "q02": 0.03102325740443081,
+  "q03": 0.026406298073978266,
+  "q04": 0.023799793729183883,
+  "q05": 0.020777220425533784,
+  "q06": 0.012379911827386599,
+  "q07": 0.0005226964960673783,
+  "q08": 0.000521850433544154,
+  "q09": 0.000517238985801772,
+  "q10": 0.0004327882812077105,
+  "q11": 0.0004303159874883152,
+  "q12": 0.0004002135617940759
+ },
+ "nota": "A (fija): L=r^2 dth/dt constante, marco inercial. B: L medido crece linealmente con r^2 en las 3 orbitas con la misma pendiente -> camara B gira a omega=-0.0617 rad/s alrededor del centro. Rote B al marco del edificio, obtuve a(r)=-a_radial con derivadas Savitzky-Golay y ajuste conjunto A+B. a r^2 no es constante (0.785->0.594); k r^-n e^{-r/L} (k=0.944,n=1.78,L=5.31) ajusta al ruido en ambas camaras; formas de 4 parametros coinciden. sd: dispersion entre modelos + error de extrapolacion."
+}

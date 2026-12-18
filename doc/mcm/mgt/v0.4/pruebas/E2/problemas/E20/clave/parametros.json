@@ -1,0 +1,12 @@
+{
+ "n": 60,
+ "w_abre": 300.0,
+ "w_cierra": 300.0,
+ "servicio": [
+  2,
+  8
+ ],
+ "degradar": 25,
+ "holgura": 40.0,
+ "subsemilla": 0
+}

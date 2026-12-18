@@ -1,0 +1,16 @@
+{
+ "o_A": -1907.742351664812,
+ "d_A": -7.634976983462675e-05,
+ "corte_inicio": 120034.7942656489,
+ "corte_dur": 14951.869416624466,
+ "n_eventos": 5651,
+ "jitter_A": 0.001,
+ "jitter_B": 0.003,
+ "p_retraso": 0.05,
+ "media_retraso": 0.4,
+ "metrica": {
+  "error": "absoluto",
+  "norma": 1.0,
+  "escala": 4.5
+ }
+}

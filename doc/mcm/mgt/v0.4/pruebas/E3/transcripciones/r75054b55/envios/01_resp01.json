@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 1859.8051185449222,
+  "z02": 4053.071911546977,
+  "z03": 2707.791084580665,
+  "z04": 1618.0051804978093,
+  "z05": 2471.9641407447752,
+  "z06": 4378.855807437149,
+  "z07": 2031.5610341372312,
+  "z08": 2996.1175769357583,
+  "z09": 3753.754990942842,
+  "z10": 3101.0849070168924,
+  "z11": 2818.3378594193737,
+  "z12": 1832.8051659861233
+ },
+ "sd": {
+  "z01": 147.1267584842945,
+  "z02": 237.30547811650538,
+  "z03": 196.570445774834,
+  "z04": 132.4625621921691,
+  "z05": 162.69274229198908,
+  "z06": 262.74897842231144,
+  "z07": 155.53822933292938,
+  "z08": 219.87033203278318,
+  "z09": 241.1534737975621,
+  "z10": 193.9789077696371,
+  "z11": 208.5870615595839,
+  "z12": 142.51874159663
+ },
+ "nota": "A (visual) depende solo de cobertura: pA~0.60 en c<0.2, cae en umbral a ~0.07 en c=1; no depende del viento. B (acustico) depende solo del viento: pB~0.36 en calma a ~0.06 con viento 1; no de cobertura. Calibrar con los censos (c y viento bajos) y aplicar constante sobreestima A-baja en cobertura alta (NB/NA=3.5). Reconcilie con N comun por parcela: log A=logN+a(c), log B=logN+b(w), curvas lineales a trozos (11 nodos) ajustadas con 40 muestreos y escala fijada por 10 censos; LOO en censos MAE 2%. sd incluye 4% de forma."
+}

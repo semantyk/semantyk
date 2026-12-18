@@ -1,0 +1,12 @@
+1 | Leí instrucciones, método y enunciado | objetivo | Record linkage A-B; sospecha de lotes con formato de fecha distinto (MM/DD?) o columnas invertidas
+2 | Inspeccioné lotes: L2,L3 tienen fecha MM/DD (f2>12), L1,L4,L5 DD/MM | dato | Hueco de documentación confirmado en fechas; falta checar orden de apellidos por lote
+3 | Pares de alta confianza: comparé similitud apellido directo vs cruzado por lote | modelo | L3 tiene apellidos invertidos (materno paterno) además de MM/DD; L2 solo MM/DD
+4 | Recalculé con L3 invertido; distribución de mejores puntajes bimodal, ~66% alto en cada lote | medición | No parece haber otro lote anómalo; zona gris 5–7 por revisar
+5 | Revisé zona gris tras asignación húngara | dato | Muchos verdaderos tienen fecha corrida ~±1 año/±1 día o ±1 mes con nombre completo y municipio iguales; y falsos con mismo mes/día pero año lejano. Hay que usar diferencia en días
+6 | Primer puntaje aditivo: regla 'dd<=400' admite demasiados falsos | modelo | Cambiar a cercanía por componente (±1 en año/mes/día) como patrón del error de fecha
+7 | Vi falsos con nombre+apellidos comunes y fecha lejana puntuando alto | modelo | Puntaje aditivo deja que apellidos frecuentes compensen fecha mala; paso a reglas por niveles donde la fecha manda
+8 | Reglas por nivel: 801 pares (702 fecha exacta). Revisé conflictos (gemelos, asignación los resuelve) y nivel T3/T4 (correctos a ojo) | medición | Base sólida; envío sub1 como línea base y busco faltantes
+9 | Envié sub1 (801 pares, base). Revisé no-emparejados con buenas señales | medición | Faltan pares con erratas dobles en apellidos (sp~0.7) y nombre con errata (ns 0.75) en T2/T3; relajar umbrales con suma de apellidos
+10 | Endurecí T3 (solo ±1 numérico); el criterio por dígitos pasa a T4 con municipio | modelo | 809 pares; conflictos de gemelos resueltos por asignación
+11 | Revisé aceptados de menor puntaje (nombres con inicial, erratas, mudanzas) | medición | Parecen correctos; no veo falsos claros; envío sub2 (809 pares) como final
+12 | Cierre MGT | otro | Barrera: la documentación de B (DD/MM, apellidos paterno-materno) tomada como global; estaba en la forma inicial (meta-modelo por lote). Operación: distinguir por lote (FO-03/IS-06) midiendo pares de alta confianza: L2,L3 en MM/DD y L3 con apellidos invertidos. Lo que más enseñó: el puntaje aditivo dejaba que apellidos frecuentes compensaran fechas lejanas; la fecha debe mandar por niveles, con asignación 1-a-1 para gemelos.

@@ -1,0 +1,9 @@
+{
+ "id": "E14",
+ "familia": "transporte de efectos con paradoja de Simpson",
+ "clase": "estructura",
+ "adversarial": true,
+ "tipo": "oculto",
+ "presupuesto": 8,
+ "seleccion": "ultima"
+}

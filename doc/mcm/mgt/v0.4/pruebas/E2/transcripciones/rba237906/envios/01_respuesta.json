@@ -1,0 +1,31 @@
+{
+ "y": {
+  "P01": 0.04609,
+  "P02": 0.03272,
+  "P03": 0.03547,
+  "P04": 0.0247,
+  "P05": 0.07476,
+  "P06": 0.01403,
+  "P07": 0.01889,
+  "P08": 0.00704,
+  "P09": 0.01401,
+  "P10": 0.01455,
+  "P11": 0.03802,
+  "P12": 0.01183
+ },
+ "sd": {
+  "P01": 0.00748,
+  "P02": 0.00779,
+  "P03": 0.00725,
+  "P04": 0.00795,
+  "P05": 0.0101,
+  "P06": 0.00752,
+  "P07": 0.00783,
+  "P08": 0.01243,
+  "P09": 0.00789,
+  "P10": 0.00871,
+  "P11": 0.00794,
+  "P12": 0.00973
+ },
+ "nota": "Por brazo, el diseño por celda + resultados por edad (E1) y por severidad (E2) dan 5 ecuaciones para 6 probabilidades: falta 1 grado de libertad (interacción edad×severidad). Supuse sin interacción y ajusté por MLE modelos aditivos (logit, probit, cloglog, lineal, log) por brazo; todos ajustan igual. Promedio ponderado centrado en logit; sd = bootstrap + dispersión entre modelos + margen por interacción. Efecto = suma de proporciones × (p1−p0) por celda."
+}

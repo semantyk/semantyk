@@ -1,0 +1,223 @@
+[ 152  136   93  238  175  127  407 4164 2040  587  511  445  447  208
+   68   25    8    5   25   44   86  116  186  194  121]
+812
+2.5 -4.0 2.5 2.5 3.0 -0.5 -1.0 | Saxi / Llobra Tordol 1963-06-05 Losabi | L4 Saxi / Llobra Tordol 24/03/1992 V. de Quelotla
+2.5 -4.0 2.5 2.5 3.0 -0.5 -1.0 | Saxi / Llobra Tordol 1992-03-24 Valle de Quelotla | L4 Saxi / Llobra Tordol 05/06/1963 LOSABI
+2.5 -4.0 2.5 2.5 3.0 -0.5 -1.0 | Satela / Chullomen Dogado 1986-12-14 Puerto Xoris | L1 Satela / Chullomen Dogado 17/07/1977 Tlaco
+2.5 -4.0 2.5 2.5 3.0 -0.5 -1.0 | Satela / Chullomen Dogado 1967-05-12 Villa Tlaren | L1 Satela / Chullomen Dogado 17/07/1977 Tlaco
+2.5 -4.0 2.5 1.5 2.5 1.0 -1.0 | Lusa / Rredez Chullomen 1961-04-17 Villa Tlaren | L4 Lusa Dapa / Rredez Chulloren 27/07/1998 Villa Tlaren
+2.5 0.0 2.5 0.0 0.5 -0.5 0.0 | Liecju / Tortorga Rrede 1961-09-28 Tlaco | L2 L. / Tortorga 08/30/1961 Tunxoco
+2.5 -4.0 2.5 2.5 3.0 -0.5 -1.0 | Rilipa / Llobra Llobra 2005-12-17 Valo | L5 Rilipa / Llobra Llobra 24/08/1964 TEGOS
+2.5 -4.0 2.5 2.5 3.0 -0.5 -1.0 | Lusa / Velin Llobra 1950-02-22 Villa Tlaren | L5 Lusa / Velin Llobra 26/05/1965 TUNXOCO
+2.5 -4.0 2.5 0.0 3.0 -0.5 1.5 | Liceju Late / Garca Vepeca 1976-03-11 Valle de Xobi | L2 Liceju / Garca 05/30/1973 TUNXOCO
+2.5 -4.0 2.5 0.0 3.0 -0.5 1.5 | Liceju / Garca Rredez 1953-03-13 Valle de Quelotla | L2 Liceju / Garca 05/30/1973 TUNXOCO
+2.6 -4.0 2.5 2.5 3.0 -0.5 -0.9 | Saxi / Rredez Llobra 1985-04-03 Real de Cotla | L3 Saxi / Llobra Rredez 12/09/1977 Tunxoco
+2.6 -4.0 2.5 2.5 2.0 1.0 -1.4 | Lusa Satela / Chullomen Chullomen 1968-05-25 Real de Queva | L5 Lua / Chullomen Chullomen 18/11/1965 REAL DE QUEVA
+2.6 4.0 2.5 2.5 -6.0 1.0 -1.4 | Liceju / Chullomen Chullomen 1999-02-28 Tungopal | L3 Nafeli / Chullomen Chullomen 02/28/1999 TUNGOPAL
+2.6 0.0 2.5 -3.0 3.0 -0.5 0.6 | Lusa Cema / Lloga Cave 1963-05-16 Villa Tlaren | L2 Cema / Lloga Lloe 04/24/1963 Tungopal
+2.6 -4.0 2.5 2.5 3.0 -0.5 -0.9 | Satela / Ranria Chullomen 1972-06-25 Tegosa | L4 Satela / Ranria Chullomen 15/08/1959 Tunxoco
+2.6 -4.0 2.5 2.5 3.0 -0.5 -0.9 | Nili / Tordol Chullomen 1965-06-28 Tegosa | L1 Nili / Tordol Chullomen 31/10/1978 V. Tlaren
+2.6 -4.0 2.5 2.5 3.0 -0.5 -0.9 | Nili / Tordol Chullomen 1989-02-26 Tunxoco | L1 Nili / Tordol Chullomen 31/10/1978 V. Tlaren
+2.6 -4.0 2.5 2.5 3.0 -0.5 -0.9 | Satela Lusa / Chullomen Velin 1989-12-07 Villa Tlaren | L3 Satela / Velin Chullomen 09/15/1990 Risrisbi
+2.7 -4.0 2.5 2.5 3.0 -0.5 -0.8 | Lusa Marga / Cesvetor Llobra 1991-04-26 Valle de Quelotla | L5 Lusa / Cesvetor Llobra 17/03/1991 Tegosa
+2.7 -4.0 2.5 2.5 3.0 -0.5 -0.8 | Marga / Llobra Chullomen 1960-07-11 Losabi | L4 Marga / Llobra Chullomen 11/06/1957 Tungopal
+2.7 -4.0 2.5 2.5 3.0 -0.5 -0.8 | Marga / Llobra Chullomen 1960-07-11 Losabi | L5 Marga / Llobra Chullomen 04/05/1999 MABI
+2.7 -4.0 2.5 1.5 3.0 1.0 -1.3 | Lusa / Llobra Tordol 1979-07-08 Mabi | L2 Lusa / Llobra Terdol 11/29/1982 Mabi
+2.7 -4.0 2.5 2.5 3.0 -0.5 -0.8 | Vemarce / Llobra Chullomen 1965-12-17 San Tuntla | L3 Vemarce / Chullomen Llobra 10/02/1965 TUNXOCO
+2.7 4.0 2.5 0.0 -6.0 1.0 1.2 | Liceju / Garca Rredez 1953-03-13 Valle de Quelotla | L4 Viis / Garca 13/03/1953 Valle de Quelotla
+2.7 -4.0 2.5 2.5 3.0 -0.5 -0.8 | Gace / Llobra Chullomen 1954-04-12 Real de Cotla | L2 Gace / Llobra Chullomen 12/16/1955 Tunxoco
+2.7 -4.0 2.5 2.5 3.0 -0.5 -0.8 | Gace / Llobra Chullomen 1955-12-16 Tunxoco | L2 Gace / Llobra Chullomen 05/12/1953 Real de Cotla
+2.7 -4.0 2.5 2.5 3.0 1.0 -2.3 | Lusa / Chullomen Chullomen 1965-06-17 Tunxoco | L1 Lusa / Chullomen Chullomen 08/10/1997 TUNXOCO
+2.7 -4.0 2.5 2.5 3.0 1.0 -2.3 | Lusa / Chullomen Chullomen 1965-06-17 Tunxoco | L4 Lusa / Chullomen Chullomen 21/09/1958 Tunxoco
+2.7 -4.0 2.5 2.5 3.0 1.0 -2.3 | Lusa / Chullomen Chullomen 1997-10-08 Tunxoco | L4 Lusa / Chullomen Chullomen 21/09/1958 Tunxoco
+2.7 -4.0 2.5 2.5 3.0 1.0 -2.3 | Lusa / Chullomen Chullomen 1997-10-09 Nuris | L3 Lusa / Chullomen Chullomen 10/27/1969 Nuris
+2.7 -4.0 2.5 2.5 3.0 1.0 -2.3 | Lusa Satela / Chullomen Chullomen 1999-11-22 Valle de Xobi | L3 Lusa / Chullomen Chullomen 12/06/1976 Valle de Xobi
+2.7 -4.0 2.5 2.5 3.0 1.0 -2.3 | Lusa Soga / Chullomen Chullomen 1953-03-25 Villa Tlaren | L2 Lusa / Chullomen Chullomen 02/20/1980 V. TLAREN
+2.7 -4.0 2.5 2.5 3.0 1.0 -2.3 | Lusa / Chullomen Chullomen 1980-02-20 Nuris | L3 Lusa / Chullomen Chullomen 10/27/1969 Nuris
+2.7 -4.0 2.5 2.5 3.0 1.0 -2.3 | Lusa / Chullomen Chullomen 1980-02-20 Nuris | L1 Lusa / Chullomen Chullomen 09/10/1997 NURIS
+2.7 -4.0 2.5 2.5 3.0 -0.5 -0.8 | Lusa Nili / Veriamen Chullomen 1989-01-08 Real de Queva | L1 Lusa / Veriamen Chullomen 18/12/2006 Tlaco
+2.7 -4.0 2.5 2.5 3.0 -0.5 -0.8 | Lusa / Veriamen Chullomen 2005-12-18 Tlaco | L3 Lusa / Chullomen Veriamen 01/08/1989 Real de Queva
+2.7 -4.0 2.5 2.5 3.0 -0.5 -0.8 | Rima Satela / Chullomen Llobra 1978-11-22 Villa Tlaren | L1 Rima / Chullomen Llobra 16/05/1990 Valle de Quelotla
+2.7 -4.0 2.5 2.5 3.0 -0.5 -0.8 | Rima Lusa / Chullomen Llobra 1979-11-04 Villa Tlaren | L1 Rima / Chullomen Llobra 16/05/1990 Valle de Quelotla
+2.7 -4.0 2.5 2.5 3.0 -0.5 -0.8 | Cema / Llobra Llobra 1951-11-14 Tegosa | L3 Cema / Llobra Llobra 01/29/1952 NRIS
+2.7 -4.0 2.5 2.5 3.0 -0.5 -0.8 | Cema / Llobra Llobra 1993-07-02 Villa Tlaren | L3 Cema / Llobra Llobra 01/29/1952 NRIS
+2.8 2.5 2.5 1.5 -6.0 1.0 1.3 | Rima / Lloque Chullomen 1994-01-29 Villa Tlaren | L2 Lusa Feante / Lloque Chrllomen 01/30/1994 Villa Tlaren
+2.8 -4.0 2.5 2.5 3.0 -0.5 -0.7 | Lusa / Cesllo Chullomen 1986-02-01 Mabi | L3 Lusa / Chullomen Cesllo 05/21/1998 Tunxoco
+2.8 -4.0 2.5 2.5 3.0 -0.5 -0.7 | Lusa / Cesllo Chullomen 1986-02-01 Mabi | L3 Lusa / Chullomen Cesllo 10/21/2003 Tunxoco
+2.8 1.0 2.5 -3.0 2.0 1.0 -0.7 | Sateja / Chullomen Llobra 1989-05-07 Valle de Quelotla | L1 Satela / Chullomen Tordol 15/05/1989 Valle de Quelotla
+2.8 -4.0 2.5 2.5 3.0 -0.5 -0.7 | Lusa / Tordol Ranria 1985-02-16 Valle de Quelotla | L1 Lusa / Tordol Ranria 26/10/1982 TUNXOCO
+2.8 -4.0 2.5 0.0 3.0 -0.5 1.8 | Elbe Satela / Cesllo Vazu 1976-05-26 Tunxoco | L4 Elbe / Cesllo 04/06/1960 Tungopal
+2.8 -4.0 2.5 2.5 3.0 -0.5 -0.7 | Rilipa Satela / Chullomen Cave 1976-01-01 Villa Tlaren | L4 Rilipa / Chullomen Cave 13/07/1972 Risrisbi
+2.8 -4.0 2.5 2.5 3.0 -0.5 -0.7 | Rilipa / Chullomen Cave 1975-02-12 Real de Cotla | L4 Rilipa / Chullomen Cave 13/07/1972 Risrisbi
+2.8 -4.0 2.5 2.5 3.0 -0.5 -0.7 | Rilipa / Chullomen Cave 1957-06-06 Tungopal | L4 Rilipa / Chullomen Cave 13/07/1972 Risrisbi
+2.8 0.0 2.5 -3.0 2.5 1.0 -0.2 | Nili / Tordol Chullomen 1965-06-28 Tegosa | L4 Lusa Nili / Tordol Rredez 30/07/1965 Tegosa
+2.8 -4.0 2.5 2.5 2.0 1.0 -1.2 | Lusa / Llobra Chullomen 1978-03-09 Tungopal | L2 Lua / Llobra Chullomen 08/18/2003 Tugnopal
+2.8 -4.0 2.5 2.5 3.0 -0.5 -0.7 | Satela / Cesmosdez Chullomen 1983-05-04 Tegosa | L1 Satela / Cesmosdez Chullomen 24/01/1991 Tungopal
+2.9 -4.0 2.5 2.5 3.0 -0.5 -0.6 | Nili / Tortorga Chullomen 1955-01-28 Villa Tlaren | L3 Nili / Chullomen Tortorga 01/25/1975 R. DE QUEVA
+2.9 -4.0 2.5 2.5 3.0 -0.5 -0.6 | Nili / Tortorga Chullomen 1955-01-28 Villa Tlaren | L2 Nili / Tortorga Chullomen 12/18/1971 Nuris
+2.9 -4.0 2.5 2.5 3.0 -0.5 -0.6 | Nili / Tortorga Chullomen 1971-12-18 Nuris | L3 Nili / Chullomen Tortorga 01/25/1975 R. DE QUEVA
+2.9 -4.0 2.5 2.5 2.5 -0.5 -0.1 | Cema / Rredez Tordol 1957-05-17 Risrisbi | L3 Cema Mala / Tordol Rredez 02/26/2000 TUNXOCO
+2.9 -4.0 2.5 2.5 3.0 -0.5 -0.6 | Rilipa / Rredez Llobra 1974-07-22 Tunxoco | L4 Rilipa / Rredez Llobra 22/10/1980 V. dte Xobi
+2.9 -4.0 2.5 2.5 3.0 -0.5 -0.6 | Rilipa / Rredez Llobra 1974-07-22 Tunxoco | L3 Rilipa / Llobra Rredez 06/05/1987 Valle de Xobi
+2.9 -4.0 2.5 2.5 3.0 -0.5 -0.6 | Soga / Llobra Tortorga 1954-05-27 Mabi | L3 Soga / Tortorga Llobra 12/24/1988 REAL DE COTLA
+2.9 4.0 1.5 2.5 -6.0 1.0 -0.1 | Satela / Lloga Rredez 1991-10-28 Tunxoco | L4 Nili / Llog Rredez 28/10/1991 Tunxoco
+2.9 -4.0 2.5 2.5 3.0 -0.5 -0.6 | Lusa / Llobra Cesdota 1972-06-18 Valle de Quelotla | L2 Lusa / Llobra Cesdota 04/26/1958 Tegosa
+2.9 -4.0 2.5 2.5 3.0 -0.5 -0.6 | Lusa / Llobra Cesdota 1972-06-18 Valle de Quelotla | L3 Lusa / Cesdota Llobra 06/05/1970 Tegosa
+2.9 -4.0 2.5 2.5 3.0 -0.5 -0.6 | Lusa Mala / Dogado Tortorga 1980-12-17 Tungopal | L5 Lusa / Dogado Tortorga 08/04/1986 V. de Quelotla
+2.9 -4.0 2.5 2.5 3.0 -0.5 -0.6 | Lusa / Dogado Tortorga 1968-03-21 Villa Tlaren | L5 Lusa / Dogado Tortorga 08/04/1986 V. de Quelotla
+2.9 -4.0 2.5 2.5 3.0 -0.5 -0.6 | Nili / Cave Chullomen 1957-05-19 Valo | L1 Nili / Cave Chullomen 05/01/1997 V. desQuelotla
+2.9 -4.0 2.5 2.5 3.0 -0.5 -0.6 | Lusa / Lincesbel Chullomen 1970-04-05 Valo | L3 Lusa / Chullomen Lincesbel 07/06/1995 Losabi
+2.9 2.5 2.5 -3.0 3.0 -0.5 -1.6 | Lusa / Chullomen Rredez 1961-08-08 Nuris | L5 Lusa / Chullomen Ttrtorga 10/08/1961 V. Tlaren
+2.9 -4.0 2.5 1.5 3.0 1.0 -1.1 | Saxi / Chullomen Chullomen 1952-06-22 Tunxoco | L4 Saxi / Chullomen Chullgmen 21/08/1985 TUNXOCO
+3.0 -4.0 2.5 2.5 3.0 -0.5 -0.5 | Toanbe / Tordol Llobra 1978-03-29 Puerto Xoris | L2 Toanbe / Tordol Llobra 10/01/1976 Mabi
+3.0 2.5 2.5 2.5 -6.0 1.0 0.5 | Lusa / Rredez Gardolgar 1968-07-07 Tegosa | L4 J. / Rredez Gardolgar 06/07/1968 TEGOSA
+3.0 -2.5 2.5 2.5 3.0 -0.5 -2.0 | Lusa Liceju / Chullomen Llobra 1952-12-16 Villa Tlaren | L3 Lusa / Llobra Chullomen 12/16/1996 Losabi
+3.0 -4.0 2.5 2.5 3.0 1.0 -2.0 | Lusa / Chullomen Llobra 1978-10-09 Tunxoco | L2 Lusa / Chullomen Llobra 10/11/1986 Tunxoco
+3.0 -4.0 2.5 2.5 3.0 1.0 -2.0 | Lusa / Llobra Chullomen 1997-10-31 Mabi | L5 Lusa / Llobra Chullomen 19/03/1992 Mabi
+3.0 -2.5 2.5 2.5 3.0 -0.5 -2.0 | Lusa / Chullomen Llobra 1959-10-11 Mabi | L2 Lusa / Chullomen Llobra 10/11/1986 Tunxoco
+3.0 -4.0 2.5 2.5 3.0 1.0 -2.0 | Lusa / Chullomen Llobra 1978-10-09 Tunxoco | L3 Lusa / Llobra Chullomen 08/20/1997 Tunxoco
+3.0 -4.0 2.5 2.5 3.0 1.0 -2.0 | Lusa / Llobra Chullomen 1967-09-15 Tunxoco | L1 Lusa / Llobra Chullomen 14/01/1955 Tunxoco
+3.0 -4.0 2.5 2.5 3.0 -0.5 -0.5 | Lusa / Zurre Llobra 1995-02-22 Real de Queva | L5 Lusa / Zurre Llobra 17/09/1961 Nuris
+3.0 -4.0 2.5 0.0 3.0 1.0 0.5 | Satela Saxi / Bradoro Llobra 1990-03-10 Tunxoco | L1 Satela / Bradoro 05/02/1993 TUNXOCO
+3.0 -4.0 2.5 2.5 3.0 -0.5 -0.5 | Lusa / Rredez Mondol 1956-08-19 Valo | L5 Lusa / Rredez Mondol 07/06/1966 Losabi
+3.0 -4.0 2.5 2.5 3.0 -0.5 -0.5 | Feante / Tordol Llobra 1950-11-18 Tunxoco | L3 Feante / Llobra Tordol 04/30/1967 Real de Cotla
+3.0 -4.0 2.5 2.5 3.0 -0.5 -0.5 | Feante / Tordol Llobra 1989-10-12 Mabi | L3 Feante / Llobra Tordol 04/30/1967 Real de Cotla
+3.0 -4.0 2.5 1.5 3.0 1.0 -1.0 | Satela Maan / Llobra Cve 1981-09-16 San Tuntla | L5 Satela / Llobra Cave 20/10/1953 San Tuntla
+3.0 -4.0 2.5 2.5 3.0 -0.5 -0.5 | Satela / Dolpelin Chullomen 1999-01-14 Tunxoco | L4 Satela / Dolpelin Chullomen 03/01/1958 Valo
+3.1 -4.0 2.5 2.5 3.0 -0.5 -0.4 | Satela / Cadolca Chullomen 1956-01-11 Losabi | L5 Satela / Cadolca Chullomen 13/08/1970 V. TLAREN
+3.1 -4.0 2.5 2.5 3.0 -0.5 -0.4 | Lusa / Ranria Cave 1980-11-26 Tunxoco | L2 Lusa / Ranria Cave 09/07/1989 Valle de Quelotla
+3.1 -4.0 1.5 2.5 3.0 1.0 -0.9 | Soga / Tordtol Chullomen 1957-03-18 Tegosa | L1 Soga / Tordol Chullomen 29/06/1958 Tegos
+3.1 2.0 2.5 -3.0 3.0 -0.5 -0.9 | Soga / Chullomen Monmon 1956-02-07 Tunxoco | L3 Soga / Rredez Chullomen 02/07/1955 Losabi
+3.1 2.0 2.5 -3.0 3.0 -0.5 -0.9 | Soga / Chullomen Chullomen 1977-04-16 Valo | L4 Soga / Chullomen Lincesbel 10/04/1977 V. Tlaren
+3.1 -4.0 2.5 2.5 3.0 -0.5 -0.4 | Soga / Sarzupe Llobra 1981-08-19 Tegosa | L3 Soga / Llobra Sarzupe 06/21/1958 NURIS
+3.1 4.0 2.5 2.5 -6.0 1.0 -0.9 | Soga / Chullomen Tordol 1957-03-13 San Tuntla | L4 Satela / Chullomen Tordol 13/03/1957 S. Tuntla
+3.1 4.0 2.5 2.5 -6.0 1.0 -0.9 | Saxi / Tordol Chullomen 1958-08-21 Losabi | L3 L. / Chullomen Tordol 08/21/1958 Losabi
+3.2 2.0 2.5 -3.0 3.0 -0.5 -0.8 | Lusa / Tortorga Mosvarre 1976-08-03 Tegosa | L4 Lusa / Tortorga Tordol 07/08/1976 Tunxoco
+3.2 -4.0 1.5 2.5 3.0 1.0 -0.8 | Lusa / Rredez Tortorga 1979-08-03 Losabi | L3 Lusa / Tortorga Rreded 04/17/1978 LOSABI
+3.2 -4.0 2.5 2.5 2.0 1.0 -0.8 | Lusa / Chullomen Rredez 1995-04-23 Tlaco | L2 Lgusa / Chullomen Rredez 12/17/1957 Tlaco
+3.2 -4.0 2.5 2.5 3.0 -0.5 -0.3 | Lusa Feante / Lloque Chullomen 1994-01-29 Villa Tlaren | L2 Lusa / Lloque Chullomen 08/11/1964 Valle de Quelotza
+3.2 -4.0 2.5 2.5 3.0 1.0 -1.8 | Saxi / Chullomen Chullomen 1982-09-14 Valo | L3 Saxi / Chullomen Chullomen 10/27/1950 Valo
+3.2 -4.0 2.5 2.5 3.0 1.0 -1.8 | Saxi / Chullomen Chullomen 1950-10-27 Valo | L5 Saxi / Chullomen Chullomen 14/09/1982 Valo
+3.2 -4.0 2.5 2.5 3.0 -0.5 -0.3 | Lusa / Cesmosdez Tortorga 1950-08-14 Valo | L2 Lusa / Cesmosdez Tortorga 10/02/1997 TEGOSA
+3.2 -4.0 1.5 2.5 3.0 1.0 -0.8 | Lusa / Chullomen Cave 1978-08-28 Nuris | L2 Lusa / Chulomen Cave 05/05/1977 Nuris
+3.2 -4.0 1.5 2.5 3.0 1.0 -0.8 | Lusa / Chullomen Cave 1978-11-20 Nuris | L2 Lusa / Chulomen Cave 05/05/1977 Nuris
+3.3 -4.0 2.5 2.5 3.0 -0.5 -0.2 | Lusa / Zurre Tordol 1965-06-01 Real de Queva | L4 Lusa / Zurre Tordol 31/03/1973 Tegosa
+3.3 -4.0 2.5 2.5 3.0 -0.5 -0.2 | Rima / Llobra Tordol 1965-05-20 Villa Tlaren | L3 Rima / Tordol Llobra 09/14/1961 TEGOSA
+3.3 1.0 2.5 -3.0 3.0 1.0 -1.2 | Satela / Chullomen Tordol 1989-05-15 Valle de Quelotla | L1 Satela / Chullomen Llobra 07/05/1989 V. de Quelotla
+3.3 -4.0 2.5 2.5 2.5 1.0 -1.2 | Lusa / Chullomen Velin 1969-07-28 Tegosa | L3 Lusa Saxi / Velin Chullomen 09/17/1993 Tegosa
+3.3 -4.0 2.5 2.5 3.0 -0.5 -0.2 | Rima / Cave Chullomen 1955-06-05 Losabi | L2 Rima / Cave Chullomen 08/11/1993 Tlaco
+3.3 -4.0 2.5 2.5 3.0 -0.5 -0.2 | Saxi / Tordol Ranria 1990-06-05 Tunxoco | L3 Saxi / Ranria Tordol 08/26/1963 VALLE DE QUELOTLA
+3.3 -4.0 2.5 2.5 3.0 -0.5 -0.2 | Late Saxi / Llobra Llobra 1996-08-09 Real de Queva | L2 Late / Llobra Llobra 08/04/2000 Valo
+3.3 -4.0 2.5 2.5 3.0 1.0 -1.7 | Lusa / Rredez Chullomen 1989-06-30 Nuris | L3 Lusa / Chullomen Rredez 12/19/1960 NURIS
+3.3 -4.0 2.5 2.5 3.0 1.0 -1.7 | Lusa Nili / Chullomen Rredez 1959-05-05 Tunxoco | L5 Lusa / Chullomen Rredez 13/08/1975 Tunxoco
+3.3 -4.0 2.5 2.5 2.0 1.0 -0.7 | Sgaxi / Chullomen Tortorga 1955-02-22 Tunxoco | L3 Saxi / Tortorga Chullomen 12/09/1997 TUNXOCO
+3.3 -4.0 2.5 2.5 2.5 1.0 -1.2 | Lusa / Tordol Rredez 1968-11-23 Tegosa | L4 Lusa Nili / Tordol Rredez 30/07/1965 Tegosa
+3.4 -4.0 2.5 2.5 3.0 1.0 -1.6 | Soga / Chullomen Chullomen 1977-04-16 Valo | L4 Soga / Chullomen Chullomen 05/08/1990 Valo
+3.4 -4.0 2.5 0.0 3.0 1.0 0.9 | Rilipa / Llope Llobra 1979-08-21 Tunxoco | L5 Rilipa / Llope 28/03/1970 Tunxoco
+3.4 -4.0 1.5 2.5 2.5 1.0 -0.1 | Soga Lusa / Llobra Cave 1980-08-23 Tlaco | L2 Soga Maan / Llodra Cave 03/11/1991 TLACO
+3.4 -4.0 2.5 1.5 3.0 1.0 -0.6 | Feante Satela / Chullomen Tordol 1963-04-07 Tunxoco | L3 Feante / Todrol Chullomen 07/04/1989 Tunxoco
+3.5 -4.0 2.5 2.5 3.0 1.0 -1.5 | Lusa / Tortorga Chullomen 1989-11-21 Villa Tlaren | L3 Lusa / Chullomen Tortorga 11/09/1954 Villa Tlaren
+3.5 4.0 2.5 1.5 -6.0 1.0 0.5 | Vemarce / Mondol Rredez 1984-11-02 Villa Tlaren | L3 Toanbe / Rredea Mondol 11/02/1984 VILLA TLAREN
+3.5 -4.0 2.5 2.5 3.0 -0.5 -0.0 | Toel / Tortorga Chullomen 1967-07-24 Real de Cotla | L4 Toel / Tortorga Chullomen 16/08/1994 Valle de Quelotla
+3.5 -4.0 2.5 2.5 3.0 -0.5 -0.0 | Toel / Tortorga Chullomen 1967-07-24 Real de Cotla | L5 Toel / Tortorga Chullomen 02/09/1988 V. de Quelotla
+3.5 4.0 -3.0 0.0 3.0 -0.5 0.0 | Saxi / Chullomen Leschu 1956-02-09 Tunxoco | L3 Sax / Llobra 02/09/1956 VALLE DE QUELOTLA
+3.5 -4.0 2.5 2.5 3.0 1.0 -1.5 | Lusa / Llobra Tordol 1982-11-29 Mabi | L4 Lusa / Llobra Tordol 08/07/1979 Mabi
+3.5 -4.0 2.5 2.5 3.0 -0.5 0.0 | Saxi / Tordol Pedolmen 1973-05-19 Losabi | L1 Saxi / Tordol Pedolmen 12/02/1990 Valo
+3.5 -4.0 2.5 1.5 3.0 1.0 -0.5 | Satela / Tortorga Chullomen 1969-08-09 Real de Cotla | L1 Satela / Tortorga Chllomen 03/10/1996 R. de Cotla
+3.5 -4.0 1.5 2.5 3.0 -0.5 1.0 | Viis / Chullomen Cesvetor 1966-10-30 Villa Tlaren | L5 Viis / Chullome Cesvetor 28/02/2000 MABI
+3.5 -4.0 2.5 2.5 3.0 -0.5 0.0 | Satela / Lloque Chullomen 1959-04-17 Puerto Xoris | L4 Satela / Lloque Chullomen 20/04/1999 VILLA TLAREN
+3.5 -4.0 2.5 2.5 3.0 -0.5 0.0 | Lusa / Cesmosdez Ranria 1980-06-25 San Tuntla | L2 Lusa / Cesmosdez Ranria 08/12/1986 NURIS
+3.6 -4.0 2.5 2.5 3.0 1.0 -1.4 | Lusa / Rredez Llobra 1950-12-10 San Tuntla | L2 Lusa / Rredez Llobra 12/16/1991 S. TUNTLA
+3.6 -4.0 2.5 2.5 3.0 -0.5 0.1 | Satela / Tordol Zurre 1968-10-07 Real de Queva | L3 Satela / Zurre Tordol 03/26/1976 RISRISBI
+3.6 -4.0 2.5 2.5 3.0 1.0 -1.4 | Nili / Chullomen Chullomen 1995-03-05 Nuris | L3 Nili / Chullomen Chullomen 03/14/1977 Nuris
+3.6 4.0 2.5 2.5 -6.0 1.0 -0.4 | Satela Soga / Cave Llobra 1962-10-08 Puerto Xoris | L2 Saxi / Cave Llobra 10/08/1962 Puerto Xoris
+3.7 -4.0 2.5 2.5 3.0 -0.5 0.2 | Toma Satela / Chullomen Tordol 1986-06-09 Real de Cotla | L3 Toma / Tordol Chullomen 11/23/1985 Tegosa
+3.7 -4.0 2.5 1.5 2.5 1.0 0.2 | Lusa / Bradoro Caodlca 1994-02-20 Nuris | L2 Lusa Feante / Bradoro Cadolca 08/25/1995 Nuris
+3.7 -4.0 1.5 2.5 3.0 1.0 -0.3 | Saxi / Chullomen Tortorga 1997-12-09 Tunxoco | L4 Saxi / Cullomen Tortorga 22/02/1955 TUNXOCO
+3.7 0.0 2.5 0.0 3.0 -0.5 -1.3 | Saan Lusa / Llobra Rredez 1981-05-21 Tunxoco | L3 Lusa / Llobra 05/22/1982 Pto. Xoris
+3.7 0.0 2.5 0.0 3.0 -0.5 -1.3 | Lusa / Llobra Tortorga 1982-04-23 Tunxoco | L3 Lusa / Llobra 05/22/1982 Pto. Xoris
+3.7 4.0 2.5 1.5 -6.0 1.0 0.7 | Lusa / Cesdota Cadolca 1996-08-04 Mabi | L4 Cema Viis / Cesdota Cdolca 04/08/1996 MABI
+3.7 -4.0 2.5 2.5 2.5 1.0 -0.8 | Rima Lusa / Chullomen Llobra 1979-11-04 Villa Tlaren | L3 Rima Satela / Llobra Chullomen 11/23/1978 V. Tlaren
+3.7 -4.0 2.5 2.5 3.0 -0.5 0.2 | Soga Satela / Cave Velin 1981-04-03 Tunxoco | L5 Soga / Cave Velin 30/06/1971 Tlaco
+3.8 -4.0 2.5 2.5 3.0 1.0 -1.2 | Satela / Tortorga Chullomen 1996-10-04 Real de Cotla | L3 Satela / Chullomen Tortorga 08/09/1969 Real de Cotla
+3.8 -4.0 2.5 2.5 3.0 -0.5 0.3 | Feante / Vepeca Chullomen 1988-11-25 Valo | L5 Feante / Vepeca Chullomen 11/08/1991 R. de Queva
+3.9 -4.0 2.5 2.5 3.0 -0.5 0.4 | Toanbe / Chullomen Lincesbel 2003-02-04 Mabi | L5 Toanbe / Chullomen Lincesbel 14/04/1983 Valo
+3.9 4.0 2.5 2.5 -6.0 1.0 -0.1 | Nili / Llobra Ranria 1971-03-24 Mabi | L4 Rilipa / Llobra Ranria 24/03/1971 Mabi
+3.9 -4.0 2.5 2.5 3.0 1.0 -1.1 | Soga Gace / Tordol Chullomen 1984-08-05 Valle de Quelotla | L3 Soga / Chullomen Tordol 03/18/1957 V. de Quelotla
+3.9 -4.0 2.5 2.5 3.0 -0.5 0.4 | Cema / Dogado Tortorga 1972-02-08 Villa Tlaren | L3 Cema / Tortorga Dogado 08/22/1954 Tegosa
+3.9 -4.0 2.5 2.5 2.5 1.0 -0.6 | Soga Maan / Llobra Cave 1991-03-11 Tlaco | L2 Soga Lusa / Llobra Cave 08/23/1980 Tlaco
+4.0 2.0 2.5 2.5 -6.0 1.0 2.0 | Lusa / Zuriaque Monmon 1976-06-24 Puerto Xoris | L1 Toanbe / Zuriaque Monmon 24/06/1977 Puerto Xoris
+4.0 -4.0 2.5 1.5 2.0 1.0 1.0 | Lusa Feante / Bradoro Cadogca 1995-08-25 Nuris | L3 Lua / Cadoflca Bradoro 02/20/1994 Nuris
+4.0 -4.0 2.5 2.5 3.0 1.0 -1.0 | Lusa / Llobra Ranria 1989-10-29 Tunxoco | L1 Lusa / Llobra Ranria 17/06/1969 TUNXOCO
+4.1 4.0 2.5 2.5 -6.0 1.0 0.1 | Lusa Nili / Veriamen Chullomen 1989-01-08 Real de Queva | L2 Feante / Veriamen Chullomen 01/08/1989 Real de Queva
+4.1 4.0 2.5 2.5 -6.0 1.0 0.1 | Feante / Veriamen Chullomen 1989-01-08 Real de Queva | L3 Lusa / Chullomen Veriamen 01/08/1989 Real de Queva
+4.1 0.5 2.5 0.0 2.5 -0.5 -0.9 | Soga / Chullomen Chullomen 1990-08-05 Valo | L1 Nili Soga / Chullomen 05/08/1999 MABI
+4.1 0.0 2.5 2.5 0.5 -0.5 -0.9 | Soga / Tordol Chullomen 1976-09-14 Villa Tlaren | L4 S. / Tordol Chullomen 14/08/1977 MABI
+4.1 4.0 1.5 -3.0 3.0 -0.5 -0.9 | Lusa / Dogado Velin 1968-03-21 Tungopal | L2 Lusa / Dogaod Tortorga 03/21/1968 VILLA TLAREN
+4.2 0.0 2.5 0.0 0.5 1.0 0.2 | Lusa Saetla / Dogado Cesvetor 1964-03-27 Puerto Xoris | L4 Luta / Dogado 20/04/1964 PTO. XORIS
+4.3 -4.0 2.5 2.5 3.0 -0.5 0.8 | Mala / Lloga Rredez 1977-04-21 Puerto Xoris | L4 Mala / Lloga Rredez 13/02/1993 Tunxoco
+4.4 -4.0 2.5 2.5 3.0 1.0 -0.6 | Rilipa / Rredez Llobra 1987-05-06 Valle de Xobi | L4 Rilipa / Rredez Llobra 22/10/1980 V. dte Xobi
+4.4 -4.0 2.5 2.5 3.0 1.0 -0.6 | Lusa / Llobra Cesdota 1970-06-05 Tegosa | L2 Lusa / Llobra Cesdota 04/26/1958 Tegosa
+4.4 -4.0 2.5 2.5 3.0 1.0 -0.6 | Nili / Cave Chullomen 1997-01-03 Valo | L2 Nili / Cave Chullomen 05/19/1957 Valo
+4.4 -4.0 2.5 2.5 3.0 -0.5 0.9 | Soga / Leschu Pedolmen 1997-09-06 Tunxoco | L4 Soga / Leschu Pedolmen 20/03/1989 R. de Cotla
+4.5 4.0 2.5 2.5 -6.0 1.0 0.5 | Juceve / Rredez Gardolgar 1968-07-07 Tegosa | L3 Lusa / Gardolgar Rredez 07/07/1968 Tegosa
+4.5 4.0 2.5 2.5 -6.0 1.0 0.5 | Rilipa / Rredez Gardolgar 1991-04-26 Nuris | L4 Xibe / Rredez Gardolgar 26/04/1991 NURIS
+4.5 4.0 2.5 2.5 -6.0 1.0 0.5 | Xibe / Rredez Gardolgar 1991-04-26 Nuris | L2 Rilia / Rredez Gardolgar 04/26/1991 Nuris
+4.6 4.0 2.5 2.5 -6.0 1.0 0.6 | Lusa Feante / Lloque Chullomen 1994-01-29 Villa Tlaren | L4 Rima / Lloque Chullomen 29/01/1994 V. TLAREN
+4.6 0.0 2.5 0.0 3.0 -0.5 -0.4 | Satela Feante / Cave Chullomen 1963-03-27 Mabi | L2 Satela / Cave 04/11/1963 PTO. XORIS
+4.6 -4.0 2.5 2.5 3.0 -0.5 1.1 | Rilipa / Rredez Lloque 1975-07-19 Risrisbi | L1 Rilipa / Rredez Lloque 04/05/1980 Villa Tlaren
+4.8 -4.0 2.5 2.5 2.5 1.0 0.3 | Rilipa / Cave Dogado 1987-03-02 Mabi | L1 Rilipa Gace / Cave Dogado 15/04/1994 MABI
+4.8 2.5 2.5 0.0 0.5 -0.5 -0.2 | Rilipa / Tordol Chullomen 1968-10-12 Tlaco | L3 R. / Tordol 10/15/1968 Villa Tlaren
+4.9 -4.0 2.5 2.5 3.0 1.0 -0.1 | Briluni / Sarzupe Chullomen 1991-01-30 Mabi | L1 Briluni / Sarzupe Chullomen 20/08/1998 MABI
+5.0 -4.0 2.5 2.5 3.0 1.0 -0.0 | Lusa / Tortorga Mosvarre 1976-08-03 Tegosa | L1 Lusa / Tortorga Mosvarre 05/03/1982 TEGOSA
+5.0 -4.0 2.5 2.5 3.0 1.0 -0.0 | Toel / Tortorga Chullomen 1994-08-16 Valle de Quelotla | L5 Toel / Tortorga Chullomen 02/09/1988 V. de Quelotla
+5.0 -4.0 2.5 2.5 3.0 1.0 -0.0 | Toel / Tortorga Chullomen 1988-09-02 Valle de Quelotla | L4 Toel / Tortorga Chullomen 16/08/1994 Valle de Quelotla
+5.0 -4.0 2.5 2.5 3.0 1.0 0.0 | Saxi / Llobra Rolindol 1975-06-17 Villa Tlaren | L3 Saxi / Rolindol Llobra 11/28/1967 VILLA TLAREN
+5.0 0.0 1.5 0.0 3.0 1.0 -0.5 | Lusa Gace / Llbora Tortorga 1954-03-01 Mabi | L2 Lusa Gace / Llobra 01/30/1954 Mabi
+5.1 -4.0 2.5 2.5 3.0 1.0 0.1 | Saxi Lusa / Chullomen Galin 1986-10-02 Tungopal | L1 Saxi / Chullomen Galin 11/07/1981 Tungopal
+5.4 4.0 2.5 -3.0 3.0 -0.5 -0.6 | Lusa / Dogado Tortorga 1968-03-21 Villa Tlaren | L4 Lusa / Dogado Velin 21/03/1968 Tungopal
+5.5 0.0 2.5 2.5 3.0 -0.5 -2.0 | Rima Lusa / Chullomen Llobra 1979-11-04 Villa Tlaren | L4 Lusa / Chullomen Llobra 09/10/1979 TUNXOCO
+5.6 0.0 2.5 2.5 2.5 -0.5 -1.4 | Lusa / Llobra Rredez 1982-05-22 Villa Tlaren | L2 Saan Lusa / Llobra Rredez 05/21/1981 Tunxoco
+5.9 1.0 2.5 0.0 3.0 -0.5 -0.1 | Saxi / Sarzupe Ranran 1974-09-15 Real de Queva | L5 Saxi / Sarzupe 22/09/1974 Tungopal
+6.0 4.0 2.5 2.5 -6.0 1.0 2.0 | Toanbe / Zuriaque Monmon 1976-06-24 Puerto Xoris | L4 Lusa / Zuriaque Monmon 24/06/1976 PUERTO XORIS
+6.2 0.5 2.5 2.5 3.0 -0.5 -1.8 | Lusa / Llobra Llobra 1970-01-01 Mabi | L3 Lusa / Llobra Llobra 01/01/1973 Tunxoco
+6.2 0.5 2.5 2.5 3.0 -0.5 -1.8 | Lusa / Llobra Llobra 1973-01-01 Tunxoco | L1 Lusa / Llobra Llobra 01/01/1970 MABI
+6.4 0.0 2.5 2.5 0.5 1.0 -0.1 | Rilipa / Gardolgar Chullomen 1970-06-15 Tunxoco | L2 R. / Gardolgar Chullomen 05/16/1970 Tunxoco
+6.4 0.0 2.5 2.5 3.0 -0.5 -1.1 | Soga Lusa / Tordol Chullomen 1977-08-14 Mabi | L4 Soga / Tordol Chullomen 14/09/1976 V. Tlaren
+6.9 2.0 2.5 0.0 3.0 -0.5 -0.1 | Nili Satela / Lloga Trdol 1989-02-07 Nuris | L1 Satela / Lloga 17/02/1989 Tungopal
+7.0 4.0 1.5 0.0 0.5 1.0 0.0 | Viis Dapa / Cesvetor Cave 1994-08-02 San Tuntla | L2 V. / Csevetor 08/02/1994 San Tuntla
+7.1 0.0 2.5 2.5 2.0 1.0 -0.9 | Saxi / Llobra Llobra 1960-08-21 Valle de Quelotla | L5 Saaxi / Llobra Llobra 20/09/1960 Valle de Quelotla
+7.3 4.0 2.5 0.0 0.5 1.0 -0.7 | Rilipa / Chullomen Sarzupe 1963-07-17 Villa Tlaren | L1 R. / Chullomen 17/07/1963 V. TLAREN
+7.3 2.5 2.5 1.5 0.5 1.0 -0.7 | Rima / Chullomen Mosvarre 1991-07-14 Tlaco | L2 R. / Chullomen Mfosvarre 07/15/1991 Tlaco
+7.3 4.0 2.5 0.0 0.5 1.0 -0.7 | Toxi Satela / Chullomen Chullomen 1990-10-23 San Tuntla | L3 Tbxi / Chullomen 10/23/1990 San Tuntla
+7.3 2.5 1.5 2.5 0.5 1.0 -0.7 | Lusa / Tordol Chullomen 1988-07-24 Tunxoco | L2 Lgsa / Tordoj Chullomen 07/23/1988 Tunxoco
+7.3 4.0 1.5 2.5 0.5 -0.5 -0.7 | Satela / Cadolca Chullomen 1956-01-11 Losabi | L5 S. / Cadolga Chullomen 11/01/1956 S. Tuntla
+7.3 4.0 2.5 0.0 0.5 1.0 -0.7 | Rilipa / Chullomen Leschu 1970-04-21 Risrisbi | L5 R. / Chullomen 21/04/1970 Risrisbi
+7.4 1.0 2.5 0.0 3.0 1.0 -0.1 | Viis / Chullomen Rredez 1958-05-11 Losabi | L2 Viis / Chullomen 03/11/1958 Losabi
+7.4 0.0 2.5 1.5 3.0 1.0 -0.6 | Feante / Chullomen Cesdota 1967-10-07 Valo | L3 Feante / Cesdot Chullomen 10/06/1968 Valo
+7.5 2.5 -0.5 1.5 3.0 1.0 0.0 | Nili / Lescuh Veli 1992-09-06 Villa Tlaren | L4 Nili / Leeschu Velin 07/09/1992 Villa Tlaren
+7.5 4.0 2.5 0.0 0.5 1.0 -0.5 | Rilipa / Llobra Ranria 1971-03-24 Mabi | L5 Nili / Llobra 24/03/1971 MABI
+7.5 4.0 2.5 0.0 0.5 1.0 -0.5 | Saxi / Llobra Velin 1970-07-14 Real de Cotla | L3 S. / Llobra 07/14/1970 Real de Cotla
+7.7 4.0 2.5 0.0 3.0 -0.5 -1.3 | Lusa / Llobra Rredez 1982-05-22 Villa Tlaren | L3 Lusa / Llobra 05/22/1982 Pto. Xoris
+7.7 2.5 2.5 2.5 3.0 -0.5 -2.3 | Lusa / Chullomen Chullomen 1997-10-09 Nuris | L1 Lusa / Chullomen Chullomen 08/10/1997 TUNXOCO
+7.7 2.5 2.5 2.5 3.0 -0.5 -2.3 | Lusa / Chullomen Chullomen 1997-10-08 Tunxoco | L1 Lusa / Chullomen Chullomen 09/10/1997 NURIS
+7.8 0.0 2.5 2.5 3.0 1.0 -1.2 | Lusa / Chullomen Velin 1976-08-17 Tungopal | L4 Lusa / Chullomen Velin 18/08/1975 Tungopal
+7.8 4.0 2.5 2.5 0.5 -0.5 -1.2 | Lusa / Chullomen Llobra 1969-01-22 Valle de Xobi | L5 L. / Chullomen Llobra 22/01/1969 Puerto Xoris
+7.9 0.0 2.5 2.5 0.5 1.0 1.4 | Lusa / Velin Ranran 1980-05-08 Tlaco | L3 Luas / Ranran Velin 06/07/1980 TLACO
+7.9 4.0 1.5 2.5 0.5 -0.5 -0.1 | Toanbe Lusa / Chullomen Rredez 1975-10-11 San Tuntla | L2 T. / Chullomhn Rredez 10/11/1975 TUNXOCO
+7.9 4.0 2.5 0.0 0.5 1.0 -0.1 | Saxi / Rredez Chullomen 1998-02-28 Valle de Quelotla | L1 S. / Rredez 28/02/1998 V. DE QUELOTLA
+7.9 4.0 2.5 0.0 0.5 1.0 -0.1 | Lusa / Rredez Llobra 1950-12-10 San Tuntla | L2 L. / Rredez 12/10/1950 San Tuntla
+7.9 4.0 2.5 0.0 0.5 1.0 -0.1 | Nili Cema / Rredez Sarsar 1999-01-08 Valle de Xobi | L5 N. / Rredez 08/01/1999 VALLE DE XOBI
+7.9 0.0 2.5 1.5 3.0 1.0 -0.1 | Toanbe / Tordol Cave 1973-02-14 Villa Tlaren | L3 Toanbe / Cve Tordol 02/15/1972 V. Tlaren
+8.0 2.0 1.5 2.5 0.5 1.0 0.5 | Saxi / Lloba Mondol 1991-02-03 Mabi | L1 S. / Llobra Mondol 03/02/1992 MABI
+8.0 2.5 1.5 0.0 3.0 1.0 0.0 | Nili / Veramen Chullomen 1961-06-16 Real de Queva | L2 Nili / Veriamen 06/18/1961 R. de Queva
+8.2 0.0 2.5 2.5 3.0 1.0 -0.8 | Gace / Llobra Chullomen 1954-04-12 Real de Cotla | L2 Gace / Llobra Chullomen 05/12/1953 Real de Cotla
+8.2 0.0 2.5 2.5 3.0 1.0 -0.8 | Lusa / Mosvarre Chullomen 1987-03-17 Puerto Xoris | L2 Lusa / Mosvarre Chullomen 04/16/1987 Puerto Xoris
+8.3 4.0 2.5 -3.0 3.0 1.0 0.8 | Rima / Velin Sasar 1970-07-06 Tegosa | L5 Rima / Velin Sarsar 06/07/1970 TEGOSA
+8.4 0.0 2.5 2.5 3.0 1.0 -0.6 | Nili / Chullomen Tortorga 1956-05-05 Valle de Xobi | L3 Nili / Tortorga Chullomen 05/06/1955 Valle de Xobi
+8.4 2.5 2.5 0.0 3.0 1.0 -0.6 | Lusa / Dogado Zurre 1981-06-23 Tegosa | L3 Lusa / Dogado 06/22/1981 Tegosa
+8.4 4.0 2.5 0.0 3.0 -0.5 -0.6 | Lusa / Dogado Querangar 1975-07-06 Tlaco | L2 Lusa / Dogado 07/06/1975 Real de Cotla
+8.4 2.0 2.5 0.0 3.0 1.0 -0.1 | Lusa / Monmon Cesvetor 1986-02-03 Valo | L4 Lusa / Monmon 03/02/1987 Valo
+8.4 4.0 1.5 0.0 3.0 -0.5 0.4 | Mala Satela / Monmon Cave 1981-10-14 Tunxoco | L4 Mala / Monemon 14/10/1981 Losabi
+8.4 2.0 1.5 2.5 3.0 1.0 -1.6 | Lusa / Lincesbel Chullomen 1970-04-05 Valo | L2 Lusa / Licesbel Chullomen 04/05/1971 Valo
+8.5 0.0 2.5 2.5 3.0 1.0 -0.5 | Lusa Marga / Cesvetor Llobra 1991-04-26 Valle de Quelotla | L4 Lusa Marga / Cesvetor Llobra 25/04/1992 VALLE DE QUELOTLA

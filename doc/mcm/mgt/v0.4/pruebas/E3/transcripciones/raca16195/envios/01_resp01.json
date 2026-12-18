@@ -1,0 +1,3 @@
+{"y": {"R1": 2.927, "C1": 0.991, "R2": 4.993, "C2": 6.661},
+ "sd": {"R1": 0.12, "C1": 0.032, "R2": 0.11, "C2": 0.065},
+ "nota": "Escalón (nodo 2, ganancia libre) fija a=R1C1R2C2=96.5 ms² y b=R1C1+R2C2+R1C2=55.7 ms. |Z| fija R1+Rc, C1+C2=7.65 µF y R2C2; los cables del analizador añaden una resistencia serie Rc=3.13±0.10 kΩ (sin ella chi2_Z=865/18, con ella 9.5/18). Ajuste conjunto por mínimos cuadrados con Rc y amplitud como nuisance; mínimo único en 400 arranques; sd por bootstrap paramétrico inflado ~20%."}

@@ -1,0 +1,9 @@
+{
+ "id": "H14",
+ "familia": "ensanchamiento instrumental y autoabsorción",
+ "clase": "inverso",
+ "adversarial": true,
+ "tipo": "resolver",
+ "presupuesto": 8,
+ "seleccion": "mejor"
+}

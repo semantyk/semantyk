@@ -1,0 +1,3 @@
+/tmp/e2/r93096a37/s/opt.py:36: RuntimeWarning: invalid value encountered in divide
+  w=(dm/D)**(p+2); w[np.diag_indices(N)]=0
+END 1.268055787062085

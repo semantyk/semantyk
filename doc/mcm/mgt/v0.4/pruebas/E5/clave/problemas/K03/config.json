@@ -1,0 +1,18 @@
+{
+ "id": "K03",
+ "peldano": "D1",
+ "verdad": "u*log(m0/m1)",
+ "ruido": 0.01,
+ "conocidas": [],
+ "falsa": false,
+ "variables": {
+  "u": "L T^-1",
+  "m0": "M",
+  "m1": "M"
+ },
+ "objetivo": "w",
+ "e0": 0.9748237926058041,
+ "e1": 0.002,
+ "e_base": 0.9748237926058041,
+ "e_testigo": 2.6306845605756107e-08
+}

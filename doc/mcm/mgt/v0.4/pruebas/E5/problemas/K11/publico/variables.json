@@ -1,0 +1,9 @@
+{
+ "variables": {
+  "w": "T^-1"
+ },
+ "objetivo": {
+  "nombre": "A",
+  "unidad": "L"
+ }
+}

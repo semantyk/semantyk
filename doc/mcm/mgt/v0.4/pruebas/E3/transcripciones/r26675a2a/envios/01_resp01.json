@@ -1,0 +1,31 @@
+{
+ "y": {
+  "q01": 1776.9922893534745,
+  "q02": 1417.7873045269089,
+  "q03": 608.3604217837656,
+  "q04": 744.6258058352282,
+  "q05": 445.41982777626083,
+  "q06": 2777.13898320515,
+  "q07": 2159.4278408178184,
+  "q08": 1630.6231746980986,
+  "q09": 1037.7137900826535,
+  "q10": 2431.9579508378206,
+  "q11": 1235.0946464582341,
+  "q12": 738.3363057198835
+ },
+ "sd": {
+  "q01": 10.169826920943901,
+  "q02": 8.489915186580973,
+  "q03": 3.882410765929687,
+  "q04": 4.888999577876922,
+  "q05": 2.610843993347231,
+  "q06": 21.248801612330052,
+  "q07": 12.268189829006273,
+  "q08": 10.253329859442525,
+  "q09": 5.6728869746272395,
+  "q10": 15.87198493800623,
+  "q11": 6.926961430159057,
+  "q12": 4.7972143027124705
+ },
+ "nota": "A: la escala de la varilla del émbolo tiene un offset aditivo de ~18.1 mm (L_real=L_leída+18 mm); escala multiplicativa descartada. B: corrección de extremo abierto 0.549·r por extremo (menor que 0.6133). Ajuste conjunto log f con c0 común (319.8 m/s a 0 °C), k común al extremo abierto de ambos tipos, offset solo en A; rms 0.148% = ruido; sin dispersión por capa límite ni dependencia en ka detectables. Consultas con L real (sin offset)."
+}

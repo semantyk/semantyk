@@ -1,0 +1,5 @@
+greedy -69
+best 803.0 6
+best 833.0 53
+best 848.0 137
+final 848.0

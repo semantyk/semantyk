@@ -1,0 +1,1139 @@
+id_a,nombre,ap_paterno,ap_materno,fecha_nac,municipio
+a0001,Liceju,Llobra,Cesvetor,1992-08-15,Real de Cotla
+a0002,Toanbe,Chullomen,Dogado,1990-03-15,Valle de Xobi
+a0003,Cema Satoan,Chullomen,Mosvarre,1970-05-11,Tunxoco
+a0004,Soga,Cave,Chullomen,1967-07-18,Tegosa
+a0005,Soga,Velin,Chullomen,1961-05-14,Tungopal
+a0006,Nili Soga,Tororga,Chullomen,1975-01-27,Real de Queva
+a0007,Feante,Chullomen,Lloga,1965-01-02,Valo
+a0008,SatelaC ema,Gardolgar,Rolindol,1975-02-01,Mabi
+a0009,Briluni,Velin,Cave,1954-02-25,Real de Cotla
+a0010,Satela,Llobra,Llobra,1969-06-19,Losabi
+a0011,Mala Lusa,Cesllo,Cesmosdez,1985-12-19,Tegosa
+a0012,Saxi,Chullomen,Chullomen,1952-06-22,Tunxoco
+a0013,Vesa Lusa,Rredez,Chullomen,1961-09-19,Tegosa
+a0014,Juceve Lusa,Llobra,Gardolgar,1973-07-27,Tegosa
+a0015,Lusa,Chullomen,Ranran,1967-05-26,Tunxoco
+a0016,Toanbe,Brave,Cesvetor,1996-02-21,Nuris
+a0017,Rilipa,Chullomen,Sarzupe,1963-07-17,Villa Tlaren
+a0018,Satela,Chullomen,Cesvetor,1994-09-01,San Tuntla
+a0019,Saxi,Tordol,Chullomen,1958-08-21,Losabi
+a0020,Saan,Pedolmen,Chullomen,1954-02-27,Villa Tlaren
+a0021,Soga,Chullomen,Chullomen,1990-08-05,Valo
+a0022,Lusa,Tortorga,Rolindol,1990-10-04,Valle de Quelotla
+a0023,Riveli,Chullomen,Chullomen,1993-12-26,Tlaco
+a0024,Liceju,Chullomen,Tortorga,1990-10-20,Nuris
+a0025,Toanbe,Llobra,Vepeca,1953-05-24,Nuris
+a0026,Satela,Cesvetor,Rredez,1989-10-26,Villa Tlaren
+a0027,Rilipa Lusa,Tordol,Rredez,1969-01-28,Valle de Xobi
+a0028,Lusa,Llope,Leschu,1982-07-14,Tegosa
+a0029,Saxi,Chullomen,Rredez,1964-10-21,Nuris
+a0030,Nili,Ranria,Galin,1952-07-18,Tunxoco
+a0031,Lusa,Chullomen,Pedolmen,1988-02-05,Tunxoco
+a0032,Satela,Ranria,Rcedez,1960-11-03,Villa Tlaren
+a0033,Lusa Toanbe,Belva,Chullomen,1955-09-24,Tunxoco
+a0034,Lusa Cema,Lloga,Cave,1963-05-16,Villa Tlaren
+a0035,Lusa,Dogado,Pedolmen,1989-07-30,Tunxoco
+a0036,Gace,Dogado,Chullomen,1955-12-27,Tungopal
+a0037,Cema,Ranria,Cave,1955-08-09,Real de Cotla
+a0038,Satela,Rredez,Lloga,1978-11-27,Puerto Xoris
+a0039,Satela Saxi,Tordol,Llobra,1992-10-27,Puerto Xoris
+a0040,Satela,Rredez,Ranran,1985-06-30,Villa Tlaren
+a0041,Lusa Satela,Llobra,Cave,1961-10-10,Mabi
+a0042,Rilipa,Pedolmen,Tordol,1961-09-24,Valo
+a0043,Lusa,Tortorga,Chullomen,1968-07-27,Real de Cotla
+a0044,Lusa,Velin,Chullomen,1970-12-11,Valo
+a0045,Feante,Rredez,Lloga,1988-06-22,Valle de Quelotla
+a0046,Lusa,Lloga,Dogato,1993-09-20,Tlaco
+a0047,Rima,Velin,Sasar,1970-07-06,Tegosa
+a0048,Satela,Llobra,Cesmsodez,1959-12-06,Losabi
+a0049,Satela,Chullomen,Cave,1987-02-25,Valle de Quelotla
+a0050,Lusa,Llobra,Llobra,1973-01-01,Tunxoco
+a0051,Soga,Cave,Chullomen,1986-11-25,Tunxoco
+a0052,Feante,Chullomen,Ranria,1989-10-21,Tunxoco
+a0053,Losa,Llobra,Sarzupe,1995-05-25,Tungopal
+a0054,Lusa,Chullomen,Tortorga,2003-04-17,Valo
+a0055,Toxi Lusa,Rredez,Tordol,1987-03-03,Losabi
+a0056,Saxi,Tordoh,Dogado,1958-09-16,Villa Tlaren
+a0057,Liceju,Tordol,Chullomen,1975-05-20,Villa Tlaren
+a0058,Satel,Llobra,Tortorga,1990-08-04,Tungopal
+a0059,Satela Toanbe,Rrede,Sarzupe,1981-03-09,Puerto Xoris
+a0060,Nili Soga,Chullomen,Velin,1999-08-05,Mabi
+a0061,Lusa,Mondol,Llobra,1951-02-25,Nuris
+a0062,Xibe,Sarzupe,Chullomen,1971-05-05,Nuris
+a0063,Lusa,Tordol,Pedolmen,1975-09-24,Losabi
+a0064,Lusa,Cave,Rredez,1995-11-27,Tunxoco
+a0065,Dapa,Llobra,Rredez,1972-08-27,Puerto Xoris
+a0066,Lusa,Velin,Lloga,1960-07-21,Valo
+a0067,Lusa,Llobra,Tordol,1982-11-29,Mabi
+a0068,Nili,Leschu,Rredez,1993-07-09,Tunxoco
+a0069,Feante Soga,Chullomen,Llobra,1970-04-15,Real de Cotla
+a0070,Lusa,Ranria,Cesllo,1984-11-25,Losabi
+a0071,Vesa,Ranran,Gardolgar,1960-09-16,Tegosa
+a0072,Saxi,Tortorga,Chullomen,1986-06-12,Nuris
+a0073,Saxi,Dogado,Brave,1987-06-29,Tunxoco
+a0074,Soga,Chullomen,Lloga,1988-12-09,Tlaco
+a0075,Saxi,Leschu,Tordol,1977-11-01,Villa Tlaren
+a0076,Lusa,Rredez,Chullomezn,1975-02-15,Tungopal
+a0077,Lusa,Dolpelin,Llobra,1974-07-20,Tegosa
+a0078,Satela Vemarce,Bradoro,Llobra,1985-06-11,Tegosa
+a0079,Lae Saxi,Rpnria,Chullomen,1999-07-10,Puerto Xoris
+a0080,Late,Tortorga,Velin,1976-04-03,Real de Cotla
+a0081,Lusa,Cesvetor,Cadolca,1996-12-18,Tunxoco
+a0082,Dapa Vesa,Chullomen,Ranria,1981-08-10,Real de Queva
+a0083,Saxi Soga,Tordol,Leschu,1995-02-10,Tunxoco
+a0084,Soga Gace,Tordol,Chullomen,1984-08-05,Valle de Quelotla
+a0085,Satela,Sarzupe,Monmon,1969-07-20,Tunxoco
+a0086,Rilipa,Llobra,Chullomen,1962-01-25,Villa Tlaren
+a0087,Rima Satela,Chullomen,Llobra,1978-11-22,Villa Tlaren
+a0088,Lusa,Llobra,Tordol,1979-07-08,Mabi
+a0089,Saxi,Dolpelin,Tordol,1951-08-04,San Tuntla
+a0090,Lusa,Veriamen,Dolpelin,1958-06-11,Tegosa
+a0091,Rima,Mondol,Chullomen,1954-06-03,Tunxoco
+a0092,Satela,Chullomen,Dogado,1977-07-17,Tlaco
+a0093,Gace,Sarzupe,Chullomen,1957-10-07,Valle de Quelotla
+a0094,Lusa,Ranria,Tortorga,1992-10-01,Tegosa
+a0095,Lusa,Sarzupe,Rolindol,1961-04-30,Losabi
+a0096,Dapa Satela,Tordol,Tortorga,1979-05-28,Valle de Quelotla
+a0097,Saxi,Sarzupe,Ranran,1974-09-15,Real de Queva
+a0098,Lusa,Chullomen,Bradoro,1985-01-26,Mabi
+a0099,Viis,Vlin,Llobra,1977-05-06,Puerto Xoris
+a0100,Saxi Lusa,Llope,Cesvetor,2001-12-17,Real de Queva
+a0101,Toanbe Lusa,Llobra,Leschu,1968-02-18,Villa Tlaren
+a0102,Saan,Rolinodl,Lloque,1965-06-19,Nuris
+a0103,Nili,Llobra,Tordol,1992-11-24,Risrisbi
+a0104,Late,Velin,Mondol,1955-03-25,Tlaco
+a0105,Soga,Llobra,Gardolgar,1977-07-25,Valle de Xobi
+a0106,Rilipa,Rolindol,Tordol,1990-09-12,Villa Tlaren
+a0107,Feante Lusa,Chullomen,Dogado,1995-11-04,Tegosa
+a0108,Satela,Cadolca,Chullomen,1970-08-13,Villa Tlaren
+a0109,Licebri,Cesmosdez,Cesllo,1959-07-09,Mabi
+a0110,Mala,Chullomen,Vepeca,1972-07-12,Real de Queva
+a0111,Saxi,Garca,Dolpelin,1971-04-14,Risrisbi
+a0112,Nili,Chullomen,Chullomen,1995-03-05,Nuris
+a0113,Lusa,Zurre,Tordol,1965-06-01,Real de Queva
+a0114,Lusa,Llobra,Chullomen,1967-09-15,Tunxoco
+a0115,Satela,Chullomen,Lloga,1986-03-12,Tlaco
+a0116,Saan,Cesvetor,Chullomen,1979-05-07,Losabi
+a0117,Lusa Feante,Chullomen,Dolpelin,1985-10-15,Tunxoco
+a0118,Saxi,Llobra,Tortorga,1986-10-10,Tunxoco
+a0119,Soga,Chullomen,Chullomen,1988-09-06,Valle de Xobi
+a0120,Briluni,Chullomen,Rredez,1988-12-21,Villa Tlaren
+a0121,Rilipa,Chullomen,Cave,1957-06-06,Tungopal
+a0122,Lusa,Tortorga,Vepeca,1995-02-10,Tegosa
+a0123,Lusa Marga,Llobra,Garca,1969-09-28,Tungopal
+a0124,Lusa,Llobra,Ranria,1989-10-29,Tunxoco
+a0125,Satoan,Chullomen,Tordol,1970-04-24,Tunxoco
+a0126,Lusa,Rredez,Belva,1965-03-11,Tegosa
+a0127,Gace,Veriamen,Llobra,1952-04-01,Tegosa
+a0128,Liceju,Ranria,Velin,2000-10-27,Tungopal
+a0129,Lusa,Dogado,Galin,1978-07-09,Puerto Xoris
+a0130,Saxi,Rredez,Velin,1995-09-22,Nuris
+a0131,Liceu,Dogado,Llobra,1972-12-31,Tunxoco
+a0132,Marga Lusa,Velin,Lloga,1960-07-21,Valo
+a0133,Gace,Chullomen,Sarsar,1959-09-06,Real de Queva
+a0134,Feante,Dolpelin,Chullomen,1960-02-05,Valo
+a0135,Soga,Llobra,Cesvetor,1995-04-17,Tegosa
+a0136,Saxi,Llobra,Cave,1989-05-09,Tegosa
+a0137,Satela,Llobra,Tordol,1952-06-24,Puerto Xoris
+a0138,Saxi,Bradoro,Cave,1955-06-22,Real de Queva
+a0139,Riliap,Cadolca,Tordol,1971-01-03,Tegosa
+a0140,Licebri Satela,Tordol,Chullomen,1978-01-28,Tunxoco
+a0141,Toanbe,Lloga,Cesvetor,1956-01-25,Tunxoco
+a0142,Maan,Mondol,Velin,1985-06-03,Risrisbi
+a0143,Satela,Ranria,Chullomen,1972-06-25,Tegosa
+a0144,Satela,Tordol,Zuriaque,1967-06-25,Tlaco
+a0145,Rilipa Saxi,Chullomen,Mosvarre,1994-12-05,Tlaco
+a0146,Sgaxi,Chullomen,Tortorga,1955-02-22,Tunxoco
+a0147,Saxi,Llobra,Rolindol,1975-06-17,Villa Tlaren
+a0148,Xibe Satela,Llobda,Sarzupe,1983-08-18,Villa Tlaren
+a0149,Satela,Cesllo,Bradoro,1975-05-22,Mabi
+a0150,Xibe Saxi,Chullomen,Mondol,1995-07-21,Tunxoco
+a0151,Satela,Cave,Llobra,1963-04-12,Puerto Xoris
+a0152,Toel,Bradoro,Cave,1950-08-23,Real de Queva
+a0153,Toel,Lloga,Zuriaque,1991-12-17,Losabi
+a0154,Satela,Veriamen,Cesllo,1987-11-01,Tlaco
+a0155,Feante Satela,Chullomen,Tordol,1963-04-07,Tunxoco
+a0156,Vemarce,Gardolgar,Mosvarre,1977-06-15,Villa Tlaren
+a0157,Cema Satela,Ranran,Chullomen,2002-11-05,Villa Tlaren
+a0158,Satela,Tortorga,Chullomen,1969-08-09,Real de Cotla
+a0159,Rilpia,Chullomen,Cave,1972-07-13,Risrisbi
+a0160,Mava,Chullomen,Rredez,1952-11-01,Tunxoco
+a0161,Rilipa Lusa,Llora,Cesdota,1969-11-06,Tegosa
+a0162,Lusa Satela,Chullomen,Chullomen,1999-11-22,Valle de Xobi
+a0163,Rima,Chullomen,Mosvarre,1991-07-14,Tlaco
+a0164,Vemarce,Cesmosdez,Cesvetor,1991-08-15,Real de Cotla
+a0165,Lusa,Llobra,Cesmosdez,1983-12-07,Tunxoco
+a0166,Saxi,Tordol,Tordol,1952-08-06,Tunxoco
+a0167,Cema,Sarzupe,Tordol,1985-11-26,Tungopal
+a0168,Lusa,Llobra,Chullomen,1955-01-14,Tunxoco
+a0169,Lusa,Cesvetor,Cesvetor,1973-01-21,Risrisbi
+a0170,Rima Marga,Llobra,Tordol,1961-09-14,Tlaco
+a0171,Mala,Tordol,Rolindol,1971-12-10,Losabi
+a0172,Maan,Sarzupe,Llobra,1975-03-25,Villa Tlaren
+a0173,Nili,Cave,Cesdota,1976-08-28,Valle de Xobi
+a0174,Nafeli,Leschu,Rredez,1992-10-11,Tunxoco
+a0175,Lusa,Tordol,Chullomen,1988-07-24,Tunxoco
+a0176,Satela Soga,Cave,Llobra,1962-10-08,Puerto Xoris
+a0177,Lusa,Mondol,Zurre,1956-09-25,Villa Tlaren
+a0178,Saxi Liceju,Chullomen,Llobra,1965-02-03,Valle de Xobi
+a0179,Saxi,Chullomen,Llobra,1999-04-19,Puerto Xoris
+a0180,Rima,Chullomen,Llobra,1990-05-16,Valle de Quelotla
+a0181,Satela,Cesvetor,Cesllo,1985-10-13,Puerto Xoris
+a0182,Rilipa,Tordol,Chullomen,1968-10-12,Tlaco
+a0183,Soga,Dolpelin,Chullomen,1987-06-07,Nuris
+a0184,Soga,Llobra,Tortorga,1954-05-27,Mabi
+a0185,Lusa,Tordol,Lulobra,1986-04-30,Villa Tlaren
+a0186,Saxi,Llobra,Tordol,1963-06-05,Losabi
+a0187,Lusa Nafeli,Velin,Chullomen,1952-04-01,Tungopal
+a0188,Satela,Brave,Toedol,1981-10-09,Valle de Xobi
+a0189,Briluni,Tortorga,Rredez,1957-05-31,Nuris
+a0190,Lusa,Vein,Mondol,1956-03-07,Valle de Quelotla
+a0191,Cema Soa,Veriamen,Llobra,1951-06-15,Tegosa
+a0192,Lusa,Ranran,Cve,1965-08-18,Puerto Xoris
+a0193,Lusa,Cesllo,Chullomen,1986-02-01,Mabi
+a0194,Maan,Llobra,Velin,1964-05-02,Real de Cotla
+a0195,Soga Lusa,Gardolgar,Ranria,1967-12-24,Tunxoco
+a0196,Xibe Lusa,Leschu,Chullomen,1985-03-31,Mabi
+a0197,Lusa,Cave,Chullomen,1963-01-10,Tegosa
+a0198,Lusa,Tordol,Llobra,1994-01-13,Nuris
+a0199,Mala,Mondol,Rredez,1985-03-17,Valo
+a0200,Marga Rilipa,Cesmosdez,Chtllomen,1993-04-16,Valo
+a0201,Satela,Chullomen,Cesmosdez,1950-05-29,Tungopal
+a0202,Saxi,Dogado,Cadolca,1997-07-21,Nuris
+a0203,Rilipa,Gardolgar,Chullomen,1970-06-15,Tunxoco
+a0204,Lusa,Chullomen,Rredez,1961-08-08,Nuris
+a0205,Saxi Nili,Dolpelin,Mondol,1968-05-16,Losabi
+a0206,Toanbe,Vepeca,Rredez,1973-09-23,Real de Cotla
+a0207,Lusa,Llobra,Chullomen,1978-03-09,Tungopal
+a0208,Nili,Tordol,Rrdeez,1974-10-12,Puerto Xoris
+a0209,Satela Lusa,Ranria,Dogado,1986-02-16,Tlaco
+a0210,Lusa,Dogado,Tortorga,1968-03-21,Villa Tlaren
+a0211,Cema,Ranria,Llobja,1961-06-07,Tunxoco
+a0212,Vemarce,Cave,Cave,1995-10-17,Tunxoco
+a0213,Lusa,Cesmosdez,Ranria,1985-08-12,Nuris
+a0214,Rilipa Marga,Llobra,Rredez,1990-04-09,Tunxoco
+a0215,Soga Briluni,Llorba,Chullomen,1990-06-04,Mabi
+a0216,Rima,Dogado,Sarzupe,1960-12-31,Tegosa
+a0217,Ria,Veriamen,Vepeca,1970-07-24,Nuris
+a0218,Satela,Sarsar,Tordol,1985-06-21,Tunxoco
+a0219,Toanbe,Ranria,Cesllo,1976-11-16,Losabi
+a0220,Nili,Tordol,Tortorga,1978-07-18,Villa Tlaren
+a0221,Lucebri,Zurre,Sarsar,1979-05-03,Tunxoco
+a0222,Soga,Tordol,Chullomen,1958-06-30,Tegosa
+a0223,Juceve,Chullomen,Llobra,1951-12-17,Tunxoco
+a0224,Rilipa,Cave,Dogado,1987-03-02,Mabi
+a0225,Liceju,Cadolca,Cadolca,1951-01-12,Real de Queva
+a0226,Saxi,Veriamen,Lloga,1978-06-16,Puerto Xoris
+a0227,Feante,Vpeca,Chullomen,1991-08-10,Real de Queva
+a0228,Satela,Llope,Belva,1990-05-25,Villa Tlaren
+a0229,Soga,Tortorga,Pedolmen,1995-02-27,Tungopal
+a0230,Saxi,Llobra,Chullomen,1956-02-11,Valle de Quelotla
+a0231,Vemarce,Cadolca,Cape,1955-06-06,Tungopal
+a0232,Viis,Vepeca,Llobra,1969-12-05,Nuris
+a0233,Toanbe,Zuriaque,Monmon,1976-06-24,Puerto Xoris
+a0234,Saela,Pedolmen,Gardolgar,1988-08-05,Tunxoco
+a0235,Cema,Lloque,Chullomen,1992-06-30,Tegosa
+a0236,Rilipa,Llope,Llobra,1979-08-21,Tunxoco
+a0237,Cema Nafeli,Llobra,Rredez,1968-08-02,Mabi
+a0238,Cema,Llobra,Llobra,1993-07-02,Villa Tlaren
+a0239,Cema,Llobra,Llobra,1951-11-14,Tegosa
+a0240,Lusa,Tordol,Gardolgar,1960-09-16,Villa Tlaren
+a0241,Briluni,Llobra,Tordol,1964-09-12,Losabi
+a0242,Vesa Lusa,Garca,Chullomen,1973-04-24,Valo
+a0243,Saxi Satela,Tortorga,Chullomen,1965-07-21,Tunxoco
+a0244,Toel,Sarzupe,Lincesbel,1992-07-10,Tegosa
+a0245,Satela,Dogado,Cadolca,1998-10-05,Nuris
+a0246,Lusa Saxi,Chullomen,Cesmosdez,1986-03-13,Risrisbi
+a0247,Juceve,Gardolgar,Cesvetor,1999-06-15,Valo
+a0248,Feante,Tortorga,Cesmosdez,1963-03-10,Valle de Xobi
+a0249,Vemarce,Chullomen,Rredez,1997-09-09,Tungopal
+a0250,Lusa,Llope,Tortorga,1993-05-09,Puerto Xoris
+a0251,Vemarce,Llobra,Chullomen,1965-10-02,Tunxoco
+a0252,Satela,Cadolca,Chullomen,1956-01-11,Losabi
+a0253,Rima,Chullomen,Rolindol,1956-10-15,Puerto Xoris
+a0254,Lusa,Gardolgar,Dogado,1977-12-19,Valo
+a0255,Lusa,Mondol,Cesdota,1995-08-13,Real de Cotla
+a0256,Satela,Llobra,Chullomen,1961-03-09,Tunxoco
+a0257,Satela,Mondol,Ceslalo,1951-07-29,Nuris
+a0258,Satela,Chullomen,Tordol,1989-05-15,Valle de Quelotla
+a0259,Nili Lusa,Llobra,Cajve,1998-06-22,Tlaco
+a0260,Vemarce,Tordol,Tordol,1982-10-10,Tunxoco
+a0261,Satela,Llobra,Llobra,2002-01-10,Real de Queva
+a0262,Lusa,Rredez,Gardolgar,1968-07-07,Tegosa
+a0263,Chma,Chullomen,Ranria,1952-02-23,Tlaco
+a0264,Satela Vemarce,Chullomen,Tordol,1967-07-28,Villa Tlaren
+a0265,Rima,Lloque,Chullomen,1994-01-29,Villa Tlaren
+a0266,Lusa Satela,Chullomen,Chullomen,1968-05-25,Real de Queva
+a0267,Nili,Chullomen,Cave,1984-09-06,Valle de Quelotla
+a0268,Mala,Lloga,Rredez,1977-04-21,Puerto Xoris
+a0269,Nili,Rredez,Velin,1999-10-27,Villa Tlaren
+a0270,Riveli,Cesvetor,Chullomen,1978-03-02,Tunxoco
+a0271,Nafeli Satela,Tordol,Leschu,1997-07-03,Tunxoco
+a0272,Lusa Toanbe,Rredez,Llobra,1991-12-16,San Tuntla
+a0273,Lusa,Vazu,Cesmosdez,1960-10-13,Valle de Xobi
+a0274,Satela,Cesvetor,Llobra,1969-05-10,Mabi
+a0275,Saxi,Llobra,Chullomen,1951-03-10,Valo
+a0276,Lusa,Tortorga,Dogado,1956-09-27,Tunxoco
+a0277,Soga Satela,Cave,Velin,1981-04-03,Tunxoco
+a0278,Toel,Tortorga,Chullomen,1988-09-02,Valle de Quelotla
+a0279,Saxi,Rredez,Llobra,1985-04-03,Real de Cotla
+a0280,Lusa,Leschu,Tordol,1973-04-27,Villa Tlaren
+a0281,Cema,Llobra,Chullomen,1993-12-17,Mabi
+a0282,Rilipa,Rredez,Gardolgar,1991-04-26,Nuris
+a0283,Lsa,Cesvetor,Cesmosdez,1958-11-23,Villa Tlaren
+a0284,Saxi,Tordol,Chullomen,1974-08-02,Villa Tlaren
+a0285,Saxi Lusa,Chullomen,Galin,1986-10-02,Tungopal
+a0286,Toanbe,Tordol,Cave,1973-02-14,Villa Tlaren
+a0287,Lusa Soga,Chullomen,Chullomen,1953-03-25,Villa Tlaren
+a0288,Saxi,Sarzupe,Zurre,1979-04-28,Tunxoco
+a0289,Lusa,Llobra,Llobra,1967-05-23,Risrisbi
+a0290,Satela,Ranria,Chullomen,1959-08-15,Tunxoco
+a0291,Nili,Ranria,Chullomen,1963-11-30,Tlaco
+a0292,Lusa Toanbe,Brave,Dolpelin,1964-11-16,Tegosa
+a0293,Satoan,Chullomen,Pedolmen,1994-10-25,Valle de Xobi
+a0294,Liceju,Sarzupe,Vazu,1962-10-11,Puerto Xoris
+a0295,Rima,Tordol,Llobra,1987-10-30,Tunxoco
+a0296,Satela Feante,Chullomen,Rredez,1960-12-27,Nuris
+a0297,Toxi,Dogado,Veriamen,1952-02-10,Real de Cotla
+a0298,Lusa,Rredez,Llobra,1990-09-14,Nuris
+a0299,Feante Lusa,Rredez,Llobra,1990-11-12,Tungopal
+a0300,Mala,Monmon,Leschu,1976-12-04,Valle de Xobi
+a0301,Toanbe,Cadolca,Chullomen,1950-05-11,Losabi
+a0302,Saetla Elbe,Chullomen,Chullomen,1995-10-17,Villa Tlaren
+a0303,Satela,Cesmosdez,Chullomen,1983-05-04,Tegosa
+a0304,Soga,Chullomen,Chullomen,1977-04-16,Valo
+a0305,Soga,Brave,Chullomen,1950-07-31,Valle de Xobi
+a0306,Lsua,Chullomen,Tortorga,1961-08-10,Villa Tlaren
+a0307,Satela,Cadolca,Veriamen,1994-09-11,Tunxoco
+a0308,Vesa,Pedolmen,Velin,1950-03-01,Puerto Xoris
+a0309,Cema,Vepeca,Llobra,1970-12-13,Nuris
+a0310,Lusa,Chullomen,Chullomen,1965-06-17,Tunxoco
+a0311,Lusa,Tordol,Tordol,1956-02-29,Tungopal
+a0312,Lusa,Chullomen,Chullomen,1970-02-15,Puerto Xoris
+a0313,Maan,Llobra,Cesdota,1969-07-30,Valle de Quelotla
+a0314,Gace,Lincesbel,Llobra,1998-08-14,Risrisbi
+a0315,Satela,Llobra,Zurre,1952-09-02,Mabi
+a0316,Saxi Toanbe,Llobra,Sarzupe,1982-10-15,Real de Queva
+a0317,Viis,Llobra,Mondol,1988-12-02,Mabi
+a0318,Mala,Gardolgar,Chullomen,1990-08-28,Tegosa
+a0319,Lusa,Ranria,Cesmosdez,1974-12-02,Valle de Quelotla
+a0320,Nafeli,Mondol,Pedolmen,1992-05-26,Risrisbi
+a0321,Rilipa,Tordol,Pedolmen,1972-03-13,Losabi
+a0322,Rilipa,Zurre,Lloga,1994-12-27,Tungopal
+a0323,Gace Satela,Velin,Cae,1952-08-19,Mabi
+a0324,Lusa,Tortorga,Mosvarre,1976-08-03,Tegosa
+a0325,Soga,Chullomen,Monmon,1956-02-07,Tunxoco
+a0326,Feante,Zurre,Llobra,2001-11-20,Real de Queva
+a0327,Rilipa,Chullomen,Pedolmen,1995-02-13,Tunxoco
+a0328,Lusa,Tordol,Ranran,1969-03-13,Tlaco
+a0329,Lusa,Vepeca,Tordol,1995-10-13,Nuris
+a0330,Satela,Llobra,Bradoro,1981-06-15,Tegosa
+a0331,Satela,Lloga,Rredez,1991-10-28,Tunxoco
+a0332,Gace,Llobra,Chullomen,1954-04-12,Real de Cotla
+a0333,Soga,Llobra,Vepeca,1957-08-18,Nuris
+a0334,Toel,Chullomen,Pedolmen,1984-11-20,Villa Tlaren
+a0335,Satela,Dogado,Gardolgar,1999-01-08,Puerto Xoris
+a0336,Lusa,Ranran,Gardolgar,1967-07-15,Tegosa
+a0337,Lusa,Rolindol,Cesmosdez,1967-01-01,San Tuntla
+a0338,Soga,Chullomen,Chullomen,1997-03-13,Tunxoco
+a0339,Satoan,Cave,Chullomen,1954-06-22,Villa Tlaren
+a0340,Lusa,Chullomen,Rredez,1961-02-10,Losabi
+a0341,Cema,Zurre,Tordol,1987-10-01,Puerto Xoris
+a0342,Rilipa,Zurre,Tordol,1972-03-31,Losabi
+a0343,Juceve,Sarzupe,Llobra,1957-08-05,Mabi
+a0344,Saxi,Mpsvarre,Llobra,1971-03-19,Risrisbi
+a0345,Satela,Chullomen,Velin,1990-09-15,Risrisbi
+a0346,Vemarce,Chullomen,Chullomen,1962-04-01,Tunxoco
+a0347,Briluni,Dolpelin,Mondol,1963-12-28,Losabi
+a0348,Satoan Staela,Pdedolmen,Cesllo,1953-05-26,Valle de Quelotla
+a0349,Vesa,Vazu,Cesmosdez,1965-05-12,Valle de Xobi
+a0350,Riveli,Cave,Cesvetor,1982-04-25,Risrisbi
+a0351,Lusa,Pedolmen,Velin,1955-05-22,Puerto Xoris
+a0352,Nili Soga,Querangar,Chullomen,1961-05-17,Tegosa
+a0353,Lusa,Rolindol,Cave,1975-12-02,San Tuntla
+a0354,Satela,Chullomen,Cave,1984-07-14,Losabi
+a0355,Cema Lusa,Tortorga,Chullomen,1997-09-02,Nuris
+a0356,Saxi,Chullomen,Rredez,2000-10-13,Tungopal
+a0357,Cema Briluni,Mosvarre,Llobra,1995-07-09,Risrisbi
+a0358,Satela Saxi,Bradoro,Llobra,1990-03-10,Tunxoco
+a0359,Nili Cema,Rredez,Sarsar,1999-01-08,Valle de Xobi
+a0360,Satela,Cave,Chullomen,1979-09-03,Nuris
+a0361,Toanbe,Chullomen,Llobra,1962-11-13,Tlaco
+a0362,Saxi Satela,Sarzupe,Cesvetor,1966-11-12,Risrisbi
+a0363,Soga,Lloga,Mosvarre,1961-02-04,Valle de Xobi
+a0364,Saxi,Lloga,Tordol,1962-08-02,Tegosa
+a0365,Saxi Lusa,Llobra,Cesmosdez,1959-12-06,Losabi
+a0366,Satoan,Pedolmen,Cave,1972-04-25,Tunxoco
+a0367,Lusa,Mondol,Lincesbel,1983-03-06,Real de Queva
+a0368,Lusa,Rredez,Chullomen,1983-11-29,Tunxoco
+a0369,Cema,Chullomen,Tordol,1992-07-07,Real de Cotla
+a0370,Saxi,Tordol,Cesvetor,1952-04-24,Puerto Xoris
+a0371,Saxi,Tordol,Ranria,1990-06-05,Tunxoco
+a0372,Liecju,Tortorga,Rrede,1961-09-28,Tlaco
+a0373,Nafeli,Dogado,Dolpelin,1995-05-28,Tlaco
+a0374,Marga,Chullomein,Chullomen,1969-07-01,Risrisbi
+a0375,Rilipa,Dogado,Chullomen,1953-12-04,Tlaco
+a0376,Rilipa,Mondol,Velin,1957-04-23,Tlaco
+a0377,Feante,Tortorga,Dogado,1981-04-22,Tunxoco
+a0378,Liceju Late,Garca,Vepeca,1976-03-11,Valle de Xobi
+a0379,Soga,Chullomen,Cave,1973-08-25,Real de Cotla
+a0380,Satela,Chullomen,Chullomen,1970-03-24,Valle de Quelotla
+a0381,Liceju,Sarzupe,Cave,1980-10-19,Villa Tlaren
+a0382,Satela,Monmon,Ranria,1972-02-02,Valle de Xobi
+a0383,Lusa,Cesdota,Cadolca,1996-08-04,Mabi
+a0384,Lusa Toanbe,Cesmosdez,Tortorga,1997-10-02,Tegosa
+a0385,Lusa,Pedolme,Cesdota,1979-04-02,Villa Tlaren
+a0386,Soga,Tortorga,Llope,1977-09-17,Puerto Xoris
+a0387,Rima Satela,Sarzupe,Chullomen,1953-10-02,Nuris
+a0388,Satela Marga,Chullomen,Leschu,1955-02-28,Tegosa
+a0389,Lusa,Chullomen,Rredez,1995-04-23,Tlaco
+a0390,Lusa,Dogado,Chullomen,1976-02-12,Tlaco
+a0391,Riveli Lusa,Lincesbel,Chullomen,2000-11-11,Tunxoco
+a0392,Satela,Bradoro,Tordol,1993-02-05,Tunxoco
+a0393,Toel,Tortorga,Chullomen,1967-07-24,Real de Cotla
+a0394,Satoan Cema,Mondol,Rredez,1986-10-04,Villa Tlaren
+a0395,Liceju,Velin,Mondol,1960-07-29,Valle de Quelotla
+a0396,Nafeli,Chullomen,Llobra,1982-03-28,Tunxoco
+a0397,Toanbe Satela,Dolpelin,Rredez,1967-02-05,Tunxoco
+a0398,Lusa Satela,Cadolca,Llobra,1973-11-29,Tunxoco
+a0399,Rilipa,Vazu,Dogado,1978-10-26,Tungopal
+a0400,Satela,Dolpelin,Cesmosdez,1955-07-28,Real de Cotla
+a0401,Riveli,Rredez,Llobra,1976-09-22,Tunxoco
+a0402,Gace,Tortorga,Chullomen,1975-03-05,Tungopal
+a0403,Mala,Tortorga,Mosvarre,1981-04-26,Valo
+a0404,Lusa,Chullomen,Chullomen,1997-10-09,Nuris
+a0405,Lusa,Cave,Dogado,1987-07-21,Mabi
+a0406,Feante,Chullomen,Cesdota,1967-10-07,Valo
+a0407,Saxi,Pedolmen,Chullomen,1964-10-21,Real de Cotla
+a0408,Rima,Llobra,Cesvetor,1988-04-17,Tegosa
+a0409,Feante,Chullomen,Chullomen,1982-06-08,Nuris
+a0410,Lusa,Ranria,Galin,1952-03-18,Tunxoco
+a0411,Nili Saxi,Llobra,Zurre,1953-08-01,Real de Queva
+a0412,Toel,Tortorga,Chullomen,1994-08-16,Valle de Quelotla
+a0413,Satela,Velin,Cave,1971-06-07,Tlaco
+a0414,Lusa,Vepeca,Chullomen,1961-03-02,San Tuntla
+a0415,Satoan,Vazu,Monmon,1960-07-25,Tunxoco
+a0416,Feante,Vepeca,Chullomen,1988-11-25,Valo
+a0417,Lasa Saxi,Chzullomen,Chullomen,1988-05-11,Tlaco
+a0418,Satela,Dogado,Sarzupe,1968-03-14,Tegosa
+a0419,Lusa,Gardolgar,Lloba,1960-05-22,Valle de Quelotla
+a0420,Marga Rilipa,Velin,Tordol,1972-04-04,Tunxoco
+a0421,Lusa,Chullomen,Velin,1969-07-28,Tegosa
+a0422,Mala,Llobra,Chullomen,1966-08-03,San Tuntla
+a0423,Satela Saxi,Leschu,Pedolmen,1997-01-05,Tunxoco
+a0424,Xibe Saxi,Chullomen,Lloga,1986-04-18,Tunxoco
+a0425,Rima,Leschu,Llobra,1998-01-15,Real de Cotla
+a0426,Toxi,Cave,Vepeca,1980-04-22,Tunxoco
+a0427,Rima,Rredez,Veriamen,1964-10-28,Valle de Quelotla
+a0428,Lusa,Cadolca,Galin,1976-07-04,Tlaco
+a0429,Lusa,Bradoro,Caodlca,1994-02-20,Nuris
+a0430,Feante,Velin,Lloga,1993-06-28,Puerto Xoris
+a0431,Rima,Llobra,Llobra,1967-01-28,Losabi
+a0432,Nili Saxi,Lincesbel,Rredez,1969-03-24,Tlaco
+a0433,Toel,Zurre,Chullomen,1975-08-03,Tunxoco
+a0434,Mala,Chullomen,Chullomen,1973-10-10,Nuris
+a0435,Rima Vemarce,Chullomen,Brave,1951-12-28,Tunxoco
+a0436,Malsa,Chullomen,Leschu,1978-09-04,Risrisbi
+a0437,Lusa,Lloga,Chullomen,1964-06-09,Valle de Quelotla
+a0438,Lusa,Tordol,Tordol,1976-04-30,Nuris
+a0439,Soga,Sarzupe,Llobra,1981-08-19,Tegosa
+a0440,Nili,Ranria,Sarzupe,1961-10-07,Valo
+a0441,Toanbe,Chullomen,Lincesbel,2003-02-04,Mabi
+a0442,Marga Saxi,Tordol,Llobra,1978-06-10,Villa Tlaren
+a0443,Vemarce Lusa,Cesllo,Vazu,1973-02-23,Tunxoco
+a0444,Nili,Tortorga,Chullomen,1955-01-28,Villa Tlaren
+a0445,Cema,Lloga,Chullomen,1955-05-31,Tungopal
+a0446,Xibe,Gardolgar,Rolindol,1981-05-05,Mabi
+a0447,Marga,Llobra,Chullomen,1960-07-11,Losabi
+a0448,Lusa,Velin,Ranran,1980-05-08,Tlaco
+a0449,Vemarce,Sarzupe,Llobra,1996-09-16,Real de Queva
+a0450,Briluni,Leschu,Rredez,1996-09-01,Real de Cotla
+a0451,Lusa,Chullomen,Lincesbel,1995-04-20,Mabi
+a0452,Soga,Ranria,Llobra,1978-08-23,San Tuntla
+a0453,Mala,Llobra,Querangar,1977-02-09,Tegosa
+a0454,Viis,Chullomen,Rredez,1958-05-11,Losabi
+a0455,Marga,Cesllo,Chullomen,1968-06-29,Valle de Quelotla
+a0456,Nili,Llobra,Tordol,1984-11-01,Tunxoco
+a0457,Soga,Tortorga,Tordol,1965-06-04,Mabi
+a0458,Saxi,Challomen,Dogado,1969-11-09,Villa Tlaren
+a0459,Lusa,Tortorga,Chullomen,1989-11-21,Villa Tlaren
+a0460,Satela,Sarzupe,Cesvetor,1952-04-24,Mabi
+a0461,Briluni Marga,Leschu,Veriamen,1966-05-24,Villa Tlaren
+a0462,Lusa,Lincesbel,Cadolca,1982-09-14,Real de Queva
+a0463,Cema,Cesdota,Ranria,1967-07-27,Real de Queva
+a0464,Saxi,Tordol,Rredez,1991-02-05,Risrisbi
+a0465,Rima,Cave,Chullomen,1955-06-05,Losabi
+a0466,Vemarce,Rredez,Tordol,1954-12-17,Risrisbi
+a0467,Vesa,Chullomen,Monmon,1964-05-30,Mabi
+a0468,Lusa,Chullomen,Llobra,1969-01-22,Valle de Xobi
+a0469,Lusa Feante,Lloque,Chullomen,1994-01-29,Villa Tlaren
+a0470,Late,Mondol,Vazu,1969-03-27,Mabi
+a0471,Toel,Tordol,Sarsar,1968-06-16,Tunxoco
+a0472,Vemarce,Llobra,Chullomen,1965-12-17,San Tuntla
+a0473,Lusa,Zuriaque,Monmon,1976-06-24,Puerto Xoris
+a0474,Lusa,Chullomen,Cave,1994-09-10,Tegosa
+a0475,Toxi Lusa,Rredez,Mondol,1953-03-26,Valo
+a0476,Rima,Llobra,Tordol,1965-05-20,Villa Tlaren
+a0477,Soga,Tortorga,Cave,1984-04-18,Nuris
+a0478,Satela,Lincesbel,Rredez,1970-12-11,Tlaco
+a0479,Lusa,Tortorga,Velin,1985-01-17,Real de Cotla
+a0480,Riveli,Monmon,Ranria,1970-05-03,Tlaco
+a0481,Satoan Toanbe,Zurre,Tordol,1964-01-17,Real de Queva
+a0482,Saxi,Llobra,Tordol,1992-03-24,Valle de Quelotla
+a0483,Lusa,Lloque,Chullomen,1963-08-12,Valle de Quelotla
+a0484,Satela,Llobra,Rredez,1998-02-25,Risrisbi
+a0485,Lusa Nili,Chullomen,Rredez,1959-05-05,Tunxoco
+a0486,Late,Pedolmen,Llobra,1991-01-01,Tungopal
+a0487,Lusa,Gardolgar,Chullomen,1996-04-14,Real de Cotla
+a0488,Rilipa,Rredez,Leschu,1950-09-02,Valle de Xobi
+a0489,Soga Rilipa,Ranria,Chullomen,1999-01-05,Valo
+a0490,Gace,Llope,Chullomen,1988-09-16,Valle de Xobi
+a0491,Cema Satela,Llobra,Llobra,1952-01-29,Nuris
+a0492,Briluni Saxi,Chullomen,Redez,1993-08-01,Tungopal
+a0493,Lusa,Chullomen,Rredez,1957-12-17,Tlaco
+a0494,Cema,Llope,Chullomen,1962-09-02,Losabi
+a0495,Lusa,Chullomen,Cave,1978-08-28,Nuris
+a0496,Licebri Feante,Llobra,Rredez,1976-05-15,Villa Tlaren
+a0497,Gace Rilipa,Llobra,Llobra,1967-09-28,Puerto Xoris
+a0498,Lusa Toma,Lloga,Dogado,1986-02-18,San Tuntla
+a0499,Cema,Cesvetor,Llobra,1970-01-11,Tlaco
+a0500,Lusa,Cesdota,Gardolgar,1983-12-19,Valle de Xobi
+a0501,Soa,Rredez,Leschu,1959-01-11,Valle de Xobi
+a0502,Briluni Soga,Rredez,Lincesbel,1976-10-08,San Tuntla
+a0503,Marga,Sarzupe,Chullomen,1983-03-03,Puerto Xoris
+a0504,Nafeli Lusa,Llobra,Llobra,1964-09-19,Puerto Xoris
+a0505,Sdan,Chullomen,Cesmosdez,1986-10-12,Risrisbi
+a0506,Mala Satela,Monmon,Cave,1981-10-14,Tunxoco
+a0507,Lusa Mala,Dogado,Tortorga,1980-12-17,Tungopal
+a0508,Saxi,Dolpelin,Veriamen,1990-10-19,Tegosa
+a0509,Lusa,Dogado,Querangar,1975-07-06,Tlaco
+a0510,Satela,Rredez,Chullomen,1993-02-27,Villa Tlaren
+a0511,Lusa Liceju,Tordol,Chullomen,1958-08-21,Losabi
+a0512,Dapa,Llobra,Dolpelin,1994-12-12,Tegosa
+a0513,Satela,Llobra,Sarzupe,1977-07-19,Villa Tlaren
+a0514,Viis Satoan,Chullomen,Cesvetor,2000-02-28,Mabi
+a0515,Nili,Velin,Dogado,1975-10-11,Tungopal
+a0516,Viis,Dogado,Lloga,1986-01-17,Valle de Xobi
+a0517,Nili,Llobra,Chullomen,1973-01-12,Puerto Xoris
+a0518,Cema,Dogado,Sarzupe,1980-05-26,Villa Tlaren
+a0519,Lusa,Dogado,Chullomen,1974-11-04,Mabi
+a0520,Soga,Cesdota,Rredez,1986-04-12,Tungopal
+a0521,Lusa,Tordol,Tortorga,1970-10-28,Valle de Quelotla
+a0522,Toanbe Lusa,Cesllo,Cave,1952-10-13,Mabi
+a0523,Viis,Chullomen,Cesvetor,1966-10-30,Villa Tlaren
+a0524,Late,Lloga,Tortorga,1961-06-07,Puerto Xoris
+a0525,Lusa,Bradoro,Chullomen,1950-04-26,Mabi
+a0526,Lusa,Dogado,Velin,1968-03-21,Tungopal
+a0527,Rilipa,Chullomen,Leschu,1970-04-21,Risrisbi
+a0528,Feante,Sarsar,Rredez,1975-09-30,Valle de Quelotla
+a0529,Satela,Lloga,Tordol,1964-12-23,Tegosa
+a0530,Feante,Cesdota,Lincesbel,1986-06-22,Mabi
+a0531,Saxi,Tortorga,Rolindol,1953-03-04,Villa Tlaren
+a0532,Lusa,Chullomen,Sarzupe,1965-06-09,Villa Tlaren
+a0533,Toma Lusa,Cesdota,Chullome,1970-01-29,Tunxoco
+a0534,Mala,Ranria,Dogado,1989-08-15,Tlaco
+a0535,Soga,Chullomen,Sarsar,1994-06-23,Tunxoco
+a0536,Lusa,Velin,Llobra,1950-02-22,Villa Tlaren
+a0537,Saxi,Cesmosdez,Chullomen,1959-07-11,Puerto Xoris
+a0538,Saxi Lusa,Cesvetor,Sarzupe,1996-02-04,Mabi
+a0539,Saxi,Chullomen,Tortorga,1997-12-09,Tunxoco
+a0540,Satela,Cadolca,Cave,1961-09-20,Tungopal
+a0541,Rilipa,Llobra,Cave,1959-07-04,Tlaco
+a0542,Mala,Rredez,Chullomen,1986-04-16,Valle de Xobi
+a0543,Marga,Cesvetor,Zurre,1971-08-30,Real de Queva
+a0544,Lusa,Rredez,Mondol,1956-08-19,Valo
+a0545,Nili,Tortorga,Chullomen,1971-12-18,Nuris
+a0546,Nili,Chullomen,Cpve,1988-08-18,Losabi
+a0547,Briluni,Veriamen,Veeca,1965-10-26,Nuris
+a0548,Saxi,Monmon,Cave,1986-06-30,Tunxoco
+a0549,Rilipa Satela,Llobra,Tordol,1957-07-09,Valo
+a0550,Lusa,Cave,Chullomen,1980-08-10,Nuris
+a0551,Satela Toanbe,Chullomen,Chulomen,1968-11-27,Puerto Xoris
+a0552,Liceju,Chullomen,Chullomen,1999-02-28,Tungopal
+a0553,Lusa,Tordol,Cave,1966-04-04,Villa Tlaren
+a0554,Sxai,Chullomen,Chullomen,1975-08-14,Villa Tlaren
+a0555,Nili,Chullomen,Chullomen,1976-01-28,Valle de Quelotla
+a0556,Feante,Veriamen,Leschu,1966-10-24,Tunxoco
+a0557,Soga,Sarzupe,Cesmosdez,1985-05-09,Puerto Xoris
+a0558,Gace,Querangar,Chullomen,1958-10-02,Villa Tlaren
+a0559,Vemarce,Rredez,Lloga,1956-01-27,Tegosa
+a0560,Saan Nafeli,Chullomen,Sarzupe,1972-02-04,Valle de Xobi
+a0561,Nafeli,Llobra,Tortorga,1992-11-23,Tunxoco
+a0562,Soga,Chullomen,Llobra,1961-04-20,Real de Cotla
+a0563,Saxi Lusa,Chullomen,Mondol,1985-11-10,Losabi
+a0564,Nafeli,Rolinaol,Llobra,1995-01-20,Villa Tlaren
+a0565,Sateja,Chullomen,Llobra,1989-05-07,Valle de Quelotla
+a0566,Lusa Vesa,Cave,Tordoil,1998-12-12,Tunxoco
+a0567,Lusa,Dogado,Dolpelin,1995-08-10,Nuris
+a0568,Mala,Chullomen,Cesvetor,1998-06-26,Mabi
+a0569,Lusa,Cesmosdez,Chullomen,1984-11-20,Villa Tlaren
+a0570,Soga Lusa,Tordol,Chullomen,1977-08-14,Mabi
+a0571,Lusa,Leschu,Cesllo,1980-04-03,Real de Cotla
+a0572,Mala,Gardolgar,Tordol,1998-10-18,Tunxoco
+a0573,Lusa Nili,Rredez,Mosvarre,1951-05-03,Valle de Quelotla
+a0574,Satela,Chullomen,Chullomen,1966-01-03,Tunxoco
+a0575,Satela,Tordol,Zurre,1968-10-07,Real de Queva
+a0576,Toxi,Tordol,Llobra,1986-12-09,Tlaco
+a0577,Lusa,Chullomen,Sarsar,2002-12-16,Tunxoco
+a0578,Soga,Velin,Tordol,1983-08-29,Real de Queva
+a0579,Gace,Llobra,Chullomen,1955-12-16,Tunxoco
+a0580,Gace,Garca,Pedolmen,1976-12-15,Mabi
+a0581,Marga,Pedolmen,Dogado,1985-04-09,Tunxoco
+a0582,Saxi Feante,Llobra,Llobra,1979-12-21,Tegosa
+a0583,Lusa Viis,Chullomen,Dogado,1954-10-09,Losabi
+a0584,Toxi,Pedolmen,Cesdota,1978-08-03,Villa Tlaren
+a0585,Lusa,Llope,Chulfomen,1998-09-18,Villa Tlaren
+a0586,Vemartce,Llobra,Mondol,1968-06-05,Puerto Xoris
+a0587,Nafeli,Monmon,Llobra,1990-06-15,Villa Tlaren
+a0588,Liceju,Rredez,Llobra,1999-05-13,Real de Queva
+a0589,Lusa,Chullomen,Chullomen,1997-10-08,Tunxoco
+a0590,Lusa,Leschu,Cuhllomen,1957-11-06,Tunxoco
+a0591,Rilipa,Tortorga,Tordol,1969-09-09,Puerto Xoris
+a0592,Toanbe,Tordol,Llobra,1978-03-29,Puerto Xoris
+a0593,Lusa,Chullomen,Llobra,1965-01-30,Puerto Xoris
+a0594,Saxi,Gardolgar,Llobra,1966-01-19,Tunxoco
+a0595,Gace,Tordol,Chullomen,1980-01-12,Puerto Xoris
+a0596,Rilipa,Chullomen,Zurre,1992-03-13,Risrisbi
+a0597,Dapa,Chullomen,Chullomen,2001-10-03,Tungopal
+a0598,Gace Lusa,Dogado,Cesvetor,1982-07-18,Tunxoco
+a0599,Satoan,Cesvetor,Mondol,1996-10-30,Real de Cotla
+a0600,Lusa,Gardolgar,Raoria,1969-08-09,Tunxoco
+a0601,Rilipa Lusa,Chullomen,Cesdota,1998-11-01,Real de Queva
+a0602,Soga Satela,Chullomen,Vepeca,1976-08-18,Real de Queva
+a0603,Rilipa,Rredez,Lloque,1975-07-19,Risrisbi
+a0604,Nafeli,Chullomen,Cave,1978-07-23,Valo
+a0605,Toma,Dogado,Dogado,1971-08-09,Mabi
+a0606,Toanbe,Rredez,Cave,1958-04-03,Mabi
+a0607,Saan Lusa,Llobra,Rredez,1981-05-21,Tunxoco
+a0608,Gace,Tordol,Chullomen,1971-12-04,Villa Tlaren
+a0609,Saxi,Velin,Tordol,1992-03-15,Villa Tlaren
+a0610,Lusa,Llobra,Tordol,1958-01-19,Villa Tlaren
+a0611,Lusa,Llobra,Tortorga,1980-03-30,Villa Tlaren
+a0612,Saxi,Chullomen,Leschu,1956-02-09,Tunxoco
+a0613,Satela,Rredez,Tordol,1961-01-03,Risrisbi
+a0614,Soga,Sarzupe,Pedolmen,1963-04-04,Valle de Quelotla
+a0615,Satela,Sarzupe,Ranria,1950-08-28,Valo
+a0616,Satela Lusa,Rredez,Tortorga,1965-02-21,Nuris
+a0617,Cema,Tortorga,Tortorga,2001-08-03,Real de Queva
+a0618,Lusa,Zurre,Llobra,1961-09-17,Nuris
+a0619,Toxi,Llobra,Dogado,1967-03-15,Villa Tlaren
+a0620,Vemarce Satela,Leschu,Cave,1994-05-30,Villa Tlaren
+a0621,Viis,Rredez,Lloque,1980-03-16,Villa Tlaren
+a0622,Nili,Lloga,Rredez,1991-10-28,Tunxoco
+a0623,Lusa,Llope,Cave,1987-06-05,Tegosa
+a0624,Lusa Saxi,Tordol,Cvae,1999-10-16,Puerto Xoris
+a0625,Saxi,Tortorga,Tortorga,1953-01-07,Tunxoco
+a0626,Lusa Satoan,Rolindol,Tortorga,1959-02-28,Valle de Quelotla
+a0627,Lusa,Llobra,Sarzupe,1983-10-04,Villa Tlaren
+a0628,Satela,Chullomen,Llobra,1961-11-27,Mabi
+a0629,Lusa Briluni,Monmon,Gardolgar,1975-05-20,Losabi
+a0630,Feante,Chullomen,Rredez,1972-09-22,Tunxoco
+a0631,Briluni,Sarzupe,Chullomen,1998-08-20,Mabi
+a0632,Lusa,Llobra,Ranria,1969-06-17,Tunxoco
+a0633,Toanbe Lati,Tortorga,Tordol,1976-03-26,Valle de Quelotla
+a0634,Cema,Cesdota,Mosvarre,1981-08-24,Mabi
+a0635,Lusa,Llobra,Cave,1961-07-26,Real de Cotla
+a0636,Lusa,Lloga,Rredez,1977-04-21,Puerto Xoris
+a0637,Lusa,Tordol,Rredez,1968-11-23,Tegosa
+a0638,Liceju,Lincesbel,Chullomen,1996-01-25,Real de Cotla
+a0639,Saxi,Llobra,Chullomen,1970-05-08,Tungopal
+a0640,Lusa,Chullomen,Querangar,1950-11-13,Tegosa
+a0641,Soga Maan,Llobra,Cave,1991-03-11,Tlaco
+a0642,Feante,Ccullomen,Tordol,1990-07-04,Tunxoco
+a0643,Briluni,Sarzupe,Chullomen,1991-01-30,Mabi
+a0644,Marga,Cave,Llobra,1971-08-05,Valo
+a0645,Vemarce,Sarzupe,Tortorga,1972-08-16,Risrisbi
+a0646,Satela,Tortorga,Chullomen,1996-10-04,Real de Cotla
+a0647,Satela,Mosvarre,Mondol,1987-02-28,Puerto Xoris
+a0648,Liceju,Rredez,Querangar,1981-02-20,Tegosa
+a0649,XibeCema,Chullomen,Dogado,1986-08-03,Valo
+a0650,Lusa,Chullomen,Chullomen,1965-11-18,Real de Queva
+a0651,Lusa,Llobra,Rredez,1989-08-31,Tunxoco
+a0652,Saxi,Cesmosdez,Mosvarre,1985-11-23,Valle de Quelotla
+a0653,Maan,Rredez,Llobra,1962-12-02,Tungopal
+a0654,Soga,Cesmosdez,Zuriaque,1995-04-03,Tunxoco
+a0655,Vesa,Tortorga,Llobra,1983-02-22,Tunxoco
+a0656,Saxi,Llobra,Llobra,1988-06-26,Tlaco
+a0657,Lusa,Mondol,Chullomen,1982-06-26,Losabi
+a0658,Satela,Ranria,Tordol,1981-06-16,Valle de Xobi
+a0659,Satela,Chullomen,Cave,1987-06-08,Nuris
+a0660,Sosa,Llobra,Tortorga,1954-07-18,Tunxoco
+a0661,Saxi,Velin,Mondol,1952-11-15,Valle de Quelotla
+a0662,Lusa,Gardolgar,Llobra,1959-11-30,Tegosa
+a0663,Saxi,Mondol,Cesllo,1954-07-10,Nuris
+a0664,Nili,Llobra,Ranria,1971-03-24,Mabi
+a0665,Rima,Llobra,Chullomen,1998-11-21,Risrisbi
+a0666,Marga Saxi,Querangar,Belva,1951-07-17,Tegosa
+a0667,Soga Cema,Ranran,Rredez,1997-01-26,Villa Tlaren
+a0668,Satela,Cesmosdez,Dogado,1981-01-18,Valle de Quelotla
+a0669,Toanbe Feante,Dogado,Galin,1976-09-14,Puerto Xoris
+a0670,Nili,Veramen,Chullomen,1961-06-16,Real de Queva
+a0671,Saxi,Rredez,Llobra,1977-12-09,Tunxoco
+a0672,Satela Feante,Cave,Chullomen,1963-03-27,Mabi
+a0673,Soga,Tortorga,Mondol,1961-01-24,Tungopal
+a0674,Toanbe,Ranria,Monmon,2000-07-24,Tlaco
+a0675,Lusa,Tortorga,Llope,1974-07-04,Villa Tlaren
+a0676,Lusa,Monmon,Cesvetor,1986-02-03,Valo
+a0677,Vesa,Tordol,Tordol,1961-04-08,Tunxoco
+a0678,Toel,Cave,Tortorga,1950-08-04,Nuris
+a0679,Late Rilipa,Ceslho,Bradoro,1974-05-25,Mabi
+a0680,Rima,Rolindol,Ranria,1999-05-23,Real de Cotla
+a0681,Lusa,Chullomen,Cave,1977-05-05,Nuris
+a0682,Satoan,Chullomen,Gardolgar,1964-12-26,Tlaco
+a0683,Toel,Llobra,Leschu,1985-04-19,Real de Cotla
+a0684,Lusa,Chullomen,Chullomen,1976-12-06,Valle de Xobi
+a0685,Nili,Cesmosdez,Chullomen,1957-09-01,Risrisbi
+a0686,Vesa,Chullomen,Chullomen,1980-02-20,Nuris
+a0687,Licebri,Llobra,Chullomen,1974-05-21,Mabi
+a0688,Soga,Llobra,Chullomen,1993-02-19,Puerto Xoris
+a0689,Maan,Rredez,Lloga,1951-03-09,Tegosa
+a0690,Lusa Toel,Tordol,Llobra,1986-12-09,Tlaco
+a0691,Satela,Cadolca,Cadolca,1952-04-05,Real de Queva
+a0692,Lusa Saetla,Dogado,Cesvetor,1964-03-27,Puerto Xoris
+a0693,Satela,Llobra,Dogado,1961-12-07,Tunxoco
+a0694,Lusa Saxi,Chullomen,Dogado,1973-09-12,Risrisbi
+a0695,Marga Riveli,Chullomen,Leschu,1961-03-07,Puerto Xoris
+a0696,Liceju,Chullomen,Ranria,2003-01-11,Tegosa
+a0697,Saxi,Galin,Pedolmen,1960-02-29,Risrisbi
+a0698,Lusa,Gardolgar,Monmon,1956-05-06,Losabi
+a0699,Dnapa,Cave,Monmon,1986-09-14,Real de Cotla
+a0700,Satela,Cave,Velin,1989-12-23,Tunxoco
+a0701,Lusa,Dolpelin,Brave,1980-06-21,Tungopal
+a0702,Satela,Dolpelin,Chullomen,1957-12-04,Valo
+a0703,Lusa,Tortorga,Chullomen,1954-11-09,Villa Tlaren
+a0704,Liceju,Garca,Rredez,1953-03-13,Valle de Quelotla
+a0705,Marga,Velin,Llobra,1991-12-08,Villa Tlaren
+a0706,Lusa,Cave,Llobra,1959-06-13,Risrisbi
+a0707,Lusa,Lloga,Chullomen,1960-08-27,Villa Tlaren
+a0708,Lusa,Querangar,Llobra,1977-04-10,Nuris
+a0709,Feante,Cave,Llobra,1976-05-16,Valle de Xobi
+a0710,Satela,Ranran,Rredez,1990-03-28,Villa Tlaren
+a0711,Satela,Rredez,Mondol,1968-10-16,Losabi
+a0712,Late,Chullomen,Rredez,1997-11-13,Nuris
+a0713,Soga,Rredez,Tortorga,1991-04-05,Tunxoco
+a0714,Satela,Llobra,Cave,1953-10-20,San Tuntla
+a0715,Satela,Dolpelin,Chullomen,1999-01-14,Tunxoco
+a0716,Lusa,Cesmosdez,Ranria,1980-06-25,San Tuntla
+a0717,Briluni,Chullomen,Rolindol,1956-01-28,Puerto Xoris
+a0718,Late,Llobra,Llobra,2000-08-04,Valo
+a0719,Liceju,Gardolgamr,Tordol,2005-09-06,Tunxoco
+a0720,Lusa,Rredez,Tortorga,1979-08-03,Losabi
+a0721,Viis Dapa,Cesvetor,Cave,1994-08-02,San Tuntla
+a0722,Lusa,Llobra,Tortorga,1982-04-23,Tunxoco
+a0723,Soga Saxi,Tortorga,Rredez,1975-11-16,Mabi
+a0724,Saan Rilipa,Monmon,Llobra,1985-09-25,Villa Tlaren
+a0725,Rilipa,Llobra,Chullomen,1989-06-13,Losabi
+a0726,Nili Satela,Lloga,Trdol,1989-02-07,Nuris
+a0727,Licebri,Cave,Tortorga,1968-06-11,Puerto Xoris
+a0728,Lusa,Rredez,Chullomen,1989-06-30,Nuris
+a0729,Vemarce,Chullomen,Rredez,1960-10-31,Nuris
+a0730,Nili,Tordol,Chullomen,1978-10-30,Villa Tlaren
+a0731,Nili,Garca,Pedolmen,1979-03-18,Mabi
+a0732,Vemarce,Mondol,Rredez,1984-11-02,Villa Tlaren
+a0733,Lusa,Sarzupe,Llobra,1987-02-18,Tegosa
+a0734,Lusa,Chullomen,Chullomen,1981-03-17,Valle de Quelotla
+a0735,Nili Satela,Cave,Brave,1996-07-12,Villa Tlaren
+a0736,Lusa,Ranria,Dogado,1996-01-29,Real de Cotla
+a0737,Feante Liceju,Rredez,Chullomen,1991-03-04,Nuris
+a0738,Lusa,Verimaen,Velin,1973-12-31,Tlaco
+a0739,Lusa,Ranria,Velin,2004-06-23,Tungopal
+a0740,Satoan,Gardolgar,Llobjra,1954-09-03,Valle de Quelotla
+a0741,Nili,Tordol,Chullomen,1965-06-28,Tegosa
+a0742,Saxi Lusa,Llobra,Chullomen,1976-10-29,Puerto Xoris
+a0743,Sxai,Sarsar,Zurre,1989-09-15,Valle de Quelotla
+a0744,Satela Rilipa,Sarzupe,Chullomen,1974-08-23,Nuris
+a0745,Elbe,Monmon,Zuriaque,1989-02-05,Puerto Xoris
+a0746,Feante,Veriamen,Chullomen,1989-01-08,Real de Queva
+a0747,Nili,Tordol,Chullomen,1989-02-26,Tunxoco
+a0748,Lusa,Dogado,Rredez,1957-01-01,Tungopal
+a0749,Elbe Satela,Cesllo,Vazu,1976-05-26,Tunxoco
+a0750,Rilipa,Chullomen,Tordol,1956-06-21,Valle de Quelotla
+a0751,Lusa,Cesmosdez,Llobra,1955-05-12,Real de Queva
+a0752,Lusa,Chullomen,Mondol,1972-07-19,Valle de Xobi
+a0753,Lusa,Zurre,Llobra,1995-02-22,Real de Queva
+a0754,Lusa,Llobra,Cesdota,1972-06-18,Valle de Quelotla
+a0755,Lusa,Brave,Chullomen,1992-09-06,Valo
+a0756,Satela,Cesdota,Cesdota,1966-12-04,Tunxoco
+a0757,Satela,Tortorga,Chullomen,1960-12-18,Villa Tlaren
+a0758,Lusa,Tortorga,Tortorga,1988-05-07,Nuris
+a0759,Satela,Cave,Chullomen,1954-08-01,Losabi
+a0760,Satela,Llobra,Tordol,1961-11-27,Valle de Xobi
+a0761,Feante Marga,Leschu,Brave,1980-12-24,Nuris
+a0762,Soga,Chullomen,Tordol,1957-03-13,San Tuntla
+a0763,Liceju,Pedolmen,Mondol,1978-11-27,Villa Tlaren
+a0764,Toxi Satela,Chullomen,Chullomen,1990-10-23,San Tuntla
+a0765,Satela,Velin,Lloga,1993-06-17,Puerto Xoris
+a0766,Briluni,Cesmosdez,Llobra,1957-07-01,Real de Queva
+a0767,Saan,Cesllo,Chullomen,2007-05-07,Tunxoco
+a0768,Juceve,Tortorga,Chullomen,1964-07-26,Tunxoco
+a0769,Soga,Zurre,Lloga,1990-02-25,Tungopal
+a0770,Rilipa,Chullomen,Velin,1970-05-15,Valo
+a0771,Late,Cesmosdez,Llobra,2002-02-02,Tunxoco
+a0772,Satela Rima,Chullomen,Vazu,1954-01-24,Tunxoco
+a0773,Nili,Chullomen,Dolpelin,1965-05-30,Tunxoco
+a0774,Lusa Vesa,Rredez,Sarzupe,1951-06-20,Losabi
+a0775,Lusa,Pedolmen,Sarzupe,1970-06-07,Valle de Xobi
+a0776,Viis Lusa,Cesdota,Chullomen,1974-12-25,Tunxoco
+a0777,Lusa Marga,Cesvetor,Llobra,1991-04-26,Valle de Quelotla
+a0778,Liceju,Chullomen,Tordol,2007-01-30,Real de Cotla
+a0779,Saxi,Cesmosdez,Llobra,1953-05-22,Real de Queva
+a0780,Riveli,Chullomen,Gardolgar,1965-01-25,Tlaco
+a0781,Lusa,Llobra,Chullomen,1997-10-31,Mabi
+a0782,Liceju,Mosvarre,Gardolgar,1990-05-14,Villa Tlaren
+a0783,Saxi,Llobra,Velin,1970-07-14,Real de Cotla
+a0784,Lusa,Ranria,Todol,1978-12-15,Valle de Xobi
+a0785,Satela Lusa,Chullomen,Velin,1989-12-07,Villa Tlaren
+a0786,Cema,Dogado,Tortorga,1972-02-08,Villa Tlaren
+a0787,Gace,Chullomen,Chulomen,1986-08-15,Risrisbi
+a0788,Lusa,Llobra,Lloga,1991-01-29,Valle de Xobi
+a0789,Mala Briluni,Sarzupe,Chullomen,1990-08-10,Puerto Xoris
+a0790,Lusa,Zurre,Sarzupe,1986-01-15,Tunxoco
+a0791,Nili,Sarzupe,Rredez,1972-02-19,Real de Cotla
+a0792,Satoan,Sarzupe,Pedolmen,1954-07-10,Valle de Quelotla
+a0793,Lusa,Chullomen,Llobra,1977-01-09,Risrisbi
+a0794,Viis,Belva,Chullomen,1960-02-02,Valle de Xobi
+a0795,Satela,Llobra,Leschu,1980-12-21,Real de Cotla
+a0796,Saan,Veriamen,Chullomen,1954-12-29,Real de Queva
+a0797,Rilipa Satela,Chullomen,Cave,1976-01-01,Villa Tlaren
+a0798,Rilipa,Llobra,Tortorga,1955-07-13,Mabi
+a0799,Nafeli,Tortorga,Tordol,1950-09-28,Losabi
+a0800,Saxi,Lloba,Mondol,1991-02-03,Mabi
+a0801,Toxi,Tortorga,Tordol,1959-12-08,Tlaco
+a0802,Toma,Llobra,Velin,1969-04-02,Real de Cotla
+a0803,Elbe,Sarzupe,Vepeca,1966-05-26,Tungopal
+a0804,Mala,Tordol,Sarzupe,1966-04-28,San Tuntla
+a0805,Cema Satela,Leschu,Chullomen,1987-09-27,Tegosa
+a0806,Soga,Rredez,Veriamen,1956-03-25,Valle de Quelotla
+a0807,Cema,Chullomen,Dogado,1980-02-27,Tlaco
+a0808,Nili,Cave,Chullomen,1997-01-03,Valo
+a0809,Mala,Lloga,Rredez,1993-02-13,Tunxoco
+a0810,Saxi Vemarce,Chullomen,Ranria,1985-12-27,Tegosa
+a0811,Toanbe,Llobra,Chullomen,1965-01-08,Villa Tlaren
+a0812,Lusa Marga,Tortroga,Cave,1962-01-04,Tunxoco
+a0813,Juceve,Cave,Ranria,1951-03-22,Tlaco
+a0814,Lusa,Llobra,Rredez,1981-02-27,Puerto Xoris
+a0815,Nafgli,Tordol,Chullomen,1950-10-05,Risrisbi
+a0816,Nilt,Cave,Chullomen,1958-01-05,Tegosa
+a0817,Lusa,Chullomen,Velin,1976-08-17,Tungopal
+a0818,Rilipa,Veln,Pedolmen,1996-03-05,Puerto Xoris
+a0819,Toxi Feante,Llobra,Chullomen,1953-06-05,Real de Cotla
+a0820,Saxi,Chullomen,Llope,1987-08-01,Valle de Quelotla
+a0821,Satela,Dogado,Querangar,1981-09-14,Tlaco
+a0822,Soga,Tortorga,Rolindol,1999-02-04,Valle de Quelotla
+a0823,Nili,Tortorga,Sarzupe,1989-05-12,Puerto Xoris
+a0824,Luisa,Tordol,Llobra,1961-11-18,Risrisbi
+a0825,Toxi,Ranria,Dogado,1982-01-08,Puerto Xoris
+a0826,Lusa Late,Sarzupe,Rredez,1999-09-02,Losabi
+a0827,Soga Saxi,Tortorga,Llobra,1958-10-09,Real de Queva
+a0828,Rilipa,Llope,Dogado,1970-03-28,Tunxoco
+a0829,Soga,Gardolgzr,Tordol,1995-07-20,Tunxoco
+a0830,Rilipa,Rolindol,Rolindol,1971-11-15,Puerto Xoris
+a0831,Lusa Liceju,Chullomen,Llobra,1952-12-16,Villa Tlaren
+a0832,Gace,Chullomen,Chullomen,1970-02-15,Puerto Xoris
+a0833,Toanbe,Mondl,Lincesbel,1983-03-06,Real de Queva
+a0834,Saxi,Tordol,Ranria,1963-08-26,Valle de Quelotla
+a0835,Riveli,Querangar,Ranran,1985-02-09,Tungopal
+a0836,Saxi Late,Tordol,Gardolgar,1959-01-15,Villa Tlaren
+a0837,Feante,Tordol,Llobra,1989-10-12,Mabi
+a0838,Lusa,Chullomen,Llobra,1978-10-09,Tunxoco
+a0839,Rilipa,Cesmosdez,Tordol,1995-12-21,Valo
+a0840,Saxi,Tordol,Pedolmen,1973-05-19,Losabi
+a0841,Maan,Dogado,Galin,1964-06-01,Puerto Xoris
+a0842,Lusa Satoan,Tordol,Llobra,1985-01-20,Valo
+a0843,Toanbe Soga,Vazu,Sarzupe,1961-08-05,Real de Queva
+a0844,Lusa,Galin,Cesvetor,1992-03-04,Valle de Xobi
+a0845,Saxi Satoan,Cesdota,Gardolgar,1977-01-11,Valle de Xobi
+a0846,Saxi,Chullomen,Llobra,1980-02-29,Villa Tlaren
+a0847,Nili,Llobra,Brave,1977-08-29,Tunxoco
+a0848,Toanb,Dolpelin,Cesmosdez,1964-03-25,Real de Cotla
+a0849,Satela Soga,Cesllo,Llobra,1966-05-29,Losabi
+a0850,Lusa,Mosvarre,Sarzupe,2000-04-02,Mabi
+a0851,Lusa,Tordol,Llobra,1986-02-02,Puerto Xoris
+a0852,Mala,Ranria,Velin,1997-04-16,Puerto Xoris
+a0853,Satela,Tortorga,Ranran,1990-12-03,Valo
+a0854,Juceve,Tordol,Llobra,1960-05-09,Valo
+a0855,Marga,Llobr,Chullomen,1999-05-04,Mabi
+a0856,Lusa,Chullomen,Cave,1978-11-20,Nuris
+a0857,Toma Satela,Chullomen,Tordol,1986-06-09,Real de Cotla
+a0858,Satela,Cadolca,Dogado,1988-07-17,Valle de Quelotla
+a0859,Briluni,Mondol,Rredez,1988-11-22,Villa Tlaren
+a0860,Vemarce,Zuriaque,Tordol,1960-01-22,Tlaco
+a0861,Marga Satela,Tortorga,Pedolmen,1993-06-08,San Tuntla
+a0862,Soga,Tortorga,Vepca,1997-06-09,Tegosa
+a0863,Liceju,Ranria,Tordol,1954-08-17,Tunxoco
+a0864,Rima Saxi,Cave,Lloga,1987-07-07,Tungopal
+a0865,Lusa,Leschu,Bradoro,1970-06-07,Risrisbi
+a0866,Satoan,Velin,Ranriz,1977-10-11,Tungopal
+a0867,Nili Vesa,Mosvarre,Llobra,1972-12-11,Risrisbi
+a0868,Satela,Chullomen,Dogado,1986-12-14,Puerto Xoris
+a0869,Juceve,Cave,Llobra,1981-12-26,Tegosa
+a0870,Lus,Chullomen,Lloara,1970-11-12,Nuris
+a0871,Saan,Rredez,Chullomen,1972-10-04,Valle de Xobi
+a0872,Elbe,Chullomen,Cesvetor,1999-05-13,San Tuntla
+a0873,Toma,Vepeca,Cesllo,1965-06-13,Real de Cotla
+a0874,Feante,Brave,Dolpelin,1966-05-02,Tegosa
+a0875,Lusa,Llobra,Rredez,1982-05-22,Villa Tlaren
+a0876,Lusa,Rredez,Lloga,1964-02-18,Puerto Xoris
+a0877,Lusa,Lincesbel,Chullomen,1970-04-05,Valo
+a0878,Soga,Tordol,Llobra,1960-12-30,Risrisbi
+a0879,Saxi Marga,Rredez,Chullomen,1964-03-25,Tunxoco
+a0880,Nafeli,Tordol,Cave,1956-04-05,Tunxoco
+a0881,Saxi,Belva,Chullomen,1981-11-01,Tegosa
+a0882,Toma,Rolindl,Bradoro,1985-09-03,Tunxoco
+a0883,Briluni,Llobra,Tortorga,1993-11-20,Real de Cotla
+a0884,Vemarce,Chullomen,Rredez,1965-04-14,Losabi
+a0885,Cema Viis,Tortorga,Tordol,1951-07-09,Valle de Quelotla
+a0886,Lusa,Ranria,Cave,1980-11-26,Tunxoco
+a0887,Lusa Nafeli,Llobra,Csave,1983-09-13,San Tuntla
+a0888,Toanbe,Chullomen,Llobra,1951-02-12,Real de Cotla
+a0889,Lusa,Lloga,Chullomen,1977-11-17,Valo
+a0890,Late Saxi,Llobra,Llobra,1996-08-09,Real de Queva
+a0891,Lusa,Lincesbel,Rredez,1964-03-29,Tlaco
+a0892,Soga Lusa,Sarzupe,Tortorga,1990-09-08,Tegosa
+a0893,Briluni Rilipa,Tordol,Chullomen,1994-04-03,Mabi
+a0894,Satela Riveli,Llobra,Tordol,1965-12-25,Nuris
+a0895,Marga Satela,Sarzupe,Zuriaque,1965-10-23,Tlaco
+a0896,Maan Nafeli,Llobra,Llobra,1983-04-28,Villa Tlaren
+a0897,Toanbe,Tordol,Llobra,1976-10-01,Mabi
+a0898,Satela,Pedolmen,Dolpelin,1956-12-01,Tunxoco
+a0899,Toanbe,Tordol,Rredez,1990-12-03,Risrisbi
+a0900,Satela,Tordol,Dolpelin,1960-03-04,San Tuntla
+a0901,Marga Briluni,Chullomen,Rredez,1953-04-12,Tunxoco
+a0902,Mala,Rredez,Mondol,1968-09-21,Losabi
+a0903,Lusa,Llobra,Chullomen,2003-02-25,Losabi
+a0904,Toxi,Chullomen,Monmon,1996-01-03,Tegosa
+a0905,Mala,Bradoro,Querangar,2000-01-04,Valo
+a0906,Soga,Llobra,Llobra,1968-03-13,Tunxoco
+a0907,Saxi,Dogado,Chullomen,1953-11-21,Tlaco
+a0908,Soga Lusa,Veriamen,Chullomen,1972-03-04,Real de Cotla
+a0909,Nili,Mosvarre,Rredez,1954-03-10,Tungopal
+a0910,Lusa,Chullomen,Chullomen,1980-02-20,Nuris
+a0911,Satela Maan,Llobra,Cve,1981-09-16,San Tuntla
+a0912,Satela,Chullomen,Dogado,1967-05-12,Villa Tlaren
+a0913,Satela,Cesdota,Gardolgar,1979-03-16,Valle de Xobi
+a0914,Satoan,Sarzupe,Cesvetor,1959-02-15,Mabi
+a0915,Saoela,Chullomen,Cave,1981-02-18,San Tuntla
+a0916,Soga,Llope,Sarzupe,1988-07-29,Valle de Quelotla
+a0917,Soga,Tordtol,Chullomen,1957-03-18,Tegosa
+a0918,Lusa,Tordol,Rredez,1958-05-23,Risrisbi
+a0919,Lusa,Ranria,Cesdota,1995-11-22,Real de Queva
+a0920,Cema,Tordol,Lloque,1997-03-21,Puerto Xoris
+a0921,Toanbe,Tordol,Cesvetor,1992-01-28,Villa Tlaren
+a0922,Satela,Tordol,Llobra,1985-03-24,Tunxoco
+a0923,Nili,Cave,Chullomen,1957-05-19,Valo
+a0924,Nafeli Soga,Velin,Vepeca,1986-12-29,Tunxoco
+a0925,Lusa,Tordol,Ranria,1985-02-16,Valle de Quelotla
+a0926,Toanbe,Cave,Chullomen,1950-05-21,Nuris
+a0927,Satela,Cave,Tordol,1981-01-10,Puerto Xoris
+a0928,Rilipa,Rredez,Rredez,1955-09-26,Tunxoco
+a0929,Nli,Mosvarre,Sarzupe,1992-03-31,Mabi
+a0930,Marga,Chullomen,Tortorga,1995-08-29,Villa Tlaren
+a0931,Rilipa,Llobra,Ranria,1971-03-24,Mabi
+a0932,Nili Vemarce,Llobra,Tordol,1995-04-23,Tungopal
+a0933,Soga,Leschu,Pedolmen,1997-09-06,Tunxoco
+a0934,Rilipa Soga,Veriamen,Llobra,1998-03-24,Tunxoco
+a0935,Juceve,Rredez,Gardolgar,1968-07-07,Tegosa
+a0936,Maan,Chullomen,Mosvarre,1950-12-29,Puerto Xoris
+a0937,Toanbe,Tordol,Chullomen,1983-05-30,Real de Cotla
+a0938,Feante,Tordol,Chullomen,1979-02-07,Puerto Xoris
+a0939,Lusa,Rredez,Mondol,1966-06-07,Losabi
+a0940,Saan,Chullomen,Rredez,1986-04-11,San Tuntla
+a0941,Lusa,Chullomen,Tortmrga,1995-12-05,Valle de Quelotla
+a0942,Satela,Lloque,Chullomen,1959-04-17,Puerto Xoris
+a0943,Satela,Cave,Tortorga,1992-09-04,Tegosa
+a0944,Viis,Ranria,Cesmosdez,1995-11-04,Nuris
+a0945,Lusa,Monmon,Ranria,1970-03-30,Valle de Xobi
+a0946,Saxi,Rredez,Chullomen,1998-02-28,Valle de Quelotla
+a0947,Elbe,Sarzupe,Rredez,1957-02-03,Real de Queva
+a0948,Nili,Pedolmen,Garca,1993-11-27,Mabi
+a0949,Lusa,Mosvarre,Mondol,1988-11-05,Puerto Xoris
+a0950,Saxi,Chullomen,Llobra,1992-11-11,Tunxoco
+a0951,Lusa,Tordol,Chullomen,1987-12-23,Valle de Quelotla
+a0952,Lusa,Lloga,Rolindol,1966-07-25,Tegosa
+a0953,Cema,Cesllo,Mondol,1997-07-24,Valle de Quelotla
+a0954,Lusa,Chullomen,Llope,1951-02-11,Losabi
+a0955,Lusa,Cesdota,Chullomen,1977-09-12,Tlaco
+a0956,Xibe,Rredez,Gardolgar,1991-04-26,Nuris
+a0957,Gace Lusa,Leschu,Llobra,1974-03-02,Tunxoco
+a0958,Lusa Saxi,Pedolmen,Tordol,1962-03-17,Valo
+a0959,Lusa,Cesmosdez,Tortorga,1950-08-14,Valo
+a0960,Nafeli,Tortorga,Cnve,1977-02-03,Real de Queva
+a0961,Saxi Maan,Tordol,Llobra,1981-04-24,Valo
+a0962,Nili,Chullomen,Tortorga,1956-05-05,Valle de Xobi
+a0963,Xibe,Velin,Llobra,1978-08-09,Nuris
+a0964,Soga,Tordol,Chullomen,1976-09-14,Villa Tlaren
+a0965,Toanbe Lusa,Chullomen,Rredez,1975-10-11,San Tuntla
+a0966,Briluni,Pedolmen,Cave,1971-07-06,Tunxoco
+a0967,Lusa,Ceslol,Chullomen,2003-10-21,Tunxoco
+a0968,Lusa,Vazu,Ranria,1962-03-11,Tunxoco
+a0969,Liceju,Dogado,Galin,1982-04-03,Puerto Xoris
+a0970,Lusa Satela,Dogado,Sarzupe,1976-06-10,Villa Tlaren
+a0971,Soga,Rredez,Chullomen,1961-12-26,Tegosa
+a0972,Soga,Brdoro,Rredez,1965-08-31,Mabi
+a0973,Dapa,Tordol,Llobra,1980-11-11,Tunxoco
+a0974,Toanbe,Tordol,Tortorga,1957-01-16,Tlaco
+a0975,Liceju Satela,Chullomen,Chulloen,1974-07-06,Tlaco
+a0976,Lusa,Mosvarre,Chullomen,1987-03-17,Puerto Xoris
+a0977,Lusa,Chullomen,Veriamen,1987-10-28,Real de Queva
+a0978,Rilipa,Rredez,Llobra,1987-05-06,Valle de Xobi
+a0979,Lusa,Mondol,Rredez,1983-11-30,Villa Tlaren
+a0980,Rima,Chullomen,Cave,1961-11-03,Valle de Quelotla
+a0981,Satela,Llobra,Mondol,1982-10-23,Tungopal
+a0982,Satela,Chullomen,Llobra,1995-12-07,Losabi
+a0983,Rilipa,Rredez,Lloga,1984-12-24,Puerto Xoris
+a0984,Riveli,Mosvarre,Chullomen,1958-08-04,Tlaco
+a0985,Nafeli,Tordol,Cadoca,1958-01-26,Tunxoco
+a0986,Lusa,Llobr,Chullomen,1992-03-19,Mabi
+a0987,Juceve,Cesvetor,Cadolca,1995-07-09,Tunxoco
+a0988,Gace Soga,Tortorga,Rredez,1953-12-29,Tlaco
+a0989,Feante,Tordol,Llobra,1950-11-18,Tunxoco
+a0990,Lusa,Chullomen,Cesvetor,2006-08-27,Mabi
+a0991,Soga,Llobra,Cesdota,1978-06-13,Valle de Quelotla
+a0992,Lusa,Llobra,Llobra,1970-01-01,Mabi
+a0993,Stela Feante,Cesllo,Sarzupe,1993-02-20,Villa Tlaren
+a0994,Feante,Llobra,Rredez,1952-05-25,Tunxoco
+a0995,Feante,Tordol,Llobra,1967-04-30,Real de Cotla
+a0996,Saxi Nili,Lloga,Chullomen,1957-03-03,Villa Tlaren
+a0997,Soga,Cave,Tortorga,1987-09-27,Real de Queva
+a0998,Lusa,Vzelin,Chullomen,1970-10-03,Tunxoco
+a0999,Rilipa,Llobra,Llobra,2005-12-17,Valo
+a1000,Lusa,Chullomen,Dogado,2000-01-06,Tlaco
+a1001,Satela,Chullomen,Garca,1986-04-21,Tlaco
+a1002,Lusa,Cesvetor,Tortorga,1969-11-16,Risrisbi
+a1003,Lusa,Cesdoba,Rredez,1979-04-09,Mabi
+a1004,Dapa,Tordol,Leschu,1990-07-01,Mabi
+a1005,Saxi,Tosdol,Tortorga,1972-08-13,Valle de Quelotla
+a1006,Saxi,Chullomen,Chullomen,1982-09-14,Valo
+a1007,Briluni,Chullomen,Tortorga,1981-03-11,Tunxoco
+a1008,Satela,Llobra,Rredez,1981-09-03,Tunxoco
+a1009,Nili,Llobra,Monmon,1975-11-17,Tunxoco
+a1010,Liceju,Chullomen,Llope,1991-05-15,Tegosa
+a1011,Lusa,Tordol,Ranria,1982-10-26,Tunxoco
+a1012,Mala,Tordol,Llobra,1983-03-07,Tunxoco
+a1013,Rilipa,Chullomen,Cave,1975-02-12,Real de Cotla
+a1014,Satela,Chullomen,Chullomen,1980-08-07,Mabi
+a1015,Soga,Llobra,Tortorga,1988-12-24,Real de Cotla
+a1016,Viis Liceju,Chullomen,Zuriaque,1976-05-11,Losabi
+a1017,Rilipa,Tortorga,Cave,1988-11-03,Nuris
+a1018,Lusa,Cave,Llobra,1984-04-23,Real de Cotla
+a1019,Gace,Cadolca,Zurre,1959-08-26,Losabi
+a1020,Cema,Rredez,Tordol,1957-05-17,Risrisbi
+a1021,Saxi,Llobra,Llobra,1960-08-21,Valle de Quelotla
+a1022,Lusa,Chullomen,Ranria,1997-10-04,Puerto Xoris
+a1023,Cema,Llobra,Sarsar,1960-06-29,Losabi
+a1024,Riveli Satela,Llobra,Tordol,1996-01-17,Risrisbi
+a1025,Saxi,Dogado,Tortorga,1978-03-12,Tungopal
+a1026,Briluni,Ranria,Velin,1962-06-18,Valo
+a1027,Rilipa Lusa,Chullomen,Tortorga,1994-03-18,Valle de Quelotla
+a1028,Vemarce,Chullomen,Chullomen,1953-08-11,Tungopal
+a1029,Cema,Monmon,Chullomen,1970-04-07,Real de Cotla
+a1030,Rilipa,Rredez,Llobra,1974-07-22,Tunxoco
+a1031,Lusa Satoan,Veriamen,Ranria,1982-08-05,Risrisbi
+a1032,Lusa,Vazu,Vepeca,1974-12-16,Nuris
+a1033,Satela,Monmon,Velin,1993-10-21,San Tuntla
+a1034,Lusa Saxi,Chullomen,Velin,1993-09-17,Tegosa
+a1035,Rilipa,Tordol,Tordol,1957-02-06,Tunxoco
+a1036,Gace,Chullomen,Brave,1953-03-11,Tunxoco
+a1037,Soga,Lloga,Dogado,1984-09-15,San Tuntla
+a1038,Licebri Lusa,Sarzupe,Llobra,1975-01-10,Risrisbi
+a1039,Soga,Cesmosdez,Chullomen,1956-06-29,Valo
+a1040,Soga,Chullomen,Chullomen,1966-10-31,Mabi
+a1041,Saxi,Sarzupfe,Leschu,1974-09-22,Tungopal
+a1042,Toanbe,Llobra,Sarzupe,1966-10-09,Tegosa
+a1043,Nafeli,Chullomen,Chullomen,1999-02-28,Tungopal
+a1044,Vemarce,Llobra,Pedolmen,2001-09-13,Tungopal
+a1045,Viis,Tortorga,Dogado,1953-02-19,Tunxoco
+a1046,Soga Lusa,Llobra,Cave,1980-08-23,Tlaco
+a1047,Juceve,Zuriaque,Chullomen,1976-07-20,Tlaco
+a1048,Saxi,Llobra,Chullomen,1972-02-29,Real de Cotla
+a1049,Satela,Cesdota,Galin,1986-10-10,Nuris
+a1050,Nili Saxi,Cave,Tordol,1964-08-24,Valle de Quelotla
+a1051,Toel,Llobra,Chullomen,1971-07-29,Tunxoco
+a1052,Elbe,Rredez,Cesdota,1984-06-05,Mabi
+a1053,Saxi,Chullomen,Mosvarre,1975-06-19,Tlaco
+a1054,Soga,Chullomen,Chullomen,1974-05-06,Losabi
+a1055,Briluni,Cesvetor,Llobra,1986-11-22,Tegosa
+a1056,Toxi,Velin,Chulomen,1965-07-12,Tunxoco
+a1057,Rilipa,Llobra,Bleva,1982-02-05,Tunxoco
+a1058,Toanbe,Cadolca,Querangar,1992-06-10,Puerto Xoris
+a1059,Lusa,Velin,Llobra,1965-05-26,Tunxoco
+a1060,Briluni,Dolpelin,Garca,1952-10-19,Risrisbi
+a1061,Lusa,Chullomen,Llobra,1959-10-11,Mabi
+a1062,Satela,Sarsar,Zurre,1988-07-03,Valle de Quelotla
+a1063,Toanbe Gace,Rredez,Cave,1981-10-01,Tungopal
+a1064,Soga,Sarzupe,Rredez,1965-01-31,Real de Queva
+a1065,Toix,Chullomen,Rrdez,1955-04-13,Tegosa
+a1066,Lusa,Llobra,Cesdota,1970-06-05,Tegosa
+a1067,Elbe,Cesllo,Lincesbel,1960-06-04,Tungopal
+a1068,Satela Riveli,Tordol,Chullomen,1991-09-24,Valle de Quelotla
+a1069,Soga Lusa,Rredez,Mondol,1998-08-04,Villa Tlaren
+a1070,Rilipa,Chullomen,Ranran,1975-10-24,Tunxoco
+a1071,Nafeli,Doagdo,Lloga,1951-08-07,Tlaco
+a1072,Dapa,Chullomen,Rredez,1962-03-03,Tlaco
+a1073,Lusa,Chullomen,Tordol,1990-04-13,Real de Cotla
+a1074,Lusa,Rolindol,Rolindol,1971-04-10,Puerto Xoris
+a1075,Lusa Saxi,Dogado,Tortorga,1986-04-08,Valle de Quelotla
+a1076,Marga Satoan,Chullomen,Cave,1955-12-23,Valle de Quelotla
+a1077,Lusa,Chullomen,Leschu,1976-03-12,Mabi
+a1078,Liceju,Cesvetor,Llobra,1968-01-23,Mabi
+a1079,Toel,Ranria,Monmon,1996-05-16,Tlaco
+a1080,Feajnte,Chullomen,Llobra,2000-06-28,Puerto Xoris
+a1081,Rilipa,Chullomen,Chullomen,1993-05-15,Tunxoco
+a1082,Satela Gace,Chullomen,Tordol,1977-12-15,Puerto Xoris
+a1083,Satela,Tordol,Sarsar,1973-05-12,Tunxoco
+a1084,Lusa Satela,Chullomen,Dogado,1953-02-08,Losabi
+a1085,Satela,Llobra,Rredez,1954-12-04,Tlaco
+a1086,Toanbe Satoan,Rolindol,Tortorga,1961-08-03,Losabi
+a1087,Saxi Lusa,Cesvetor,Llobra,1972-05-30,Tegosa
+a1088,Toanbe,Rolindol,Sarsar,1970-05-24,Real de Cotla
+a1089,Lusa Feante,Bradoro,Cadogca,1995-08-25,Nuris
+a1090,Satela,Tordol,Chullomen,1999-10-06,Valo
+a1091,Cema,Sarzupe,Cesmosdez,1990-10-01,Tlaco
+a1092,Toel,Lhobra,Sarzupe,1953-08-06,Tungopal
+a1093,Marga,Rredez,Dogado,1986-10-27,Tunxoco
+a1094,Saxi,Chullomen,Chullomen,1950-10-27,Valo
+a1095,Vemarce,Cave,Velin,1964-11-26,Tlaco
+a1096,Lusa Nili,Veriamen,Chullomen,1989-01-08,Real de Queva
+a1097,Cema,Chullomen,Vepeca,1952-06-30,Real de Queva
+a1098,Lusa,Chullomen,Brave,1976-09-01,Valle de Xobi
+a1099,Saan,Querangar,Belva,1950-09-04,Tegosa
+a1100,Juceve,Cave,Chullomen,2001-07-08,Tlaco
+a1101,Lusa,Sarzupe,Tortorga,1988-07-13,Tegosa
+a1102,Rilipa,Llobra,Chullomen,1950-06-11,Valle de Quelotla
+a1103,Briluni,Chullomen,Chullomen,1964-12-21,San Tuntla
+a1104,Toanbe Rima,Llobra,Chullomen,2002-01-22,Losabi
+a1105,Nili,Lescuh,Veli,1992-09-06,Villa Tlaren
+a1106,Mraga,Gardolgar,Pedolmen,1978-10-26,Tlaco
+a1107,Satela,Rredez,Chullomen,2001-04-26,Villa Tlaren
+a1108,Lusa,Rredez,Chullomen,1961-04-17,Villa Tlaren
+a1109,Viis,Llope,Chullomen,1953-11-18,Risrisbi
+a1110,Briluni,Belva,Rredez,1977-03-07,Tunxoco
+a1111,Briluni,Lloga,Llobra,1960-10-21,San Tuntla
+a1112,Lusa,Cesvetor,Chullomen,1973-12-29,Tegosa
+a1113,Rima Lusa,Chullomen,Llobra,1979-11-04,Villa Tlaren
+a1114,Lusa,Llobra,Mondol,1996-06-19,Mabi
+a1115,Saxi,Sgrzupe,Chullomen,1961-06-28,Nuris
+a1116,Lusa,Rredez,Llobra,1950-12-10,San Tuntla
+a1117,Toxi,Chullomen,Mondol,1990-01-15,Real de Queva
+a1118,Lusa,Cave,Chullomen,1979-11-25,Tunxoco
+a1119,Lusa,Tordol,Chullomen,1950-12-12,Valle de Xobi
+a1120,Vesa,Chullomen,Cadolca,1961-01-20,Losabi
+a1121,Lusa Gace,Llbora,Tortorga,1954-03-01,Mabi
+a1122,Licebri,Belva,Sarzupe,1982-11-05,Valo
+a1123,Cema Viis,Cesdota,Cadolca,1996-08-04,Mabi
+a1124,Lusa,Tordol,Llobra,1970-01-19,Tunxoco
+a1125,Lusa,Veriamen,Chullomen,2005-12-18,Tlaco
+a1126,Rilipa,Veriamen,Chullomen,1984-05-14,Tungopal
+a1127,Toanbe,Velin,Ranran,1989-01-06,Tlaco
+a1128,Cema,Brave,Chullomen,1992-12-30,Valo
+a1129,Saan,Llobra,Tortorga,1983-11-23,Villa Tlaren
+a1130,Lusa,Dogado,Zurre,1981-06-23,Tegosa
+a1131,Lusa,Velin,Chullomen,1952-04-01,Tungopal
+a1132,Toanbe,Dogado,Lloga,1955-01-04,Tlaco
+a1133,Sati,Mosvarre,Chullomen,1982-10-17,Puerto Xoris
+a1134,Briluni,Tordol,Galin,1976-03-10,Valo
+a1135,Feante,Chullomen,Sarzupe,1980-02-05,Valo
+a1136,Rilipa,Tordol,Leschu,1997-10-16,Tunxoco
+a1137,Saxi,Leschu,Llobra,1960-10-12,Tunxoco
+a1138,Lusa,Llobra,Chullomen,1959-04-28,San Tuntla

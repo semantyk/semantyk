@@ -1,0 +1,1 @@
+{"expresion": "2*pi*sqrt(a**3/(G*(M+m)))", "constantes": {"G": {"valor": 0.18016, "unidad": "L^3 M^-1 T^-2"}, "M": {"valor": 2054.5, "unidad": "M"}}}

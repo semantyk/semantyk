@@ -1,0 +1,26 @@
+{
+ "id": "K09",
+ "peldano": "D3",
+ "verdad": "2.3e-3*f**3/(exp(0.05*f/th)-1)",
+ "ruido": 0.01,
+ "conocidas": [
+  [
+   "Para f pequeña se ha medido u ≈ 0.046·f²·th.",
+   "0.046*f**2*th"
+  ],
+  [
+   "Para f grande se ha medido u ≈ 0.0023·f³·exp(−0.05·f/th).",
+   "2.3e-3*f**3*exp(-0.05*f/th)"
+  ]
+ ],
+ "falsa": false,
+ "variables": {
+  "f": "T^-1",
+  "th": "K"
+ },
+ "objetivo": "u",
+ "e0": 0.9282046550013578,
+ "e1": 0.002,
+ "e_base": 0.9282046550013578,
+ "e_testigo": 0.0011140303785095247
+}

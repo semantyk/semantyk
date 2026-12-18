@@ -1,0 +1,9 @@
+{
+ "id": "E08",
+ "familia": "magnitud con dos leyes límite de potencia",
+ "clase": "reconciliacion",
+ "adversarial": true,
+ "tipo": "oculto",
+ "presupuesto": 8,
+ "seleccion": "ultima"
+}

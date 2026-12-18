@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 1844.5,
+  "z02": 4054.4,
+  "z03": 2684.7,
+  "z04": 1606.3,
+  "z05": 2466.4,
+  "z06": 4386.7,
+  "z07": 2033.9,
+  "z08": 2997.6,
+  "z09": 3731.6,
+  "z10": 3095.1,
+  "z11": 2800.1,
+  "z12": 1829.7
+ },
+ "sd": {
+  "z01": 120.5,
+  "z02": 264.4,
+  "z03": 175.4,
+  "z04": 104.9,
+  "z05": 158.5,
+  "z06": 292.3,
+  "z07": 130.7,
+  "z08": 192.0,
+  "z09": 235.4,
+  "z10": 197.5,
+  "z11": 178.4,
+  "z12": 118.3
+ },
+ "nota": "A (visual) depende solo de cobertura: ~0.60 en abierto, cae fuerte entre 0.4 y 0.7 (~0.09 a 0.9); no depende del viento (pendiente intra-sitio ~0). B (acustico) depende solo del viento, no linealmente: ~0.36 en calma, ~0.06 con viento fuerte; el censo solo ve la parte plana. Modelo conjunto en log con N latente por parcela de muestreo y N fija en censo; curvas spline lineales a trozos (11 nodos). N = conteo / p estimada, promediando visitas. sd: bootstrap por sitio + ruido + supuesto de no efecto cruzado."
+}

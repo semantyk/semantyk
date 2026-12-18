@@ -1,0 +1,2 @@
+1 | Leí instrucciones, enunciado, revision.md y manifiesto | dato/objetivo | Plan: orden de precedencia por corridas + reducción transitiva + holgura inicio-fin
+2 | Matriz de precedencia (fin_X<=inicio_Y+0.1 en todas las corridas co-observadas) y reducción transitiva: 608 pares ancestro, 83 aristas TR | modelo | El orden estricto incluye falsos ancestros (fuentes tempranas, holgura 0) y rechaza verdaderos con 1 violación (T11→T19 holgura 36): necesito criterio robusto

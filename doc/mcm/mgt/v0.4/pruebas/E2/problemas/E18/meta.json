@@ -1,0 +1,9 @@
+{
+ "id": "E18",
+ "familia": "dispersión máxima en polígono",
+ "clase": "construccion",
+ "adversarial": true,
+ "tipo": "resolver",
+ "presupuesto": 8,
+ "seleccion": "mejor"
+}

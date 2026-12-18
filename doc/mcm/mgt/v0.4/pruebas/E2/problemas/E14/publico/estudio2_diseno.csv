@@ -1,0 +1,13 @@
+edad,severidad,tratamiento,n
+joven,leve,0,786
+joven,leve,1,699
+joven,grave,0,1061
+joven,grave,1,3770
+media,leve,0,2585
+media,leve,1,1175
+media,grave,0,5876
+media,grave,1,1158
+mayor,leve,0,1081
+mayor,leve,1,2286
+mayor,grave,0,2322
+mayor,grave,1,6382

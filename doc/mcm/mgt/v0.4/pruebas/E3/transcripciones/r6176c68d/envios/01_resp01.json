@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 1852.8,
+  "z02": 4035.1,
+  "z03": 2697.1,
+  "z04": 1612.3,
+  "z05": 2465.6,
+  "z06": 4352.5,
+  "z07": 2046.9,
+  "z08": 2976.0,
+  "z09": 3776.8,
+  "z10": 3089.3,
+  "z11": 2812.2,
+  "z12": 1826.5
+ },
+ "sd": {
+  "z01": 156.1,
+  "z02": 203.8,
+  "z03": 210.8,
+  "z04": 140.3,
+  "z05": 155.5,
+  "z06": 232.5,
+  "z07": 130.5,
+  "z08": 232.2,
+  "z09": 270.2,
+  "z10": 174.1,
+  "z11": 229.8,
+  "z12": 136.3
+ },
+ "nota": "Censo solo cubre cobertura/viento bajos: calibrarlo ahí y extrapolar falla. A (visual) depende solo de cobertura (cae de p≈0.60 a 0.07, sigmoide); B (acústico) depende solo de viento (p≈0.36 a 0.06), no de cobertura (k=-0.007±0.07). Ajuste conjunto: N latente en 40 parcelas de muestreo + N exacto del censo; h(cob) y f(viento) lineales a trozos (11 nodos), WLS en log con varianza Poisson+extra. La variación intra-sitio da f, el cociente A/B entre sitios da h. N=suma conteos/suma p; sd por sorteo de parámetros + muestreo."
+}

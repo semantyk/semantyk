@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 0.2109,
+  "z02": 0.3953,
+  "z03": 0.67871,
+  "z04": 1.06721,
+  "z05": 1.49252,
+  "z06": 1.81595,
+  "z07": 1.91876,
+  "z08": 1.78843,
+  "z09": 1.50987,
+  "z10": 1.18275,
+  "z11": 0.88112,
+  "z12": 0.63977
+ },
+ "sd": {
+  "z01": 0.00772,
+  "z02": 0.01254,
+  "z03": 0.01852,
+  "z04": 0.01962,
+  "z05": 0.02046,
+  "z06": 0.02395,
+  "z07": 0.03295,
+  "z08": 0.03196,
+  "z09": 0.02703,
+  "z10": 0.02338,
+  "z11": 0.01923,
+  "z12": 0.01458
+ },
+ "nota": "Las dos series colapsan en una curva maestra y = L^b F(t/L^a): ajuste conjunto (B-spline en log-log, a y b libres) da a=2.143\u00b10.017, b=0.295\u00b10.007, rms 1.6% (=ruido); a=2 queda rechazado. Para L=8 los tiempos t/8^a caen dentro del rango cubierto por el colapso (L=1 y L=3 reescaladas), asi que y8 = 8^b F(t/8^a) es interpolacion en F. sd: mezcla sobre (a,b) por verosimilitud + varianza de spline + 1% de modelo."
+}

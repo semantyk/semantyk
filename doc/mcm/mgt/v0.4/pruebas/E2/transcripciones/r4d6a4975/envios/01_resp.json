@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 0.88348,
+  "z02": 1.13642,
+  "z03": 1.46177,
+  "z04": 1.79253,
+  "z05": 2.20903,
+  "z06": 2.5821,
+  "z07": 20.84443,
+  "z08": 22.30681,
+  "z09": 23.71285,
+  "z10": 25.51209,
+  "z11": 27.23695,
+  "z12": 28.89752
+ },
+ "sd": {
+  "z01": 0.01551,
+  "z02": 0.01797,
+  "z03": 0.02087,
+  "z04": 0.02373,
+  "z05": 0.02742,
+  "z06": 0.03095,
+  "z07": 0.44145,
+  "z08": 0.48477,
+  "z09": 0.52727,
+  "z10": 0.58282,
+  "z11": 0.63719,
+  "z12": 0.69051
+ },
+ "nota": "A: lineal con ganancia y cero libres; su curvatura fija beta=0.621+-0.006 sin depender de calibracion. B: exponente aparente 0.686, no lineal expansiva; con h(u)=u+O(u^2) (exacto en y pequeno) y beta de A se ajusto conjuntamente B=h(alpha x^beta). Reconciliacion: y=alpha x^beta con alpha~4.24, beta~0.621; A=k y/alpha*... (ganancia 0.80, cero 0.84), B=h(y) con h convexa ~ y(1+0.007y). Promedie 5 formas de h; sd incluye dispersion entre modelos."
+}

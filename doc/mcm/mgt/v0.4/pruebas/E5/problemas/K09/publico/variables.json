@@ -1,0 +1,10 @@
+{
+ "variables": {
+  "f": "T^-1",
+  "th": "K"
+ },
+ "objetivo": {
+  "nombre": "u",
+  "unidad": "M L^-1 T^-1"
+ }
+}

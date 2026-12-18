@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 1883.0,
+  "z02": 4046.7,
+  "z03": 2741.1,
+  "z04": 1639.2,
+  "z05": 2434.1,
+  "z06": 4362.4,
+  "z07": 2047.2,
+  "z08": 2948.3,
+  "z09": 3705.1,
+  "z10": 3086.0,
+  "z11": 2780.7,
+  "z12": 1854.7
+ },
+ "sd": {
+  "z01": 103.6,
+  "z02": 222.6,
+  "z03": 150.8,
+  "z04": 90.2,
+  "z05": 133.9,
+  "z06": 239.9,
+  "z07": 102.4,
+  "z08": 149.9,
+  "z09": 182.9,
+  "z10": 152.1,
+  "z11": 141.1,
+  "z12": 92.5
+ },
+ "nota": "A (visual) depende solo de cobertura (sin efecto de viento intra-sitio); B (acústico) solo de viento, no lineal: plano hasta ~0.2 y cae a ~0.06 en viento 1. El censo (cobertura y viento bajos) solo ancla el nivel; las formas se identificaron con muestreo: efectos fijos de sitio para la curva de viento de B, y N de muestreo estimado con B para la curva de cobertura de A (logística, 0.58->0.074). Supuesto: B no depende de cobertura (pB0 sin pendiente en censo, N_B sin tendencia). N=media geométrica de conteo/p."
+}

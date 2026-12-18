@@ -1,0 +1,11 @@
+{
+ "variables": {
+  "r": "L",
+  "G": "M L^-2 T^-2",
+  "eta": "M L^-1 T^-1"
+ },
+ "objetivo": {
+  "nombre": "Q",
+  "unidad": "L^3 T^-1"
+ }
+}

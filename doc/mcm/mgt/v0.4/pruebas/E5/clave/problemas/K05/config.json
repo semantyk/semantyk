@@ -1,0 +1,22 @@
+{
+ "id": "K05",
+ "peldano": "D2",
+ "verdad": "m*2000.0**2*(1/sqrt(1-v**2/2000.0**2)-1)",
+ "ruido": 0.01,
+ "conocidas": [
+  [
+   "Para v pequeña se ha medido K ≈ 0.5·m·v².",
+   "0.5*m*v**2"
+  ]
+ ],
+ "falsa": false,
+ "variables": {
+  "m": "M",
+  "v": "L T^-1"
+ },
+ "objetivo": "K",
+ "e0": 0.3345991458202683,
+ "e1": 0.007679049776327746,
+ "e_base": 0.3345991458202683,
+ "e_testigo": 0.007679049776327746
+}

@@ -1,0 +1,2 @@
+it 50 9 ['nonconvex', 'small', 'nonconvex', 'small', 'small', 'small']
+it 100 12 ['nonconvex', 'small', 'small', 'small', 'small', 'small', 'small', 'small', 'small']

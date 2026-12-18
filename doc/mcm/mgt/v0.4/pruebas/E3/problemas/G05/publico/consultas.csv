@@ -1,0 +1,11 @@
+id,tipo,T_C_o_T_media_C,amplitud_C
+i01,individual,20,
+i02,individual,24,
+i03,individual,28,
+i04,individual,32,
+e01,estanque,26,1
+e02,estanque,28,2
+e03,estanque,30,1.5
+e04,estanque,14,9
+e05,estanque,16,11
+e06,estanque,22,12

@@ -1,0 +1,31 @@
+{
+ "y": {
+  "q01": 186.82,
+  "q02": 235.27,
+  "q03": 323.52,
+  "q04": 450.93,
+  "q05": 554.93,
+  "q06": 650.53,
+  "q07": 744.6,
+  "q08": 842.47,
+  "q09": 1011.87,
+  "q10": 1266.57,
+  "q11": 1422.98,
+  "q12": 1721.2
+ },
+ "sd": {
+  "q01": 6.68,
+  "q02": 7.17,
+  "q03": 8.06,
+  "q04": 9.68,
+  "q05": 11.2,
+  "q06": 12.54,
+  "q07": 13.8,
+  "q08": 14.98,
+  "q09": 16.95,
+  "q10": 20.91,
+  "q11": 24.85,
+  "q12": 36.67
+ },
+ "nota": "Las dos estaciones son compatibles con una sola distribuci\u00f3n: A est\u00e1 censurada a 390 h y B truncada a la izquierda en 690 h (solo entran sobrevivientes) y censurada a 1160 h; eso explica histogramas distintos, no un lote diferente. Ajust\u00e9 Weibull por m\u00e1xima verosimilitud conjunta (censura+truncamiento): k=2.26, \u03bb=875.7 h; ajustes separados A (k=2.17, \u03bb=908) y B (k=2.31, \u03bb=885) coinciden (LRT\u22480.9). sd = bootstrap param\u00e9trico + diferencia con Weibull exponenciada + 1.5%."
+}

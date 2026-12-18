@@ -1,0 +1,1 @@
+{"expresion": "F/sqrt((w0**2 - w**2)**2 + (g*w)**2)", "constantes": {"F": {"valor": 0.50135, "unidad": "L T^-2"}, "w0": {"valor": 2.9979, "unidad": "T^-1"}, "g": {"valor": 0.5, "unidad": "T^-1"}}}

@@ -1,0 +1,1 @@
+{"expresion": "A*(theta/T)**2*exp(theta/T)/(exp(theta/T)-1)**2", "constantes": {"A": {"valor": 24.959, "unidad": "M L^2 T^-2 K^-1"}, "theta": {"valor": 310.11, "unidad": "K"}}}

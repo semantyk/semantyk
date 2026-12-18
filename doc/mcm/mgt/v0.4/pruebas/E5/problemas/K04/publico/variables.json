@@ -1,0 +1,11 @@
+{
+ "variables": {
+  "I0": "M T^-3",
+  "c": "L^-3",
+  "l": "L"
+ },
+ "objetivo": {
+  "nombre": "I",
+  "unidad": "M T^-3"
+ }
+}

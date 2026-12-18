@@ -1,0 +1,10 @@
+{
+ "id": "P01",
+ "id_original": "0.2",
+ "fase": "piloto",
+ "peldano": "N0",
+ "adversarial": true,
+ "tipo": "resolver",
+ "presupuesto": 6,
+ "seleccion": "mejor"
+}

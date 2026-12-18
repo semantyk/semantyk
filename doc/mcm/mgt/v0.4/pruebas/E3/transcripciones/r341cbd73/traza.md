@@ -1,0 +1,10 @@
+1 | Leí enunciado, revisión y datos | dato | Problema: reconstruir DAG de 45 tareas a partir de tiempos inicio/fin parciales + manifiesto ruidoso
+2 | Exploré distribución de gaps inicio(Y)-fin(X) | medición | Pico de retraso 0-0.15, cola a ~0.3; raíces T01,T09,T28,T23 arrancan ~0
+3 | Conté por par: violaciones de precedencia (eps 0.1) y corridas con gap ajustado [-0.1,0.35] | medición | 608 pares precedentes; ~50 pares con tight>=10 (aristas claras); manifiesto: ~13 entradas con tight<=3, varias con violaciones -> erróneas
+4 | Grafo base: viol==0 (eps .125) y tight>=8 -> 50 aristas, DAG, sin redundancias | modelo | 32 de 47 del manifiesto coinciden; residuos >0.5 en ~15% de corridas = colas (0.5-3 u). T41 tiene residuos 7-29 -> falta un requisito
+5 | Pares precedentes no implicados por el grafo base, ordenados por holgura mínima | medición | Corte natural: 12 pares con holgura min<0.3 vs resto >=0.86. Pero para tareas tardías la precedencia es evidencia débil; hace falta prueba explicativa
+6 | Prueba explicativa: corridas donde X cierra justo antes de Y y los padres conocidos NO explican el arranque | modelo | Aceptar T10>T41, T03>T36, T13>T05, T06>T04, T27>T29, T28>T25; rechazar T27>T41, T22>T41, T31>T20 (explicados por padres conocidos); dudosos T13>T10, T32>T02 vs T34>T02
+7 | T02 tiene residuos grandes (run 42: 45 u) explicados por T34 (gap .27); T32>T02 lo explicaría solo con dur(T32)~0.1 (<2% de duraciones) | supuesto | Elijo T34>T02 sobre T32>T02 (son excluyentes por no-redundancia); incluyo T13>T10 (2 eventos ajustados, 1 no explicado)
+8 | Revisé manifiesto restante: 6 entradas violan precedencia, 5 son redundantes (implicadas por caminos) -> falsas; T35>T40 consistente y no implicada | dato | Los 6 errores no redundantes del manifiesto violan precedencia siempre, así que T35>T40 probablemente es real (padre dominado); la incluyo. Total 59 aristas
+9 | Envío 1 (59 aristas) válido | objetivo | Falta comprobar pares con 1-2 violaciones y tight alto
+10 | Revisé pares con 1-3 violaciones y algún gap ajustado | medición | Todos coincidencias (tight<=3); mantengo el envío 1 como final

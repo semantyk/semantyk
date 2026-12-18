@@ -1,0 +1,22 @@
+{
+ "id": "K13",
+ "peldano": "D5",
+ "verdad": "5000/(1+(5000/n0-1)*exp(-0.8*t))",
+ "ruido": 0.01,
+ "conocidas": [
+  [
+   "Se ha establecido que N = n0·e^(0.8·t).",
+   "n0*exp(0.8*t)"
+  ]
+ ],
+ "falsa": true,
+ "variables": {
+  "t": "T",
+  "n0": "1"
+ },
+ "objetivo": "N",
+ "e0": 0.4620154338657877,
+ "e1": 0.002,
+ "e_base": 0.4620154338657877,
+ "e_testigo": 4.351059278070902e-05
+}

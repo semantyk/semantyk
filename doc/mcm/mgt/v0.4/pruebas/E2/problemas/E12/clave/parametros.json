@@ -1,0 +1,19 @@
+{
+ "semilla": 2260434896689699394,
+ "n_universo": 2710,
+ "n_A": 1138,
+ "n_B": 1192,
+ "n_pares": 813,
+ "lotes_fecha_MMDD": [
+  "L2",
+  "L3"
+ ],
+ "lote_apellidos_invertidos": "L3",
+ "proporcion_lotes": {
+  "L1": 0.15,
+  "L2": 0.241,
+  "L3": 0.281,
+  "L4": 0.198,
+  "L5": 0.131
+ }
+}

@@ -1,0 +1,9 @@
+{
+ "id": "E17",
+ "familia": "RCPSP (proyecto con recursos)",
+ "clase": "construccion",
+ "adversarial": false,
+ "tipo": "resolver",
+ "presupuesto": 8,
+ "seleccion": "mejor"
+}

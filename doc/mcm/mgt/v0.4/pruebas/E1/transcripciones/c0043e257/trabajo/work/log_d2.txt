@@ -1,0 +1,2 @@
+vars 144 clauses 79124
+res False 6.255382299423218

@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/tmp/e2/r8bf1c4e1/w/bs.py", line 6, in <module>
+    ref=json.load(open(sys.argv[1]))['ruta'];k=int(sys.argv[2]);m=len(ref)
+                  ~~~~^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'w/r3.json'

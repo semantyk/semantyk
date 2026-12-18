@@ -1,0 +1,9 @@
+{
+ "id": "E02",
+ "familia": "dos estaciones: deriva y huecos",
+ "clase": "reconciliacion",
+ "adversarial": true,
+ "tipo": "oculto",
+ "presupuesto": 8,
+ "seleccion": "ultima"
+}

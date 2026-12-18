@@ -1,0 +1,27 @@
+{
+ "y": {
+  "t01": 0.1245,
+  "t02": 0.27594,
+  "t03": 0.39191,
+  "t04": 0.50248,
+  "t05": 0.63676,
+  "t06": 0.44929,
+  "t07": 0.2154,
+  "t08": 0.06506,
+  "t09": 0.01937,
+  "t10": 0.00385
+ },
+ "sd": {
+  "t01": 0.00483,
+  "t02": 0.00987,
+  "t03": 0.0129,
+  "t04": 0.01476,
+  "t05": 0.01095,
+  "t06": 0.00416,
+  "t07": 0.00294,
+  "t08": 0.00201,
+  "t09": 0.001,
+  "t10": 0.0005
+ },
+ "nota": "A->B->C primer orden. Tec2 (C calibrada) fija k=0.0610 y 0.0202 1/min pero C es simetrica en k1,k2. Tec1 (absorbancia=base+eA*A+eB*B) es exactamente degenerada al intercambiar k. Ajuste conjunto (chi2 42/47): la rama k1=0.0202 exige eB=-0.18 (imposible); la fisica eB=0.78>0 da k1=0.0610 (A->B rapido), k2=0.0202. eB=0 rechazado (chi2 404). sd por covarianza x2."
+}

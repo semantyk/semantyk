@@ -1,0 +1,9 @@
+{
+ "id": "E03",
+ "familia": "encuestas con definiciones distintas",
+ "clase": "reconciliacion",
+ "adversarial": false,
+ "tipo": "oculto",
+ "presupuesto": 8,
+ "seleccion": "ultima"
+}

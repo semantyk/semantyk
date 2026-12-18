@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 0.008796596136231334,
+  "z02": 0.021994392513181603,
+  "z03": 1.0374282692525694,
+  "z04": 1.6037919091565542,
+  "z05": 2.5973589997670468,
+  "z06": 4.421968444640185,
+  "z07": 7.881325544003653,
+  "z08": 14.563876479463575,
+  "z09": 27.582663142240527,
+  "z10": 53.00394824547912,
+  "z11": 12341.895025273947,
+  "z12": 49503.63316461963
+ },
+ "sd": {
+  "z01": 2.425895694882273e-05,
+  "z02": 6.020161152831578e-05,
+  "z03": 0.013261420635378588,
+  "z04": 0.027885241479188985,
+  "z05": 0.05322323971043424,
+  "z06": 0.09137335215208407,
+  "z07": 0.13862425744874204,
+  "z08": 0.18201595555310815,
+  "z09": 0.20720883190044764,
+  "z10": 0.23591917768577944,
+  "z11": 51.49759920147618,
+  "z12": 275.2566394154197
+ },
+ "nota": "Modelo conjunto Darcy-Forchheimer con transicion suave: dp = q*(a + b*q^2/(q+q0)), a=0.956, b=0.653, q0=2.27, ajustado por minimos cuadrados en log a ambos labs juntos (residuo 0.6-0.7%, sin tendencia). Para q<<q0 es Darcy con correccion cubica (lab lento ve pendiente casi constante); para q>>q0 es Forchheimer con alfa aparente a-b*q0<0 (lab rapido). sd: bootstrap parametrico + dispersion entre formas de transicion alternativas."
+}

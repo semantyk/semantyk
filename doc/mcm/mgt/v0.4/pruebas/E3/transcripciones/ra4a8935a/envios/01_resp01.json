@@ -1,0 +1,27 @@
+{
+ "y": {
+  "i01": 0.36409,
+  "i02": 0.5824,
+  "i03": 0.93161,
+  "i04": 1.4902,
+  "e01": 0.53005,
+  "e02": 0.67732,
+  "e03": 0.85152,
+  "e04": 0.1677,
+  "e05": 0.23877,
+  "e06": 0.51571
+ },
+ "sd": {
+  "i01": 0.01419,
+  "i02": 0.02356,
+  "i03": 0.03955,
+  "i04": 0.06695,
+  "e01": 0.00413,
+  "e02": 0.00655,
+  "e03": 0.00983,
+  "e04": 0.00127,
+  "e05": 0.00145,
+  "e06": 0.0053
+ },
+ "nota": "Lab (10-14 C): nivel de g fijo (~4%) pero pendiente pobre (b=0.158±0.031). Estanques: b=0.1174±0.0012 solo si se promedia g=a·e^{bT} sobre la senoide -> factor I0(b·A) (Jensen); ignorar la amplitud sesga b a 0.133. Forma común: g=a·e^{bT}; campo = η·a·e^{bTm}·I0(bA), η=0.72±0.03. Sin curvatura en log g hasta ~35 C. Holdout Tm>=22: error 2.9%. Individuales usan a del lab y b de estanques."
+}

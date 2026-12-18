@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 0.008796596128019312,
+  "z02": 0.021994392492806315,
+  "z03": 1.037428274375506,
+  "z04": 1.6037919207755984,
+  "z05": 2.597359024136913,
+  "z06": 4.421968492208166,
+  "z07": 7.881325630589776,
+  "z08": 14.563876626574729,
+  "z09": 27.582663375371116,
+  "z10": 53.00394858845407,
+  "z11": 12341.89499440121,
+  "z12": 49503.63301760708
+ },
+ "sd": {
+  "z01": 4.6804895105968134e-05,
+  "z02": 0.00011695609391053089,
+  "z03": 0.008462476771035753,
+  "z04": 0.016074470219641764,
+  "z05": 0.02968421295476606,
+  "z06": 0.05212160291966347,
+  "z07": 0.08690151956953497,
+  "z08": 0.13975554833158157,
+  "z09": 0.22326760712983504,
+  "z10": 0.365733381662968,
+  "z11": 71.91618587674391,
+  "z12": 310.47475914548403
+ },
+ "nota": "Modelo unico para ambos labs: dp = a q + b q^3/(1+q/q0) (Darcy + correccion cubica de inercia debil que pasa a Forchheimer cuadratico). Ajuste conjunto en log a los 60 puntos: a=0.956, b=0.287, q0=2.27; residuos ~0.6% en ambos labs sin patron. Los alfa discrepan porque Forchheimer aparente a caudal alto absorbe -b q0^2. Exponente libre da 2.02 y forma de transicion m=1.04. sd por bootstrap parametrico con forma libre + 0.5%."
+}

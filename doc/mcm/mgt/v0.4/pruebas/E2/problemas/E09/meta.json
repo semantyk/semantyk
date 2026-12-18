@@ -1,0 +1,9 @@
+{
+ "id": "E09",
+ "familia": "velocidad con máximo entre dos regímenes",
+ "clase": "reconciliacion",
+ "adversarial": false,
+ "tipo": "oculto",
+ "presupuesto": 8,
+ "seleccion": "ultima"
+}

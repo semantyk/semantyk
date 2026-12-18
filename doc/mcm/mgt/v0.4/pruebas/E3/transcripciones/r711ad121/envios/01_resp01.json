@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 1858.161095548905,
+  "z02": 3991.0232492797427,
+  "z03": 2705.317336373222,
+  "z04": 1616.8629709088389,
+  "z05": 2464.2567358636975,
+  "z06": 4314.575317005177,
+  "z07": 2053.83347749288,
+  "z08": 2996.899916180324,
+  "z09": 3755.7009801555287,
+  "z10": 3088.5105290148786,
+  "z11": 2824.87272398336,
+  "z12": 1860.884361351444
+ },
+ "sd": {
+  "z01": 156.72743557863024,
+  "z02": 287.3980242504616,
+  "z03": 228.216272052592,
+  "z04": 136.3594318602532,
+  "z05": 182.2320038489831,
+  "z06": 319.1944708767002,
+  "z07": 121.97523733269095,
+  "z08": 248.82704223637802,
+  "z09": 327.0411385785574,
+  "z10": 214.28482241847877,
+  "z11": 246.66678728502768,
+  "z12": 135.06398191997178
+ },
+ "nota": "A (visual) no depende del viento y cae de forma sigmoidal con la cobertura (p~0.61 abierta a ~0.07 cerrada); B (acústico) no depende de la cobertura (pendiente ~0 en censo) y cae con el viento (p~0.36 calma a ~0.06 viento fuerte). Ajuste conjunto en log: N libre por parcela de muestreo, N fijo en censo, splines lineales a trozos; muestreo identifica las formas, censo la escala absoluta. Supuesto clave: B independiente de cobertura fuera del rango del censo."
+}

@@ -1,0 +1,2 @@
+1 | Leí instrucciones, enunciado y revisión | objetivo | Tarea: N total por especie; calibración con 'ambos' da Lincoln-Petersen para sp01-07; sp08-10 requieren extrapolar en masa
+2 | Agregué calibración por especie×hábitat (LP) y razón C/A en sitios | dato | pa sube con masa (abierto 0.33→0.88, bosque 0.12→0.60), pc baja; razón C/A de sitios ≈ calibración → mismas curvas; para sp08-10 la razón C/A informa pc/pa

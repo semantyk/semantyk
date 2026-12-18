@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 0.21013,
+  "z02": 0.39266,
+  "z03": 0.67829,
+  "z04": 1.06749,
+  "z05": 1.49173,
+  "z06": 1.81421,
+  "z07": 1.91695,
+  "z08": 1.78848,
+  "z09": 1.51044,
+  "z10": 1.1847,
+  "z11": 0.88364,
+  "z12": 0.63945
+ },
+ "sd": {
+  "z01": 0.00939,
+  "z02": 0.01743,
+  "z03": 0.02593,
+  "z04": 0.03607,
+  "z05": 0.04712,
+  "z06": 0.05667,
+  "z07": 0.06187,
+  "z08": 0.05899,
+  "z09": 0.04946,
+  "z10": 0.0402,
+  "z11": 0.03152,
+  "z12": 0.02232
+ },
+ "nota": "Colapso de escala: y(t,L)=L^a g(t/L^b). Ajuste conjunto (spline B en log-log y modelo parametrico A s^m/(1+s^n)^k) da b=2.145\u00b10.02 (tiempo ~L^2.15, casi difusivo) y a=0.295\u00b10.007 (altura ~L^0.3). Con ello los tiempos de L=8 caen en t/L^b=0.08-31, cubierto por la curva maestra de L=1 (temprano) y L=3 (tardio); se predice sin extrapolar en la variable reducida. sd = bootstrap + 3% por error de modelo (ley de potencias en L)."
+}

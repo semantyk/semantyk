@@ -1,0 +1,29 @@
+{
+ "y": {
+  "c01": 25.048,
+  "c02": 25.711,
+  "c03": 26.914,
+  "c04": 27.97,
+  "c05": 29.71,
+  "c06": 31.6,
+  "c07": 33.206,
+  "c08": 34.478,
+  "c09": 35.172,
+  "c10": 35.489,
+  "c11": 35.545
+ },
+ "sd": {
+  "c01": 0.064,
+  "c02": 0.073,
+  "c03": 0.093,
+  "c04": 0.111,
+  "c05": 0.144,
+  "c06": 0.18,
+  "c07": 0.211,
+  "c08": 0.235,
+  "c09": 0.249,
+  "c10": 0.255,
+  "c11": 0.256
+ },
+ "nota": "Modelo dT/dt=b*P-k*(T-Tamb), misma fraccion util en fases 1 y 3. A: lectura=c+g*(T-Tamb), g y c libres. B: retardo de 1er orden (tau=2.34 min) con lectura inicial=Tamb a t=15 (pared). Ajuste conjunto ODE; k de A (0.1307) y de B (0.1298) coinciden; exponente de perdidas libre da n=1.003. B fija la escala absoluta (dT15=17.8 C) y con ello b. sd = parametros + 2% de dT por supuesto de fraccion util constante."
+}

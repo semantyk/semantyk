@@ -1,0 +1,9 @@
+{
+ "id": "G07",
+ "familia": "dos métodos de conteo con detectabilidad distinta",
+ "clase": "reconciliacion",
+ "adversarial": true,
+ "tipo": "oculto",
+ "presupuesto": 8,
+ "seleccion": "ultima"
+}

@@ -1,0 +1,7 @@
+1 | Leí instrucciones, enunciado, revision.md, cabeceras de datos | dato | 80 corridas, 2661 filas, manifiesto 47 aristas; plan: precedencia siempre-antes + holgura pequeña inicio(Y)-fin(X) = padre directo
+2 | Precedencia (gmin>=-0.1) + conteo de corridas con holgura<0.4 por par | medición | retraso típico 0-0.35; mayoría de Y tiene 1-2 padres claros; T19,T27 sin candidatos, varios casos con conteos bajos (1-5) dudosos
+3 | Revisé manifiesto vs datos con tolerancia -0.2 (error reloj) | dato/supuesto | -0.1 era muy estricto (T11→T19 real con -0.10); manifiesto: 8 entradas violan precedencia (erróneas), varias sin holgura pequeña nunca (T09→T25,T33→T25,T34→T06,T34→T22,T35→T40,T43→T38 = probables redundantes/viejas)
+4 | Residuo inicio(Y)-max fin(padres fuertes) | medición | ~19% de corridas tienen cola 0.5-3.4 uds (no 'ocasional' raro); un caso T02 corrida 42 residuo 45 explicado solo por T34; coincidencias con 1 corrida son esperables por azar
+5 | Revisé candidatos débiles uno a uno (¿explican residuo no explicado?) | modelo | incluyo T32→T02 (explica corrida 42 residuo 45 y 61), T06→T04, T13→T05, T28→T25 (manifiesto+evidencia), T27→T29 (3, incl. residuo 10.7); descarto T34→T02 (redundante vía T32), T31→T20, T45→T30, T22/T27→T41, T13→T29, T13→T10 (dudoso)
+6 | Verifiqué aristas débiles explican holguras grandes de otros padres; T35→T40 (manifiesto, consistente, no redundante, nunca ligante) incluida; armé 58 aristas, DAG, sin redundancias | modelo | listo para enviar 01
+7 | Envié resp01.json (58 aristas) | objetivo | formato válido; me quedo con este

@@ -1,0 +1,1 @@
+{"expresion": "A*f**3/(exp(b*f/th)-1)", "constantes": {"A": {"valor": 0.0022979, "unidad": "M L^-1 T^2"}, "b": {"valor": 0.05000059, "unidad": "K T"}}}

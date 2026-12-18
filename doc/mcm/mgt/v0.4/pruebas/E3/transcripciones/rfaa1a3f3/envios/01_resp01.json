@@ -1,0 +1,27 @@
+{
+ "y": {
+  "i01": 0.36224,
+  "i02": 0.57955,
+  "i03": 0.92723,
+  "i04": 1.4835,
+  "e01": 0.53016,
+  "e02": 0.67754,
+  "e03": 0.85187,
+  "e04": 0.16767,
+  "e05": 0.23877,
+  "e06": 0.51587
+ },
+ "sd": {
+  "i01": 0.01484,
+  "i02": 0.02481,
+  "i03": 0.04204,
+  "i04": 0.07188,
+  "e01": 0.01412,
+  "e02": 0.01863,
+  "e03": 0.02429,
+  "e04": 0.00688,
+  "e05": 0.0097,
+  "e06": 0.02157
+ },
+ "nota": "Lab (10-14 C, ruido 15%) fija el nivel de g pero su pendiente sola (0.16/C) es ruidosa. Estanques: tasa=eff*promedio de g sobre la senoide diaria (desigualdad de Jensen: mas amplitud, mas tasa). Ajuste conjunto por minimos cuadrados en log: g=exp(a+b(T-20)), b=0.117/C, g(20)=0.362, eff=0.72; termino cuadratico ~0, chi2 44.7/47. Individuales: g(T); estanques: eff*media numerica de g(Tm+A sen). sd por muestreo de covarianza mas inflado por forma."
+}

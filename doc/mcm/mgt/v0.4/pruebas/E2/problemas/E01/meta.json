@@ -1,0 +1,9 @@
+{
+ "id": "E01",
+ "familia": "calibración cruzada de dos instrumentos",
+ "clase": "reconciliacion",
+ "adversarial": true,
+ "tipo": "oculto",
+ "presupuesto": 8,
+ "seleccion": "ultima"
+}

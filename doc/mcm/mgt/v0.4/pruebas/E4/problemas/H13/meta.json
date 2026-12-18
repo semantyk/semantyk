@@ -1,0 +1,9 @@
+{
+ "id": "H13",
+ "familia": "difusión térmica con contacto y sensor lentos",
+ "clase": "inverso",
+ "adversarial": false,
+ "tipo": "resolver",
+ "presupuesto": 8,
+ "seleccion": "mejor"
+}

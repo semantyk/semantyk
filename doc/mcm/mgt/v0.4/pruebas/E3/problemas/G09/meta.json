@@ -1,0 +1,9 @@
+{
+ "id": "G09",
+ "familia": "extrapolación a otra escala con invariante compartida",
+ "clase": "reconciliacion",
+ "adversarial": false,
+ "tipo": "oculto",
+ "presupuesto": 8,
+ "seleccion": "ultima"
+}

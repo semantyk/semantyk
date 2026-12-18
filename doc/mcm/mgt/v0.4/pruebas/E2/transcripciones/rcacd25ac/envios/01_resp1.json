@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 0.88349,
+  "z02": 1.1364,
+  "z03": 1.46172,
+  "z04": 1.79246,
+  "z05": 2.20893,
+  "z06": 2.58198,
+  "z07": 20.84739,
+  "z08": 22.31027,
+  "z09": 23.7168,
+  "z10": 25.51672,
+  "z11": 27.24225,
+  "z12": 28.90351
+ },
+ "sd": {
+  "z01": 0.0151,
+  "z02": 0.01748,
+  "z03": 0.02029,
+  "z04": 0.02307,
+  "z05": 0.02667,
+  "z06": 0.03012,
+  "z07": 0.43424,
+  "z08": 0.47687,
+  "z09": 0.51869,
+  "z10": 0.57334,
+  "z11": 0.62684,
+  "z12": 0.6793
+ },
+ "nota": "A: lectura lineal c+g*y; su forma da beta=0.621+-0.006 (residuo = ruido declarado) pero no alpha. B: pendiente log-log creciente => no linealidad expansiva f(y)=y+O(y^2) con f'(0)=1. Ajuste conjunto A+B con beta comun y varias formas de f (cuadratica, cubica, exp, 1/(1-ky), potencia); alpha~4.23 sale de B extrapolando f a y->0. Prediccion y=alpha*x^beta promediando modelos; sd incluye dispersion entre formas."
+}

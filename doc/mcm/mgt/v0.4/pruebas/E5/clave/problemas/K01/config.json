@@ -1,0 +1,17 @@
+{
+ "id": "K01",
+ "peldano": "D0",
+ "verdad": "2*pi*sqrt(a**3/370.0)",
+ "ruido": 0.01,
+ "conocidas": [],
+ "falsa": false,
+ "variables": {
+  "a": "L",
+  "m": "M"
+ },
+ "objetivo": "P",
+ "e0": 0.02,
+ "e1": 0.002,
+ "e_base": 0.001273377568626486,
+ "e_testigo": 0.0007270015794763663
+}

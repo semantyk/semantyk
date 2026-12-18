@@ -1,0 +1,27 @@
+{
+ "y": {
+  "i01": 0.36224,
+  "i02": 0.57955,
+  "i03": 0.92723,
+  "i04": 1.4835,
+  "e01": 0.53016,
+  "e02": 0.67754,
+  "e03": 0.85187,
+  "e04": 0.16767,
+  "e05": 0.23877,
+  "e06": 0.51587
+ },
+ "sd": {
+  "i01": 0.02054,
+  "i02": 0.03469,
+  "i03": 0.05403,
+  "i04": 0.08519,
+  "e01": 0.00793,
+  "e02": 0.01072,
+  "e03": 0.01729,
+  "e04": 0.00201,
+  "e05": 0.00221,
+  "e06": 0.0113
+ },
+ "nota": "Lab (10-14C) solo: g=exp(a+bT), b=0.158+-0.031, nivel bien fijado pero pendiente incierta. Estanques: tasa=eta*<g(Tm+A sen)>, con g exponencial el promedio da I0(bA); fijan pendiente b=0.1175+-0.0015 pero no separan eta del nivel. Ajuste conjunto: eta=0.72, chi2 lab 23.9/20, estanques 20.8/30; curvatura log-cuadratica c=0+-0.0003. Sin el promedio de Jensen chi2 sube a 52.7. Validacion fuera de muestra (T>=22) error medio 2.8%."
+}

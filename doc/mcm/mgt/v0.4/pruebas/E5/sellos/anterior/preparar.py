@@ -1,0 +1,15 @@
+"""E5: prepara una corrida. Uso: python3 preparar.py <problema> <brazo> <replica> <fase>. Imprime el id."""
+import sys, os, json, secrets, shutil, time
+E="/mnt/project-files/mgt/pruebas/E5"; K="/home/user/.e5k"
+pid, brazo, rep, fase = sys.argv[1:5]
+meta=json.load(open(f"{E}/problemas/{pid}/meta.json"))
+run="r"+secrets.token_hex(4); W=f"/tmp/e5/{run}"
+shutil.copytree(f"{E}/problemas/{pid}/publico", W)
+json.dump({"corrida":run,"problema":pid},open(f"{W}/.corrida","w"))
+shutil.copy(f"{E}/brazos/revisor_{brazo}.md", f"{W}/revision.md"); os.makedirs(f"{W}/revision"); os.makedirs(f"{W}/tmp")
+sel="Cada envío solo te dice si la respuesta es válida, su error en tus datos y si las unidades cuadran; cuenta tu último envío válido."
+p=open(f"{E}/brazos/instrucciones.md").read().replace("{W}",W).replace("{METODO}","").replace("{B}",str(meta["presupuesto"])).replace("{SELECCION}",sel)
+with open(f"{K}/asignacion.jsonl","a") as f: f.write(json.dumps({"corrida":run,"problema":pid,"brazo":brazo,"replica":int(rep),"fase":fase,"t":time.strftime("%Y-%m-%dT%H:%M:%SZ",time.gmtime())})+"\n")
+os.makedirs(f"{E}/transcripciones/{run}",exist_ok=True)
+open(f"{E}/transcripciones/{run}/prompt.md","w").write(p); open(f"{W}/INSTRUCCIONES.md","w").write(p)
+print(run)

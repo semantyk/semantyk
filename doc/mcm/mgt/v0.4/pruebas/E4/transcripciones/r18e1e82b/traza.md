@@ -1,0 +1,2 @@
+1 | Leí instrucciones, enunciado y datos | dato | Problema tipo captura-recaptura con 2 métodos; calibración da p por especie/hábitat sp01-07; sp08-10 requieren extrapolar por masa
+2 | Calculé Lincoln-Petersen por especie×hábitat en calibración y razón C/A en sitios | dato | En calibración C/A es sistemáticamente ~20% menor que en sitios: los métodos no se comportan igual en sitios y calibración, o hay dependencia de densidad

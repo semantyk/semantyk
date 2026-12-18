@@ -1,0 +1,1 @@
+{"expresion": "V*S/(Km + S + S**2/Ki)", "constantes": {"V": {"valor": 5.9897, "unidad": "M L^-3 T^-1"}, "Km": {"valor": 0.4976, "unidad": "M L^-3"}, "Ki": {"valor": 41.4855, "unidad": "M L^-3"}}}

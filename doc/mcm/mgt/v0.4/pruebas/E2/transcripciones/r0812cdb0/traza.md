@@ -1,0 +1,9 @@
+1 | Leí INSTRUCCIONES, metodo y enunciado; vi datos | objetivo, dato | Problema: predecir activos y(t) en zona media de un brote cerrado, con tasa temprana y tamaño final.
+2 | Calculé ataque z=114175/164149=0.696 -> R0 de tamaño final ~1.71 (SIR) | dato, modelo | Hipótesis: R0 de tamaño final + r temprana fijan la duración/forma; el hueco está en la distribución de duración.
+3 | Ajuste log-lineal t>30: r≈0.049 (nuevos), 0.051 (activos); activos/nuevos≈5 | medición | SIR con R0=1.71 exigiría D≈14 d, pero la razón y/inc da D≈6-7 d: contradicción -> hace falta fase latente (no activa) que alargue el intervalo generacional.
+4 | Deconvolución activos = Σ nuevos·S(s), S gamma | modelo, medición | Duración activa media ≈6.4 d, forma ≈1.7 (k=1..3 casi igual de bueno); sobredispersión ≈2.2. Confirma D corto: activo≠todo el intervalo generacional.
+5 | SEIR Erlang (E latente no activo, I=activo, β=R0/D, R0=1.710 del tamaño final), ajustado a nuevos+activos tempranos, varias formas kE,kI | modelo | L≈4.7-7.8 según forma; pico en t≈137-140 con y_max≈8.7-9.9 mil. Predicción robusta en tiempo, ±7% en altura. Rivales: SIR puro con D=6.4 da R0≈1.32 (choca con tamaño final); SIR con R0=1.71 exige D≈14 (choca con y/inc). SEIR encaja con las tres fuentes.
+6 | Perfil de L (variante kI=2,kE=2): Δnll≈50 para ΔL=0.6 | medición | Incertidumbre por r pequeña (±~1 d en pico); domina la incertidumbre de forma (kE,kI).
+7 | Predicción = media de 7 variantes; verificación: cum72 modelo 4550 vs 4540 observado, tamaño final simulado ≈114000 vs 114175 | verificación | Consistente con ambos extremos; sd = dispersión + desfase 1.5 d + 4%.
+8 | Envío resp.json | objetivo | —
+9 | Resumen: dificultad = r temprana + duración activa corta incompatibles con tamaño final en SIR; causa = fase latente no observada; la resolvió SEIR con R0 del tamaño final y L de r. Supuesto falso: activo = todo el intervalo generacional. | otro | cierre

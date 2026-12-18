@@ -1,0 +1,22 @@
+{
+ "id": "K06",
+ "peldano": "D2",
+ "verdad": "(u+v)/(1+u*v/310.0**2)",
+ "ruido": 0.01,
+ "conocidas": [
+  [
+   "Para rapideces pequeñas se ha medido w ≈ u + v.",
+   "u+v"
+  ]
+ ],
+ "falsa": false,
+ "variables": {
+  "u": "L T^-1",
+  "v": "L T^-1"
+ },
+ "objetivo": "w",
+ "e0": 0.17787104225422806,
+ "e1": 0.00401363855881596,
+ "e_base": 0.17787104225422806,
+ "e_testigo": 0.00401363855881596
+}

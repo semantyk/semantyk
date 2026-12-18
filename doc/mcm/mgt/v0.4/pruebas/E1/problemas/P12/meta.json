@@ -1,0 +1,10 @@
+{
+ "id": "P12",
+ "id_original": "M06",
+ "fase": "principal",
+ "peldano": "N2",
+ "adversarial": false,
+ "tipo": "oculto",
+ "presupuesto": 12,
+ "seleccion": "ultima"
+}

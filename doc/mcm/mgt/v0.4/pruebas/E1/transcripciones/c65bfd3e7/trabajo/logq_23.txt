@@ -1,0 +1,9 @@
+23 0 30.0 1000.0 4.78878 4.767767 True
+23 1 30.0 1000.0 5.04194 5.0 True
+23 2 10.0 1000.0 4.77618 4.767767 True
+/tmp/e1/c65bfd3e7/check.py:14: RuntimeWarning: invalid value encountered in divide
+  e=R[k+1]-R[k]; n=np.array([-e[1],e[0]]); n/=np.linalg.norm(n)
+/tmp/e1/c65bfd3e7/pipe2.py:31: RuntimeWarning: overflow encountered in multiply
+  A[:,:2]*=1.05
+/tmp/e1/c65bfd3e7/check.py:14: RuntimeWarning: invalid value encountered in subtract
+  e=R[k+1]-R[k]; n=np.array([-e[1],e[0]]); n/=np.linalg.norm(n)

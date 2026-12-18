@@ -1,0 +1,27 @@
+{
+ "y": {
+  "i01": 0.36633424006230236,
+  "i02": 0.5861061720161613,
+  "i03": 0.9377240981269332,
+  "i04": 1.5002853172201778,
+  "e01": 0.5305829369205826,
+  "e02": 0.67807778888884,
+  "e03": 0.8525506938674573,
+  "e04": 0.1678006974303732,
+  "e05": 0.2389569137420691,
+  "e06": 0.5162836550870471
+ },
+ "sd": {
+  "i01": 0.01841413635722967,
+  "i02": 0.030142200249536948,
+  "i03": 0.04972853005273942,
+  "i04": 0.08257219669467791,
+  "e01": 0.016474268097847394,
+  "e02": 0.02142615712172242,
+  "e03": 0.02749827821188775,
+  "e04": 0.005200782305594219,
+  "e05": 0.007320977744143138,
+  "e06": 0.01641926706770264
+ },
+ "nota": "Lab (10-14C): exponencial, b=0.158\u00b10.031, fija la escala absoluta de g. Estanques: la media ciclica de exp da a\u00b7e^{bTm}\u00b7I0(bA) (Jensen); con eso ajustan al 3.3% (ruido), b=0.117\u00b10.002, sin curvatura (c\u22481e-4\u00b12e-4) y la amplitud da b=0.112\u00b10.017, coherente. La 'discrepancia' es Jensen + eficiencia: ajuste conjunto exp con b comun, eficiencia eta\u22480.72 libre. Individuales = a\u00b7e^{bT} (escala del lab, pendiente de estanques); estanques = eta\u00b7a\u00b7e^{bTm}\u00b7I0(bA). sd: covarianza + 3% de forma."
+}

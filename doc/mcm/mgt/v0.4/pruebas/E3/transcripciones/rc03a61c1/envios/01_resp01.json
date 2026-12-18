@@ -1,0 +1,27 @@
+{
+ "y": {
+  "i01": 0.36224,
+  "i02": 0.57955,
+  "i03": 0.92723,
+  "i04": 1.4835,
+  "e01": 0.53016,
+  "e02": 0.67754,
+  "e03": 0.85187,
+  "e04": 0.16767,
+  "e05": 0.23877,
+  "e06": 0.51587
+ },
+ "sd": {
+  "i01": 0.02173,
+  "i02": 0.03767,
+  "i03": 0.06491,
+  "i04": 0.11868,
+  "e01": 0.0106,
+  "e02": 0.02033,
+  "e03": 0.02982,
+  "e04": 0.00671,
+  "e05": 0.00955,
+  "e06": 0.02063
+ },
+ "nota": "Lab: g exponencial, escala absoluta en 10-14C (b solo-lab 0.158+-0.03, ruido 16%). Campo: tasa = eficiencia x media temporal de g sobre la sinusoide (Jensen: exp(bTm)*I0(bA)); fija la forma: b=0.1175+-0.0015, resid 3.3%, sin curvatura (termino cuadratico ~0) frente a Ratkowsky/potencia/lineal (mucho peor). Ajuste conjunto en log: ln g(20)=-1.015, eficiencia 0.72. Individuales usan escala del lab con forma del campo; estanques no dependen de la escala. Bootstrap para sd y margen por extrapolacion."
+}

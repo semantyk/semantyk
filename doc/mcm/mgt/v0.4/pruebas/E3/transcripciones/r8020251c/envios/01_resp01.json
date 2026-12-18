@@ -1,0 +1,27 @@
+{
+ "y": {
+  "i01": 0.36428,
+  "i02": 0.58282,
+  "i03": 0.93246,
+  "i04": 1.49187,
+  "e01": 0.53016,
+  "e02": 0.67754,
+  "e03": 0.85187,
+  "e04": 0.16767,
+  "e05": 0.23877,
+  "e06": 0.51587
+ },
+ "sd": {
+  "i01": 0.01853,
+  "i02": 0.0314,
+  "i03": 0.0484,
+  "i04": 0.07367,
+  "e01": 0.00707,
+  "e02": 0.00925,
+  "e03": 0.01476,
+  "e04": 0.00185,
+  "e05": 0.00239,
+  "e06": 0.00979
+ },
+ "nota": "Lab (10-14C): nivel absoluto de g, pendiente ruidosa (b=0.158\u00b10.03). Estanques: crecimiento medio = eta*promedio de g sobre la sinusoide; la amplitud crece con T_media e infla la pendiente aparente (Jensen). Ajuste conjunto en log con media sinusoidal exacta: g=exp(c0+bT), b=0.1175/C (termino cuadratico nulo), eta=0.72\u00b10.04 fijada por el nivel del lab. Individuales = g(T); estanques = eta*media de g(Tm+A sen)."
+}

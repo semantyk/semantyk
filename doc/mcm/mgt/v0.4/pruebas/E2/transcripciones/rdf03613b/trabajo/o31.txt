@@ -1,0 +1,2 @@
+init [np.float64(765.0), np.float64(826.0), np.float64(829.0), np.float64(847.0), np.float64(851.0), np.float64(869.0), np.float64(878.0), 1083, 1116, 1116, 1133, 1138] 4
+final 1138 [np.float64(1120.0), np.float64(1120.0), np.float64(1120.0), np.float64(1120.0), np.float64(1120.0), np.float64(1122.0), np.float64(1122.0), np.float64(1122.0), np.float64(1124.0), 1133, np.float64(1133.0), 1138]

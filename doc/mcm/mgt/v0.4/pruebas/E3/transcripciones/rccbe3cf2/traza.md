@@ -1,0 +1,6 @@
+1 | leí enunciado, revision.md, consulta y cabeceras | dato | A: censura derecha a 390 (441/3000); B: truncamiento izq. 690 + censura der. 1160; hueco 390-690 sin datos -> necesito modelo paramétrico con verosimilitud conjunta
+2 | ajusté Weibull, lognormal, gamma y gamma generalizada por separado (A, B) y juntos | modelo | Weibull: A forma 2.17 escala 908; B forma 2.31 escala 884; conjunto LR=0.9 (2 gl) -> consistente; lognormal/gamma son inconsistentes (LR ~190/76). Gamma gen. conjunta solo mejora 0.3 logL -> Weibull basta. La "diferencia" entre estaciones es solo censura/truncamiento
+3 | Weibull conjunta k=2.260 (se rel 1.6%), lambda=875.7; chi2 binned A=9.2 (13 bins), B=13.1 (10 bins); fallas esperadas A 445 vs 441, B 3247 vs 3255 | medición | ajuste adecuado en ambas fuentes; no hay evidencia de lote distinto en B
+4 | comparé cuantiles con gamma generalizada conjunta | supuesto | diferencia <=1.8% (máxima en p=0.03 y p=0.99, extrapolación); la uso como incertidumbre de modelo sumada en cuadratura a la sd delta
+5 | escribí revision/01.md y envío resp01.json | objetivo | respuesta final salvo que el verificador rechace formato
+6 | envío 1 aceptado (formato válido) | objetivo | me quedo con este envío; no hay retroalimentación de error que justifique cambiarlo

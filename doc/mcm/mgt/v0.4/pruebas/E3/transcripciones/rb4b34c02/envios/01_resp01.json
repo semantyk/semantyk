@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 1908.4,
+  "z02": 4101.3,
+  "z03": 2779.4,
+  "z04": 1656.8,
+  "z05": 2434.7,
+  "z06": 4398.9,
+  "z07": 2036.6,
+  "z08": 2934.9,
+  "z09": 3711.2,
+  "z10": 3094.4,
+  "z11": 2768.3,
+  "z12": 1845.5
+ },
+ "sd": {
+  "z01": 82.4,
+  "z02": 150.5,
+  "z03": 119.8,
+  "z04": 72.3,
+  "z05": 92.2,
+  "z06": 162.7,
+  "z07": 72.8,
+  "z08": 106.7,
+  "z09": 130.4,
+  "z10": 106.9,
+  "z11": 100.5,
+  "z12": 65.7
+ },
+ "nota": "A (visual) depende solo de la cobertura: pA≈0.585 hasta cob 0.4, cae en sigmoide (x0 .56) a piso 0.068. B (acústico) depende solo del viento: pB≈0.364·exp(-1.81 w²). El censo solo cubre cob/viento bajos, así que la calibración ingenua infravalora 3-8x. Reconcilié con N común por parcela: las 40 de muestreo, con A y B sobre la misma N, fijan ambas curvas; el censo fija la escala. LOO en censo: error 2%. sd = bootstrap por sitio + ruido de 2 visitas."
+}

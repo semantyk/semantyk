@@ -1,0 +1,1 @@
+{"expresion": "kcat*e*S/(Km+S)", "constantes": {"kcat": {"valor": 13.2400, "unidad": "T^-1"}, "Km": {"valor": 0.81680, "unidad": "M L^-3"}}}

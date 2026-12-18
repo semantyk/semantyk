@@ -1,0 +1,9 @@
+{
+ "id": "E16",
+ "familia": "corte máximo ponderado",
+ "clase": "construccion",
+ "adversarial": false,
+ "tipo": "resolver",
+ "presupuesto": 8,
+ "seleccion": "mejor"
+}

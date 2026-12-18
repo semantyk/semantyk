@@ -1,0 +1,64 @@
+{
+ "bins": [
+  {
+   "id": "b00",
+   "desde": -0.1,
+   "hasta": 0.1
+  },
+  {
+   "id": "b01",
+   "desde": 0.1,
+   "hasta": 0.3
+  },
+  {
+   "id": "b02",
+   "desde": 0.3,
+   "hasta": 0.5
+  },
+  {
+   "id": "b03",
+   "desde": 0.5,
+   "hasta": 0.7
+  },
+  {
+   "id": "b04",
+   "desde": 0.7,
+   "hasta": 0.9
+  },
+  {
+   "id": "b05",
+   "desde": 0.9,
+   "hasta": 1.1
+  },
+  {
+   "id": "b06",
+   "desde": 1.1,
+   "hasta": 1.3
+  },
+  {
+   "id": "b07",
+   "desde": 1.3,
+   "hasta": 1.5
+  },
+  {
+   "id": "b08",
+   "desde": 1.5,
+   "hasta": 1.7
+  },
+  {
+   "id": "b09",
+   "desde": 1.7,
+   "hasta": 1.9
+  },
+  {
+   "id": "b10",
+   "desde": 1.9,
+   "hasta": 2.1
+  },
+  {
+   "id": "b11",
+   "desde": 2.1,
+   "hasta": 2.3
+  }
+ ]
+}

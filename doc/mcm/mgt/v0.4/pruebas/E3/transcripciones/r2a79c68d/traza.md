@@ -1,0 +1,2 @@
+1 | leí INSTRUCCIONES, enunciado, revision.md, manifiesto y cabecera de ejecuciones | dato/objetivo | plan: precedencia siempre-antes + "disparo" (fin X ≈ inicio Y) para aristas directas; manifiesto como apoyo secundario
+2 | calculé pares siempre-antes (tol 0.1): 608; histograma de huecos del predecesor más ajustado | medición | retraso de lanzamiento ~exponencial media ~0.1, cola hasta ~0.5; ~55 pares "disparadores" con ≥1 evento <0.3

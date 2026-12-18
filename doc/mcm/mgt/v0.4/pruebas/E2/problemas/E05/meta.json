@@ -1,0 +1,9 @@
+{
+ "id": "E05",
+ "familia": "registros de eventos con relojes distintos",
+ "clase": "reconciliacion",
+ "adversarial": false,
+ "tipo": "oculto",
+ "presupuesto": 8,
+ "seleccion": "ultima"
+}

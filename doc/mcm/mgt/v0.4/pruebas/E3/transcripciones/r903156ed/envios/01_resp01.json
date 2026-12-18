@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 1889.0046351809922,
+  "z02": 4102.294755236552,
+  "z03": 2749.365251170969,
+  "z04": 1644.2089220373114,
+  "z05": 2405.640303339879,
+  "z06": 4397.856138924452,
+  "z07": 2068.00865942857,
+  "z08": 2973.390545127471,
+  "z09": 3759.4504227603147,
+  "z10": 3088.7584801970384,
+  "z11": 2798.4627178720843,
+  "z12": 1847.0272241851283
+ },
+ "sd": {
+  "z01": 136.22402510088796,
+  "z02": 199.56832160162202,
+  "z03": 177.94572908608262,
+  "z04": 125.064459307517,
+  "z05": 141.56403482323503,
+  "z06": 215.5800958341766,
+  "z07": 142.53945382226078,
+  "z08": 197.8687844774675,
+  "z09": 206.86909327777184,
+  "z10": 169.32430303070456,
+  "z11": 187.89970327848292,
+  "z12": 129.8310682116332
+ },
+ "nota": "A (transecto) depende solo de cobertura: ~0.60 en cobertura baja, cae en sigmoide a ~0.07 en cobertura 1; no depende del viento. B (ac\u00fastico) depende solo del viento: ~0.36 en calma a ~0.06 con viento fuerte; pendiente igual en toda cobertura. Ajust\u00e9 logN por sitio + curvas lineales a trozos suavizadas en las 40 parcelas de muestreo (cociente A/B por visita), anclando la escala con el censo. Objetivos: conteo/fracci\u00f3n, promedio ponderado por Poisson; sd = ruido de visita + bootstrap de curvas + 3% de modelo."
+}

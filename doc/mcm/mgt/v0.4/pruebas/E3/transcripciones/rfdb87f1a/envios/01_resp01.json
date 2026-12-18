@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 1908.4,
+  "z02": 4101.3,
+  "z03": 2779.4,
+  "z04": 1656.8,
+  "z05": 2434.7,
+  "z06": 4398.9,
+  "z07": 2036.6,
+  "z08": 2934.9,
+  "z09": 3711.2,
+  "z10": 3094.4,
+  "z11": 2768.3,
+  "z12": 1845.5
+ },
+ "sd": {
+  "z01": 91.0,
+  "z02": 193.9,
+  "z03": 132.5,
+  "z04": 79.3,
+  "z05": 114.8,
+  "z06": 208.2,
+  "z07": 95.0,
+  "z08": 138.0,
+  "z09": 171.6,
+  "z10": 142.0,
+  "z11": 130.1,
+  "z12": 85.9
+ },
+ "nota": "A (transecto) depende solo de cobertura: sigmoide, meseta 0.58, piso 0.07, mitad en c=0.56; no de viento. B (acústico) depende solo de viento: log pB=-1.01-1.81w^2; sin efecto de cobertura (0.02±0.08). Censo (c y viento bajos) fija el nivel absoluto; muestreo (mismo N para A y B) fija la forma fuera de ese rango. Ajuste conjunto log-normal con N libre por sitio. LOO: A predicho desde B sin sesgo (sd 0.047). Objetivos: N = conteo/p ajustado, promedio de 2 visitas."
+}

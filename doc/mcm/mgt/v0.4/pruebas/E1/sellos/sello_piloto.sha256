@@ -1,0 +1,59 @@
+a93d5bfda0d64ca9b11da43619cef3b1eeb6c4b9519c495d5f8f48fedfa1ee7d  /mnt/project-files/mgt/rondas/E1/sellado/prediccion_piloto.md
+c69a9146f9b509bed1723239056047d2a51cff9a8f441b8be9b19617cd94b162  brazos/mgt.md
+e6192d4bff0ad928df062f2dec96c8112baf824f6ad31e62b64fe2fe12b6e4f4  brazos/placebo.md
+ae43f10d1503950360018b47b5ee9c30689d1beac8eb0737dd0c72e78e33284b  infra/prompt_resolutor.md
+0bdf7852d5ff6021fe50df1b8f458624ef6a8336320f5b18d963644124f9a9b1  infra/enviar.py
+4ce69242ad698aeac61853d2d971c2177144b016b72f2da6e081e810a9ee972c  problemas/0.2/meta.json
+5d8ff3554b4177e992805a0b13dd64e5318b43d14ce4af36af60b2ede810e9bc  problemas/1.1/meta.json
+0986e3bac407aeb95eaec66a3c7f1192b6c7d17731484d775bcbefd7f38d1c55  problemas/2.3/meta.json
+daa0153dde2048e1e1345c81b6e89f372b373062c617fa589655923a2c2e8daa  problemas/3.1/meta.json
+564f631f3f77ed57321ce96ec03005a61e5eb5a3282718f1ae2a04b4ad0ff0c9  problemas/4.3/meta.json
+9688b80d19c265db3744a0dccbe8b1182ced39963d96c17f07709bfb0162669a  problemas/5.1/meta.json
+2e2e31bda4176ac543b0133c92ab6e05f27ccb9d61be8672203e9cb44594eb3e  problemas/5.2/meta.json
+473b00407b6e3947010fec2bc95cc1207cbd65930f8fb814c1c309845aea2de3  problemas/0.2/publico/enunciado.md
+bd265b7cd804f4a80f7be6884c8a1219da65e74847b069416fce71e80a500ee0  problemas/0.2/publico/instancia.json
+clave 0.2: 5bdc1405f6bc288a6efe228c04d7b75d576c3165953162d60c866c07cec4cf95  ./__pycache__/verificar.cpython-313.pyc
+clave 0.2: 0a75f725d80c5e789aa6923bd6d57e1c5ff4f3ff34d1ea4da751641a4abedff0  ./calibrar.py
+clave 0.2: f482fa6a62e6e96c84fa1f9392aa23e84fb9c144a75533dd7c9334d99d60e76e  ./generar.py
+clave 0.2: bf5181acb5b6c18c823a9d97f96c8ca21190d25f8f8070a818e1530dd3641528  ./testigo.json
+clave 0.2: 3f0095c614e49bc744b9dbdfc8ca24b93adf0332375f5820494356b1f5cb40ea  ./verificar.py
+f395302e50992e194b438baa2dcc1bfaa70a21a1fd90ef0d81526259e0da0540  problemas/1.1/publico/enunciado.md
+clave 1.1: 5152e947321d97d00b04d08de038b86b1d4763d6dbd6b27cb73a78b4c7c19994  ./__pycache__/verificar.cpython-313.pyc
+clave 1.1: c75f09ea080e42454b5a4095016f29751a5aa74072d2c2b87b423d6f41e7e33e  ./calibrar.py
+clave 1.1: a7250ba2c9ff313fd7b2ba358c0bc5780b9dccbc89a02aa97295bb6554040109  ./verificar.py
+02d78c7b852ba6e41c3b3490b494d806c209e75e979d858ce15a4e6b11148ec2  problemas/2.3/publico/enunciado.md
+cac2277a280d530aa349bea6f8181107fe352e5bbfd15bbd0a40c4f02d500ac3  problemas/2.3/publico/pixeles.csv
+clave 2.3: 111c758f78d4d35e294d36204867b998f0ff5c36873e5903c833f021005c2c58  ./F1_base.txt
+clave 2.3: e38c8d150f1dc137e04ad330f5cd82ce5389591f885c378b04a58c7a5dd2b229  ./__pycache__/verificar.cpython-313.pyc
+clave 2.3: bc2163d18bd8c9e8d343126dd1c7a2910621d03ec26a293fd40b8fe3e2cdd5e3  ./calibrar.py
+clave 2.3: 05515e24b5c4558889f1f01347b5091037ea0e2386f3f650bf35da93d9d949af  ./generar.py
+clave 2.3: 965c25eb9b2f6668c9df67ac46d9b61cbe42613bdf91f815ceb53887bf5a064b  ./relaciones.json
+clave 2.3: 04d8065d2621ef586de9410da12c7b55ffceb35840df44d55cab79875510b733  ./verificar.py
+0689786e2bfd0579e8c91fef3504dff906b45b9bc5132130b576197c61153760  problemas/3.1/publico/enunciado.md
+clave 3.1: 44c8031cb036a7350d8b9b8603af662a4b9cdbd2f96e8d5de5af435c9c35da69  ./L0.txt
+clave 3.1: ab69bd38fd367d9dbfc99a9ecdeca3b50e9f97cafac3a0d0d59d5dcf8631acbc  ./__pycache__/disc.cpython-313.pyc
+clave 3.1: 8bb9e0d03975dd4dc5b984835ca90b68528834f6f417654f2da5ba29d016bff6  ./__pycache__/verificar.cpython-313.pyc
+clave 3.1: 142e85836f1422280ae0260f3dded02b4dc27f0c6869967111bdcd7e6a8cbbb6  ./base.py
+clave 3.1: 64521cd2267bbef5be5762d8f38f79168fc8454e0a8c17980489a9cb75d14b06  ./calibrar.py
+clave 3.1: 0bb36a997a2a980c588e8c6b743c777e745e8766d750cb75f71dd000c5b08a6d  ./disc.py
+clave 3.1: 111f5a79a048bad185fdf7aaa149e221343d8961d35714411422ce47289231a3  ./verificar.py
+c0c271526e1df700b422fd0346d28706384dc778a9d6b77232fe86ba76e0cace  problemas/4.3/publico/enunciado.md
+42ad677cd48603e35abc35ab7dc61e9149c470f4eae2f37ceef33b4f2a6237d3  problemas/4.3/publico/regimen_A.csv
+8f1e10c02de34769c5bc4270ff887b6b885d2d51d186c7eb5a6b3b41612ba355  problemas/4.3/publico/regimen_B.csv
+fc4349a0dd39c241512cad04f208e499eaade83cc10300fefa335ae000e7251d  problemas/4.3/publico/zona_x.csv
+clave 4.3: d02e098163b93eea80d8c631b51a5f09e279385a85b1172e402d896e4518cc91  ./__pycache__/verificar.cpython-313.pyc
+clave 4.3: 44864650b49f6dd23ee7b378ae60198b112cf2cc4232e3b82279740dbe2a57ee  ./calibrar.py
+clave 4.3: 3f5ddc94f63d532756271a6bae1020f95f3a151e3b87f7357716920b85ac7acf  ./generar.py
+clave 4.3: 8824771406f0c6b9566c3afe8096c6a99ea992c67ef15411e1204a41db17b774  ./verificar.py
+953ac0f21e7fc55ddb2f1f3a98c2b205fb57eadc92ac4cb2620d41247495be6d  problemas/5.1/publico/enunciado.md
+b188e9feef038beadbdc7748f86116d79f8abe4f131f6bef490df867d6f67cd5  problemas/5.1/publico/regimen_alto.csv
+e9412f2e984fc156a41b2a06626f1e1d7022679d657ed60e69d4b8b29931da8a  problemas/5.1/publico/regimen_bajo.csv
+5e4667a409af06ae5a59dd6ffa1f6ce2095e4e8b1e7673c85a04906b5b5256e0  problemas/5.1/publico/zona_x.csv
+clave 5.1: a8caa91e431a3764eb7451754a7a293b0cb076d60ebc54fa3dafbf2b7654d3ed  ./base.csv
+clave 5.1: 46f9466e556653def6c0a69bf3c9807a60fc87008dac4ffe40e0800177f2314f  ./calibrar.py
+clave 5.1: 39c82c042a0f8271bdd59d915947b3b427330a0c23ce08f12320da973d7f74d6  ./generar.py
+clave 5.1: d16dd515b3a616362c02b383fb354ee96c153b9ad05d5b4f7d400ac742d8ab84  ./ley.json
+clave 5.1: 756260f5cf91265b35c391ec030cc8d0b3981470ec2f5e6c09c52760eb4e0a40  ./semilla.txt
+clave 5.1: ff45b43d2abe959c71588f8aede89901bab0c85e1d42622336586706b41b66bf  ./testigo.csv
+clave 5.1: 39793c8bd4c80444abbd05f663470e469079b84c9ecc25679996afb1653213a8  ./verificar.py
+clave 5.1: ff45b43d2abe959c71588f8aede89901bab0c85e1d42622336586706b41b66bf  ./zona_real.csv

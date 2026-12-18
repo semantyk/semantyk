@@ -1,0 +1,25 @@
+{
+ "id": "K08",
+ "peldano": "D3",
+ "verdad": "24.9*(310/T)**2*exp(310/T)/(exp(310/T)-1)**2",
+ "ruido": 0.01,
+ "conocidas": [
+  [
+   "A temperatura alta se ha medido C ≈ 24.9.",
+   "24.9+0*T"
+  ],
+  [
+   "A temperatura baja se ha medido C ≈ 24.9·(310/T)²·exp(−310/T).",
+   "24.9*(310/T)**2*exp(-310/T)"
+  ]
+ ],
+ "falsa": false,
+ "variables": {
+  "T": "K"
+ },
+ "objetivo": "C",
+ "e0": 83.0562756749853,
+ "e1": 0.002,
+ "e_base": 83.0562756749853,
+ "e_testigo": 1.222328787907064e-08
+}

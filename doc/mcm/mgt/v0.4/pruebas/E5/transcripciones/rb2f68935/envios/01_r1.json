@@ -1,0 +1,1 @@
+{"expresion": "K*n0*exp(r*t)/(K + n0*(exp(r*t) - 1))", "constantes": {"r": {"valor": 0.8, "unidad": "T^-1"}, "K": {"valor": 4977.7, "unidad": "1"}}}

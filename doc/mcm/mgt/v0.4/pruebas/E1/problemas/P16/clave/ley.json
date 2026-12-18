@@ -1,0 +1,17 @@
+{
+  "mecanismo": "dos_vias",
+  "tipo_z": "fase",
+  "parametros": {
+    "g1": 0.6008628115782769,
+    "g2": 1.2015174017905856,
+    "t1": 0.14177525008111702,
+    "t2": 0.004460703222488732
+  },
+  "x_L": 3.0564596604814303,
+  "x_H": 470.06858190414937,
+  "intentos_muestreo": 3,
+  "err_relativo_medio_base": 1.6049208227894836,
+  "err_relativo_medio_referencia": 0.004271979443833525,
+  "linea_base": "potencias en la mitad exterior de cada régimen + transición logística en log x ajustada",
+  "ruido_relativo": 0.01
+}

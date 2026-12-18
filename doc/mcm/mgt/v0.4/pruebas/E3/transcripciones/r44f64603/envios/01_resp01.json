@@ -1,0 +1,31 @@
+{
+ "y": {
+  "q01": 62.05,
+  "q02": 192.844,
+  "q03": 69.748,
+  "q04": 179.767,
+  "q05": 92.614,
+  "q06": 217.395,
+  "q07": 39.351,
+  "q08": 167.966,
+  "q09": 34.799,
+  "q10": 173.846,
+  "q11": 41.076,
+  "q12": 184.918
+ },
+ "sd": {
+  "q01": 0.951,
+  "q02": 1.113,
+  "q03": 1.174,
+  "q04": 1.219,
+  "q05": 1.392,
+  "q06": 1.419,
+  "q07": 1.486,
+  "q08": 1.594,
+  "q09": 1.604,
+  "q10": 1.766,
+  "q11": 1.894,
+  "q12": 2.221
+ },
+ "nota": "Registrado AB = T(c)+o(t_llegada), BA = T(c)-o(t_salida), o = reloj B - reloj A. Carga y tiempo estan confundidos (r=0.96), pero el signo opuesto de o en cada sentido los separa. Ajuste conjunto (MCO, 440 envios): T(c)=98.10+1.291c+0.1284c^2 min; o(t)=-5.84-1.615*dia (reloj B atrasa ~1.6 min/dia, lineal, sin saltos; residuos por dia <1.5 min). sigma ruido 2.06. Extrapolo o lineal a dias 30-42; sd incluye parametros y diferencia con deriva cuadratica."
+}

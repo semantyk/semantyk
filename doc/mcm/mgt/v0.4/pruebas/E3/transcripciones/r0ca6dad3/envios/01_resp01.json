@@ -1,0 +1,27 @@
+{
+ "y": {
+  "i01": 0.36223607539791464,
+  "i02": 0.5795494286432807,
+  "i03": 0.9272338208495476,
+  "i04": 1.4835016929271179,
+  "e01": 0.5301586403196795,
+  "e02": 0.677535543599294,
+  "e03": 0.8518689260797235,
+  "e04": 0.16766651055208767,
+  "e05": 0.23876582465680615,
+  "e06": 0.5158707933419098
+ },
+ "sd": {
+  "i01": 0.0204140855403141,
+  "i02": 0.03462601694307993,
+  "i03": 0.053743716918622696,
+  "i04": 0.08258298152491704,
+  "e01": 0.007472717496327702,
+  "e02": 0.00941673256244271,
+  "e03": 0.01495652147979248,
+  "e04": 0.0018766085564337076,
+  "e05": 0.0020140841953937955,
+  "e06": 0.009926495085380155
+ },
+ "nota": "Lab (10-14C): g exponencial, pendiente ruidosa 0.158. Estanques: Tm y amplitud correlacionadas 0.95; la aparente curvatura es efecto Jensen. Ajuste conjunto g=exp(a+bT), tasa estanque=eff*media de g sobre la sinusoide (=eff*g(Tm)*I0(bA)), b=0.1175, eff=0.72. Curvatura cuadratica en log g ~0 (2e-5+-2.6e-4) y sin optimo termico hasta ~35C. Lab fija escala/eficiencia, estanques fijan b. sd por bootstrap parametrico x1.2."
+}

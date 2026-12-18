@@ -1,0 +1,31 @@
+{
+ "y": {
+  "q01": 62.05,
+  "q02": 192.84,
+  "q03": 69.75,
+  "q04": 179.77,
+  "q05": 92.62,
+  "q06": 217.39,
+  "q07": 39.35,
+  "q08": 167.96,
+  "q09": 34.8,
+  "q10": 173.84,
+  "q11": 41.08,
+  "q12": 184.92
+ },
+ "sd": {
+  "q01": 0.9,
+  "q02": 1.07,
+  "q03": 1.13,
+  "q04": 1.18,
+  "q05": 1.36,
+  "q06": 1.39,
+  "q07": 1.46,
+  "q08": 1.57,
+  "q09": 1.58,
+  "q10": 1.74,
+  "q11": 1.87,
+  "q12": 2.2
+ },
+ "nota": "Registrado AB = T(c)+o(t), BA = T(c)-o(t), con o = reloj B - reloj A. Ajuste conjunto MCO (440 envíos): T=98.10+1.291c+0.1284c^2 min; o(t)=-5.85-1.121*t/1000 min (deriva lineal de B, ~-1.6 min/día), t en reloj A (llegada para AB, salida corregida para BA). sigma ruido 2.06. Se extrapola o a días 30-42. sd = parámetros + diferencia con deriva cuadrática."
+}

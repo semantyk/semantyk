@@ -1,0 +1,1614 @@
+{
+ "tema": "inventario",
+ "cats": [
+  {
+   "nombre": "Fijación",
+   "cod": "C63"
+  },
+  {
+   "nombre": "Tubería",
+   "cod": "C98"
+  },
+  {
+   "nombre": "Eléctrico",
+   "cod": "C30"
+  },
+  {
+   "nombre": "Pintura",
+   "cod": "C33"
+  },
+  {
+   "nombre": "Herrajes",
+   "cod": "C28"
+  },
+  {
+   "nombre": "Adhesivos",
+   "cod": "C08"
+  },
+  {
+   "nombre": "Iluminación",
+   "cod": "C82"
+  },
+  {
+   "nombre": "Jardinería",
+   "cod": "C66"
+  },
+  {
+   "nombre": "Seguridad",
+   "cod": "C22"
+  },
+  {
+   "nombre": "Limpieza",
+   "cod": "C95"
+  },
+  {
+   "nombre": "Empaque",
+   "cod": "C45"
+  },
+  {
+   "nombre": "Medición",
+   "cod": "C71"
+  },
+  {
+   "nombre": "Herramienta manual",
+   "cod": "C64"
+  },
+  {
+   "nombre": "Lubricantes",
+   "cod": "C20"
+  },
+  {
+   "nombre": "Sellado",
+   "cod": "C70"
+  }
+ ],
+ "items": [
+  {
+   "nombre": "Abrazadera industrial",
+   "cat": 7,
+   "attr": 2486,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    0
+   ],
+   "faltaA": true,
+   "faltaB": false,
+   "codA": "SKU-0222",
+   "idB": 6730
+  },
+  {
+   "nombre": "Válvula térmico",
+   "cat": 3,
+   "attr": 18088,
+   "homonimo": 1,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    1,
+    8,
+    14
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0693",
+   "idB": 2713
+  },
+  {
+   "nombre": "Válvula térmico",
+   "cat": 1,
+   "attr": 21331,
+   "homonimo": 1,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    8
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0188",
+   "idB": 7796
+  },
+  {
+   "nombre": "Arandela doble",
+   "cat": 4,
+   "attr": 22842,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    1,
+    13
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0475",
+   "idB": 3426
+  },
+  {
+   "nombre": "Sello ligero",
+   "cat": 8,
+   "attr": 5809,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    17
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0284",
+   "idB": 3191
+  },
+  {
+   "nombre": "Bisagra flexible",
+   "cat": 6,
+   "attr": 9746,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    6,
+    7
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0513",
+   "idB": 4428
+  },
+  {
+   "nombre": "Polea flexible",
+   "cat": 3,
+   "attr": 6251,
+   "homonimo": 2,
+   "enA": true,
+   "enB": true,
+   "agentes": [],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0864",
+   "idB": 7931
+  },
+  {
+   "nombre": "Válvula de acero",
+   "cat": 7,
+   "attr": 13799,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    2
+   ],
+   "faltaA": true,
+   "faltaB": false,
+   "codA": "SKU-0354",
+   "idB": 8902
+  },
+  {
+   "nombre": "Brocha de acero",
+   "cat": 12,
+   "attr": 17571,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    2,
+    4,
+    15
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0678",
+   "idB": 9685
+  },
+  {
+   "nombre": "Tornillo reforzado",
+   "cat": 0,
+   "attr": 1375,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    7,
+    15
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0228",
+   "idB": 7636
+  },
+  {
+   "nombre": "Tuerca industrial",
+   "cat": 2,
+   "attr": 6145,
+   "enA": false,
+   "enB": true,
+   "agentes": [
+    11,
+    14
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": null,
+   "idB": 2200
+  },
+  {
+   "nombre": "Manguera galvanizado",
+   "cat": 13,
+   "attr": 20297,
+   "enA": true,
+   "enB": true,
+   "agentes": [],
+   "faltaA": false,
+   "faltaB": true,
+   "codA": "SKU-0244",
+   "idB": 5777
+  },
+  {
+   "nombre": "Resorte compacto",
+   "cat": 13,
+   "attr": 9641,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    12,
+    13
+   ],
+   "faltaA": true,
+   "faltaB": false,
+   "codA": "SKU-0362",
+   "idB": 7335
+  },
+  {
+   "nombre": "Cinta de acero",
+   "cat": 14,
+   "attr": 20193,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    15,
+    16
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0877",
+   "idB": 8918
+  },
+  {
+   "nombre": "Sello térmico",
+   "cat": 10,
+   "attr": 9680,
+   "enA": false,
+   "enB": true,
+   "agentes": [
+    14
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": null,
+   "idB": 3892
+  },
+  {
+   "nombre": "Candado industrial",
+   "cat": 2,
+   "attr": 12681,
+   "enA": true,
+   "enB": false,
+   "agentes": [
+    10,
+    15
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0379",
+   "idB": null
+  },
+  {
+   "nombre": "Bisagra galvanizado",
+   "cat": 11,
+   "attr": 21794,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    1
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0958",
+   "idB": 6107
+  },
+  {
+   "nombre": "Conector de acero",
+   "cat": 6,
+   "attr": 12952,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    5,
+    12
+   ],
+   "faltaA": true,
+   "faltaB": false,
+   "codA": "SKU-0426",
+   "idB": 2186
+  },
+  {
+   "nombre": "Polea de latón",
+   "cat": 8,
+   "attr": 13664,
+   "enA": true,
+   "enB": false,
+   "agentes": [
+    15
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0540",
+   "idB": null
+  },
+  {
+   "nombre": "Lija ligero",
+   "cat": 0,
+   "attr": 10927,
+   "enA": true,
+   "enB": false,
+   "agentes": [],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0651",
+   "idB": null
+  },
+  {
+   "nombre": "Tuerca de latón",
+   "cat": 13,
+   "attr": 10957,
+   "enA": true,
+   "enB": false,
+   "agentes": [
+    1
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0253",
+   "idB": null
+  },
+  {
+   "nombre": "Polea flexible",
+   "cat": 3,
+   "attr": 3736,
+   "homonimo": 2,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    9
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0727",
+   "idB": 8736
+  },
+  {
+   "nombre": "Resorte reforzado",
+   "cat": 10,
+   "attr": 2222,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    7
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0363",
+   "idB": 9704
+  },
+  {
+   "nombre": "Tornillo ligero",
+   "cat": 1,
+   "attr": 10766,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    1,
+    14,
+    16
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0671",
+   "idB": 8380
+  },
+  {
+   "nombre": "Válvula galvanizado",
+   "cat": 11,
+   "attr": 6526,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    2,
+    11
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0687",
+   "idB": 8500
+  },
+  {
+   "nombre": "Tornillo doble",
+   "cat": 13,
+   "attr": 11866,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    5
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0542",
+   "idB": 8265
+  },
+  {
+   "nombre": "Tornillo compacto",
+   "cat": 14,
+   "attr": 7008,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    13,
+    17
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0174",
+   "idB": 3081
+  },
+  {
+   "nombre": "Bisagra reforzado",
+   "cat": 0,
+   "attr": 19776,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    14
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0145",
+   "idB": 9837
+  },
+  {
+   "nombre": "Brocha doble",
+   "cat": 7,
+   "attr": 10238,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    12
+   ],
+   "faltaA": false,
+   "faltaB": true,
+   "codA": "SKU-0269",
+   "idB": 7483
+  },
+  {
+   "nombre": "Resorte de acero",
+   "cat": 14,
+   "attr": 8412,
+   "enA": true,
+   "enB": false,
+   "agentes": [
+    1,
+    9,
+    10
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0515",
+   "idB": null
+  },
+  {
+   "nombre": "Válvula ligero",
+   "cat": 12,
+   "attr": 22915,
+   "enA": true,
+   "enB": true,
+   "agentes": [],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0491",
+   "idB": 8367
+  },
+  {
+   "nombre": "Válvula industrial",
+   "cat": 1,
+   "attr": 2535,
+   "enA": true,
+   "enB": false,
+   "agentes": [
+    2,
+    6,
+    7
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0470",
+   "idB": null
+  },
+  {
+   "nombre": "Lija industrial",
+   "cat": 4,
+   "attr": 20810,
+   "enA": true,
+   "enB": true,
+   "agentes": [
+    1,
+    11,
+    12
+   ],
+   "faltaA": false,
+   "faltaB": false,
+   "codA": "SKU-0101",
+   "idB": 6550
+  }
+ ],
+ "agentes": [
+  {
+   "nombre": "Pablo",
+   "ap1": "Cabrera",
+   "ap2": "Mora",
+   "ciudad": "Bahía Nutria",
+   "idB": 26
+  },
+  {
+   "nombre": "Alba",
+   "ap1": "Serrano",
+   "ap2": "Paredes",
+   "ciudad": "Monte Tejón",
+   "idB": 39
+  },
+  {
+   "nombre": "Ramón",
+   "ap1": "Toledo",
+   "ap2": "Ochoa",
+   "ciudad": "Puerto Lince",
+   "idB": 72
+  },
+  {
+   "nombre": "Clara",
+   "ap1": "Serrano",
+   "ap2": "Salas",
+   "ciudad": "Puerto Lince",
+   "idB": 47
+  },
+  {
+   "nombre": "Celia",
+   "ap1": "Pardo",
+   "ap2": "Rivas",
+   "ciudad": "Llano Zorzal",
+   "idB": 53
+  },
+  {
+   "nombre": "Celia",
+   "ap1": "Peña",
+   "ap2": "Ríos",
+   "ciudad": "Llano Zorzal",
+   "idB": 89
+  },
+  {
+   "nombre": "Inés",
+   "ap1": "Núñez",
+   "ap2": "Aguilar",
+   "ciudad": "Llano Zorzal",
+   "idB": 23
+  },
+  {
+   "nombre": "Jorge",
+   "ap1": "Pardo",
+   "ap2": "Núñez",
+   "ciudad": "Llano Zorzal",
+   "idB": 31
+  },
+  {
+   "nombre": "Pablo",
+   "ap1": "Núñez",
+   "ap2": "Solís",
+   "ciudad": "Cerro Halcón",
+   "idB": 65
+  },
+  {
+   "nombre": "Gael",
+   "ap1": "Rojas",
+   "ap2": "Ríos",
+   "ciudad": "Cerro Halcón",
+   "idB": 22
+  },
+  {
+   "nombre": "Lucía",
+   "ap1": "Rivas",
+   "ap2": "Vega",
+   "ciudad": "Monte Tejón",
+   "idB": 83
+  },
+  {
+   "nombre": "Gael",
+   "ap1": "Quiroga",
+   "ap2": "Peña",
+   "ciudad": "Bahía Nutria",
+   "idB": 52
+  },
+  {
+   "nombre": "Sofía",
+   "ap1": "Serrano",
+   "ap2": "Paredes",
+   "ciudad": "Puerto Lince",
+   "idB": 12
+  },
+  {
+   "nombre": "Gael",
+   "ap1": "Ochoa",
+   "ap2": "Aguilar",
+   "ciudad": "Monte Tejón",
+   "idB": 64
+  },
+  {
+   "nombre": "Rosa",
+   "ap1": "Salas",
+   "ap2": "Mora",
+   "ciudad": "Llano Zorzal",
+   "idB": 78
+  },
+  {
+   "nombre": "Andrés",
+   "ap1": "Varela",
+   "ap2": "Rivas",
+   "ciudad": "Valle Garza",
+   "idB": 68
+  },
+  {
+   "nombre": "Jorge",
+   "ap1": "Gálvez",
+   "ap2": "Vega",
+   "ciudad": "Bahía Nutria",
+   "idB": 79
+  },
+  {
+   "nombre": "Rosa",
+   "ap1": "Vega",
+   "ap2": "Fuentes",
+   "ciudad": "Monte Tejón",
+   "idB": 55
+  }
+ ],
+ "sitios": [
+  {
+   "nombre": "Topacio",
+   "region": "Norte",
+   "cap": 5200,
+   "resp": 0,
+   "idB": 73
+  },
+  {
+   "nombre": "Arce",
+   "region": "Centro",
+   "cap": 2300,
+   "resp": 6,
+   "idB": 37
+  },
+  {
+   "nombre": "Granate",
+   "region": "Oriente",
+   "cap": 4600,
+   "resp": 4,
+   "idB": 61
+  },
+  {
+   "nombre": "Marfil",
+   "region": "Sur",
+   "cap": 600,
+   "resp": 12,
+   "idB": 68
+  },
+  {
+   "nombre": "Ámbar",
+   "region": "Centro",
+   "cap": 1100,
+   "resp": 10,
+   "idB": 77
+  },
+  {
+   "nombre": "Ocre",
+   "region": "Poniente",
+   "cap": 1400,
+   "resp": 3,
+   "idB": 16
+  },
+  {
+   "nombre": "Índigo",
+   "region": "Centro",
+   "cap": 6000,
+   "resp": 2,
+   "idB": 59
+  },
+  {
+   "nombre": "Olmo",
+   "region": "Sur",
+   "cap": 1400,
+   "resp": 2,
+   "idB": 72
+  },
+  {
+   "nombre": "Pizarra",
+   "region": "Poniente",
+   "cap": 600,
+   "resp": 5,
+   "idB": 36
+  },
+  {
+   "nombre": "Ébano",
+   "region": "Oriente",
+   "cap": 2700,
+   "resp": 15,
+   "idB": 96
+  },
+  {
+   "nombre": "Basalto",
+   "region": "Norte",
+   "cap": 3000,
+   "resp": 10,
+   "idB": 27
+  },
+  {
+   "nombre": "Cuarzo",
+   "region": "Oriente",
+   "cap": 1000,
+   "resp": 16,
+   "idB": 40
+  },
+  {
+   "nombre": "Sauce",
+   "region": "Norte",
+   "cap": 5900,
+   "resp": 12,
+   "idB": 63
+  },
+  {
+   "nombre": "Ónix",
+   "region": "Norte",
+   "cap": 1800,
+   "resp": 5,
+   "idB": 84
+  },
+  {
+   "nombre": "Cobalto",
+   "region": "Sur",
+   "cap": 900,
+   "resp": 5,
+   "idB": 83
+  }
+ ],
+ "eventos": [
+  {
+   "folio": 42671,
+   "item": 0,
+   "sitio": 11,
+   "fecha": "2031-06-05",
+   "cant": 38
+  },
+  {
+   "folio": 86446,
+   "item": 0,
+   "sitio": 9,
+   "fecha": "2031-03-15",
+   "cant": 3
+  },
+  {
+   "folio": 40640,
+   "item": 0,
+   "sitio": 13,
+   "fecha": "2031-03-23",
+   "cant": 32
+  },
+  {
+   "folio": 10300,
+   "item": 1,
+   "sitio": 3,
+   "fecha": "2031-03-02",
+   "cant": 39
+  },
+  {
+   "folio": 48974,
+   "item": 1,
+   "sitio": 7,
+   "fecha": "2031-03-23",
+   "cant": 52
+  },
+  {
+   "folio": 12138,
+   "item": 1,
+   "sitio": 10,
+   "fecha": "2031-02-19",
+   "cant": 52
+  },
+  {
+   "folio": 38452,
+   "item": 1,
+   "sitio": 10,
+   "fecha": "2031-02-26",
+   "cant": 22
+  },
+  {
+   "folio": 31821,
+   "item": 1,
+   "sitio": 12,
+   "fecha": "2031-04-22",
+   "cant": 53,
+   "sitio_faltaA": true
+  },
+  {
+   "folio": 52843,
+   "item": 2,
+   "sitio": 3,
+   "fecha": "2031-01-14",
+   "cant": 53
+  },
+  {
+   "folio": 21237,
+   "item": 2,
+   "sitio": 2,
+   "fecha": "2031-06-22",
+   "cant": 13
+  },
+  {
+   "folio": 98660,
+   "item": 2,
+   "sitio": 14,
+   "fecha": "2031-01-07",
+   "cant": 39
+  },
+  {
+   "folio": 85270,
+   "item": 2,
+   "sitio": 7,
+   "fecha": "2031-05-15",
+   "cant": 26
+  },
+  {
+   "folio": 14159,
+   "item": 2,
+   "sitio": 8,
+   "fecha": "2031-01-02",
+   "cant": 52
+  },
+  {
+   "folio": 71175,
+   "item": 3,
+   "sitio": 1,
+   "fecha": "2031-05-11",
+   "cant": 44
+  },
+  {
+   "folio": 91806,
+   "item": 4,
+   "sitio": 7,
+   "fecha": "2031-01-13",
+   "cant": 12
+  },
+  {
+   "folio": 15821,
+   "item": 4,
+   "sitio": 0,
+   "fecha": "2031-06-03",
+   "cant": 9
+  },
+  {
+   "folio": 56968,
+   "item": 4,
+   "sitio": 11,
+   "fecha": "2031-01-18",
+   "cant": 50
+  },
+  {
+   "folio": 79373,
+   "item": 5,
+   "sitio": 0,
+   "fecha": "2031-06-20",
+   "cant": 16
+  },
+  {
+   "folio": 62766,
+   "item": 5,
+   "sitio": 13,
+   "fecha": "2031-06-16",
+   "cant": 19
+  },
+  {
+   "folio": 34708,
+   "item": 5,
+   "sitio": 2,
+   "fecha": "2031-06-01",
+   "cant": 52
+  },
+  {
+   "folio": 54075,
+   "item": 5,
+   "sitio": 5,
+   "fecha": "2031-06-02",
+   "cant": 36
+  },
+  {
+   "folio": 85551,
+   "item": 5,
+   "sitio": 3,
+   "fecha": "2031-05-02",
+   "cant": 26
+  },
+  {
+   "folio": 67989,
+   "item": 6,
+   "sitio": 8,
+   "fecha": "2031-03-19",
+   "cant": 55
+  },
+  {
+   "folio": 30734,
+   "item": 6,
+   "sitio": 11,
+   "fecha": "2031-03-07",
+   "cant": 3
+  },
+  {
+   "folio": 49086,
+   "item": 6,
+   "sitio": 10,
+   "fecha": "2031-06-22",
+   "cant": 37
+  },
+  {
+   "folio": 14421,
+   "item": 6,
+   "sitio": 5,
+   "fecha": "2031-05-10",
+   "cant": 2
+  },
+  {
+   "folio": 43682,
+   "item": 7,
+   "sitio": 0,
+   "fecha": "2031-03-08",
+   "cant": 10
+  },
+  {
+   "folio": 17461,
+   "item": 7,
+   "sitio": 8,
+   "fecha": "2031-06-15",
+   "cant": 37
+  },
+  {
+   "folio": 63177,
+   "item": 7,
+   "sitio": 9,
+   "fecha": "2031-06-06",
+   "cant": 4
+  },
+  {
+   "folio": 83584,
+   "item": 7,
+   "sitio": 4,
+   "fecha": "2031-05-03",
+   "cant": 35
+  },
+  {
+   "folio": 41121,
+   "item": 8,
+   "sitio": 1,
+   "fecha": "2031-04-20",
+   "cant": 49
+  },
+  {
+   "folio": 43182,
+   "item": 8,
+   "sitio": 0,
+   "fecha": "2031-02-23",
+   "cant": 19
+  },
+  {
+   "folio": 26062,
+   "item": 8,
+   "sitio": 11,
+   "fecha": "2031-06-23",
+   "cant": 50
+  },
+  {
+   "folio": 73988,
+   "item": 9,
+   "sitio": 0,
+   "fecha": "2031-06-04",
+   "cant": 55
+  },
+  {
+   "folio": 90362,
+   "item": 9,
+   "sitio": 7,
+   "fecha": "2031-06-07",
+   "cant": 38
+  },
+  {
+   "folio": 19883,
+   "item": 9,
+   "sitio": 7,
+   "fecha": "2031-04-26",
+   "cant": 30
+  },
+  {
+   "folio": 69049,
+   "item": 9,
+   "sitio": 7,
+   "fecha": "2031-05-23",
+   "cant": 21
+  },
+  {
+   "folio": 88072,
+   "item": 9,
+   "sitio": 9,
+   "fecha": "2031-03-24",
+   "cant": 57
+  },
+  {
+   "folio": 90681,
+   "item": 9,
+   "sitio": 13,
+   "fecha": "2031-02-10",
+   "cant": 41
+  },
+  {
+   "folio": 86652,
+   "item": 10,
+   "sitio": 14,
+   "fecha": "2031-02-15",
+   "cant": 28
+  },
+  {
+   "folio": 15532,
+   "item": 10,
+   "sitio": 6,
+   "fecha": "2031-04-04",
+   "cant": 43
+  },
+  {
+   "folio": 27537,
+   "item": 11,
+   "sitio": 1,
+   "fecha": "2031-01-17",
+   "cant": 4
+  },
+  {
+   "folio": 44495,
+   "item": 11,
+   "sitio": 14,
+   "fecha": "2031-01-26",
+   "cant": 56
+  },
+  {
+   "folio": 17034,
+   "item": 12,
+   "sitio": 8,
+   "fecha": "2031-04-02",
+   "cant": 9
+  },
+  {
+   "folio": 67221,
+   "item": 12,
+   "sitio": 1,
+   "fecha": "2031-04-27",
+   "cant": 24
+  },
+  {
+   "folio": 42196,
+   "item": 12,
+   "sitio": 8,
+   "fecha": "2031-05-21",
+   "cant": 19
+  },
+  {
+   "folio": 36706,
+   "item": 12,
+   "sitio": 6,
+   "fecha": "2031-04-13",
+   "cant": 52
+  },
+  {
+   "folio": 42718,
+   "item": 13,
+   "sitio": 12,
+   "fecha": "2031-04-17",
+   "cant": 34
+  },
+  {
+   "folio": 84228,
+   "item": 13,
+   "sitio": 4,
+   "fecha": "2031-02-03",
+   "cant": 44
+  },
+  {
+   "folio": 10660,
+   "item": 13,
+   "sitio": 2,
+   "fecha": "2031-05-04",
+   "cant": 26,
+   "sitio_faltaA": true
+  },
+  {
+   "folio": 60179,
+   "item": 13,
+   "sitio": 4,
+   "fecha": "2031-03-24",
+   "cant": 54
+  },
+  {
+   "folio": 15556,
+   "item": 13,
+   "sitio": 8,
+   "fecha": "2031-03-03",
+   "cant": 50
+  },
+  {
+   "folio": 95520,
+   "item": 14,
+   "sitio": 13,
+   "fecha": "2031-05-19",
+   "cant": 47
+  },
+  {
+   "folio": 56686,
+   "item": 14,
+   "sitio": 8,
+   "fecha": "2031-05-26",
+   "cant": 32
+  },
+  {
+   "folio": 37886,
+   "item": 14,
+   "sitio": 7,
+   "fecha": "2031-06-19",
+   "cant": 35
+  },
+  {
+   "folio": 71137,
+   "item": 14,
+   "sitio": 10,
+   "fecha": "2031-04-19",
+   "cant": 34
+  },
+  {
+   "folio": 45582,
+   "item": 15,
+   "sitio": 2,
+   "fecha": "2031-03-17",
+   "cant": 38
+  },
+  {
+   "folio": 86056,
+   "item": 15,
+   "sitio": 13,
+   "fecha": "2031-03-01",
+   "cant": 47
+  },
+  {
+   "folio": 33924,
+   "item": 15,
+   "sitio": 12,
+   "fecha": "2031-01-02",
+   "cant": 21
+  },
+  {
+   "folio": 24721,
+   "item": 15,
+   "sitio": 11,
+   "fecha": "2031-06-07",
+   "cant": 49
+  },
+  {
+   "folio": 76288,
+   "item": 15,
+   "sitio": 11,
+   "fecha": "2031-04-20",
+   "cant": 43
+  },
+  {
+   "folio": 17502,
+   "item": 16,
+   "sitio": 11,
+   "fecha": "2031-02-26",
+   "cant": 8
+  },
+  {
+   "folio": 83770,
+   "item": 16,
+   "sitio": 10,
+   "fecha": "2031-03-08",
+   "cant": 46
+  },
+  {
+   "folio": 84427,
+   "item": 16,
+   "sitio": 13,
+   "fecha": "2031-03-10",
+   "cant": 33
+  },
+  {
+   "folio": 49240,
+   "item": 16,
+   "sitio": 6,
+   "fecha": "2031-06-04",
+   "cant": 60
+  },
+  {
+   "folio": 96662,
+   "item": 16,
+   "sitio": 8,
+   "fecha": "2031-03-08",
+   "cant": 19
+  },
+  {
+   "folio": 62699,
+   "item": 17,
+   "sitio": 12,
+   "fecha": "2031-04-28",
+   "cant": 59
+  },
+  {
+   "folio": 85997,
+   "item": 17,
+   "sitio": 10,
+   "fecha": "2031-06-04",
+   "cant": 52,
+   "sitio_faltaA": true
+  },
+  {
+   "folio": 31773,
+   "item": 17,
+   "sitio": 8,
+   "fecha": "2031-02-22",
+   "cant": 16
+  },
+  {
+   "folio": 72874,
+   "item": 17,
+   "sitio": 9,
+   "fecha": "2031-04-03",
+   "cant": 22
+  },
+  {
+   "folio": 33717,
+   "item": 17,
+   "sitio": 10,
+   "fecha": "2031-01-14",
+   "cant": 58
+  },
+  {
+   "folio": 61479,
+   "item": 18,
+   "sitio": 8,
+   "fecha": "2031-06-19",
+   "cant": 2
+  },
+  {
+   "folio": 17566,
+   "item": 18,
+   "sitio": 9,
+   "fecha": "2031-02-19",
+   "cant": 20
+  },
+  {
+   "folio": 18992,
+   "item": 18,
+   "sitio": 8,
+   "fecha": "2031-02-15",
+   "cant": 57
+  },
+  {
+   "folio": 35580,
+   "item": 19,
+   "sitio": 2,
+   "fecha": "2031-01-07",
+   "cant": 26
+  },
+  {
+   "folio": 13899,
+   "item": 20,
+   "sitio": 12,
+   "fecha": "2031-06-09",
+   "cant": 55
+  },
+  {
+   "folio": 43679,
+   "item": 20,
+   "sitio": 14,
+   "fecha": "2031-04-12",
+   "cant": 8
+  },
+  {
+   "folio": 35499,
+   "item": 20,
+   "sitio": 10,
+   "fecha": "2031-06-19",
+   "cant": 15
+  },
+  {
+   "folio": 66328,
+   "item": 20,
+   "sitio": 11,
+   "fecha": "2031-02-17",
+   "cant": 52
+  },
+  {
+   "folio": 28382,
+   "item": 21,
+   "sitio": 9,
+   "fecha": "2031-01-16",
+   "cant": 4
+  },
+  {
+   "folio": 18447,
+   "item": 21,
+   "sitio": 6,
+   "fecha": "2031-03-08",
+   "cant": 33
+  },
+  {
+   "folio": 15566,
+   "item": 21,
+   "sitio": 6,
+   "fecha": "2031-03-08",
+   "cant": 22
+  },
+  {
+   "folio": 96756,
+   "item": 21,
+   "sitio": 9,
+   "fecha": "2031-06-12",
+   "cant": 11
+  },
+  {
+   "folio": 23918,
+   "item": 21,
+   "sitio": 5,
+   "fecha": "2031-04-23",
+   "cant": 32
+  },
+  {
+   "folio": 86996,
+   "item": 21,
+   "sitio": 9,
+   "fecha": "2031-05-02",
+   "cant": 58
+  },
+  {
+   "folio": 57746,
+   "item": 21,
+   "sitio": 5,
+   "fecha": "2031-03-02",
+   "cant": 51,
+   "sitio_faltaA": true
+  },
+  {
+   "folio": 42023,
+   "item": 21,
+   "sitio": 11,
+   "fecha": "2031-02-16",
+   "cant": 57
+  },
+  {
+   "folio": 89777,
+   "item": 21,
+   "sitio": 9,
+   "fecha": "2031-06-13",
+   "cant": 45
+  },
+  {
+   "folio": 80650,
+   "item": 22,
+   "sitio": 2,
+   "fecha": "2031-01-01",
+   "cant": 45
+  },
+  {
+   "folio": 46153,
+   "item": 22,
+   "sitio": 5,
+   "fecha": "2031-05-07",
+   "cant": 2
+  },
+  {
+   "folio": 60805,
+   "item": 22,
+   "sitio": 5,
+   "fecha": "2031-02-01",
+   "cant": 34
+  },
+  {
+   "folio": 97321,
+   "item": 23,
+   "sitio": 2,
+   "fecha": "2031-02-28",
+   "cant": 34
+  },
+  {
+   "folio": 52595,
+   "item": 23,
+   "sitio": 2,
+   "fecha": "2031-01-06",
+   "cant": 11
+  },
+  {
+   "folio": 42030,
+   "item": 24,
+   "sitio": 14,
+   "fecha": "2031-05-25",
+   "cant": 10
+  },
+  {
+   "folio": 44103,
+   "item": 24,
+   "sitio": 7,
+   "fecha": "2031-02-08",
+   "cant": 28
+  },
+  {
+   "folio": 71339,
+   "item": 24,
+   "sitio": 10,
+   "fecha": "2031-05-16",
+   "cant": 42
+  },
+  {
+   "folio": 85696,
+   "item": 24,
+   "sitio": 6,
+   "fecha": "2031-06-06",
+   "cant": 30
+  },
+  {
+   "folio": 52618,
+   "item": 24,
+   "sitio": 13,
+   "fecha": "2031-05-26",
+   "cant": 1
+  },
+  {
+   "folio": 60095,
+   "item": 25,
+   "sitio": 5,
+   "fecha": "2031-05-19",
+   "cant": 56
+  },
+  {
+   "folio": 15653,
+   "item": 25,
+   "sitio": 1,
+   "fecha": "2031-05-19",
+   "cant": 49
+  },
+  {
+   "folio": 98921,
+   "item": 25,
+   "sitio": 8,
+   "fecha": "2031-03-05",
+   "cant": 10
+  },
+  {
+   "folio": 45955,
+   "item": 25,
+   "sitio": 13,
+   "fecha": "2031-03-08",
+   "cant": 18
+  },
+  {
+   "folio": 63699,
+   "item": 26,
+   "sitio": 4,
+   "fecha": "2031-03-02",
+   "cant": 58
+  },
+  {
+   "folio": 31010,
+   "item": 26,
+   "sitio": 6,
+   "fecha": "2031-02-04",
+   "cant": 28
+  },
+  {
+   "folio": 94899,
+   "item": 26,
+   "sitio": 6,
+   "fecha": "2031-05-07",
+   "cant": 25
+  },
+  {
+   "folio": 30191,
+   "item": 26,
+   "sitio": 2,
+   "fecha": "2031-06-02",
+   "cant": 15
+  },
+  {
+   "folio": 43734,
+   "item": 27,
+   "sitio": 10,
+   "fecha": "2031-02-11",
+   "cant": 43
+  },
+  {
+   "folio": 22221,
+   "item": 28,
+   "sitio": 11,
+   "fecha": "2031-03-14",
+   "cant": 22
+  },
+  {
+   "folio": 82142,
+   "item": 29,
+   "sitio": 0,
+   "fecha": "2031-01-25",
+   "cant": 16
+  },
+  {
+   "folio": 15738,
+   "item": 29,
+   "sitio": 3,
+   "fecha": "2031-02-10",
+   "cant": 21
+  },
+  {
+   "folio": 79733,
+   "item": 30,
+   "sitio": 1,
+   "fecha": "2031-05-22",
+   "cant": 58
+  },
+  {
+   "folio": 48791,
+   "item": 31,
+   "sitio": 5,
+   "fecha": "2031-05-02",
+   "cant": 47
+  },
+  {
+   "folio": 36750,
+   "item": 31,
+   "sitio": 1,
+   "fecha": "2031-04-21",
+   "cant": 14
+  },
+  {
+   "folio": 14587,
+   "item": 31,
+   "sitio": 1,
+   "fecha": "2031-03-28",
+   "cant": 20
+  },
+  {
+   "folio": 62358,
+   "item": 31,
+   "sitio": 12,
+   "fecha": "2031-01-17",
+   "cant": 7
+  },
+  {
+   "folio": 87495,
+   "item": 32,
+   "sitio": 0,
+   "fecha": "2031-02-26",
+   "cant": 44
+  },
+  {
+   "folio": 89218,
+   "item": 32,
+   "sitio": 11,
+   "fecha": "2031-01-11",
+   "cant": 13
+  },
+  {
+   "folio": 49205,
+   "item": 32,
+   "sitio": 4,
+   "fecha": "2031-03-09",
+   "cant": 56
+  }
+ ]
+}

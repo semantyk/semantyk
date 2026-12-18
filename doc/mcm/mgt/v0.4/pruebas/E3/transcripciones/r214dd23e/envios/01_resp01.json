@@ -1,0 +1,31 @@
+{
+ "y": {
+  "z01": 1889.5,
+  "z02": 4023.7,
+  "z03": 2752.4,
+  "z04": 1640.5,
+  "z05": 2472.3,
+  "z06": 4353.5,
+  "z07": 2058.3,
+  "z08": 2963.3,
+  "z09": 3801.9,
+  "z10": 3099.3,
+  "z11": 2839.9,
+  "z12": 1847.8
+ },
+ "sd": {
+  "z01": 129.6,
+  "z02": 192.2,
+  "z03": 167.5,
+  "z04": 118.1,
+  "z05": 138.1,
+  "z06": 210.0,
+  "z07": 135.9,
+  "z08": 186.6,
+  "z09": 186.7,
+  "z10": 155.4,
+  "z11": 179.7,
+  "z12": 125.3
+ },
+ "nota": "A (visual) depende solo de cobertura, con caida fuerte sobre ~0.4; no depende del viento. B (acustico) depende solo del viento, no lineal (plano a viento bajo, cae fuerte a viento alto); sin efecto de cobertura. El censo (cobertura y viento bajos) fija el nivel absoluto; las parcelas de muestreo con ambos metodos y N latente identifican la forma de fA y fB fuera del rango del censo. Modelo conjunto log-normal (var=1/mu+s2), curvas lineales a trozos; promedio de 4 nudos. Chequeo: logN de muestreo no depende de cobertura."
+}

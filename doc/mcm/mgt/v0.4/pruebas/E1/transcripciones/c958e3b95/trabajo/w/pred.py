@@ -1,0 +1,7 @@
+exec(open('w/m.py').read().split("p=d.p.values")[0])
+par=np.load('w/par.npy')
+z=pd.read_csv('zona_x.csv')
+z['y']=model(par,z.p.values,z.x.values)
+assert len(z)==605 and np.isfinite(z.y).all()
+z.to_csv('w/resp.csv',index=False)
+for pp,g in z.groupby('p'): print(pp, g.y.max().round(4), np.trapezoid(g.y,g.x).round(4))

@@ -1,0 +1,7 @@
+1145 1140 0.05 True 0.1
+1145 1130 0.0 True 0.2
+1145 1135 0.02 True 0.2
+1145 1130 0.05 True 7.7
+Exception in thread Thread-5:
+1155 1140 0.05 True 83.8
+Traceback (most recent call last):
