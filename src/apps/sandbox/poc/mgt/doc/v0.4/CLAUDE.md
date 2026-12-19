@@ -6,7 +6,7 @@
 @file: Contexto para trabajar el MGT v0.4 con Claude Code.
 
 @created: 2026-12-18 17:30
-@modified: 2026-12-18 18:00
+@modified: 2026-12-19 13:20
 
 @author: Semantyk Team
 @maintainer: Daniel Bakas
@@ -87,7 +87,8 @@ Nombres en minúsculas, sin acentos, sin fechas ni versiones en el nombre (salvo
 
 - **Modelo:** v0.10 interno; hipótesis hasta la 50 en `modelo/MGT.md`.
 - **Pruebas:** E1–E3 empate; E5: el MGT no ayuda (+0,004, p 0,46), midió recuerdo, no descubrimiento. E6 diseñada, sin correr: Dan quiere cerrar antes los puntos conceptuales ("Aguanta").
-- **Artefacto, versión v126:**
+- **Artefacto, versión v127:**
+  - Cambiar de prueba se funde (panel y dibujo se apagan y encienden). Vista de inicio en cada prueba: Rotar desactivado, Isométrica, Profunda Positiva. Dan: lo que falla en los dibujos se verá al subir de dimensión.
   - Soltar Foco, Flujo o Faz solo enfoca ese espacio (0D, 1D o 2D), sin crear un Hipervolumen. Las metaformas sin forma se ven punteadas y sin fondo también en la lista. Hay metaforma Faz. Sin espacio, una forma soltada no se crea.
   - El espacio, en todas las pruebas, ya no se conforma ni deforma: solo su dimensión, Enfocar y Desenfocar; botón sin fondo y con borde punteado. Las formas sí tienen su fondo normal.
   - Prueba **Forma**: el Flujo y un punto lleno sin letra, visible sin wireframe (hip. 49).
