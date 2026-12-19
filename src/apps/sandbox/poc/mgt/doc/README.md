@@ -18,7 +18,7 @@
 
 # MGT (MCM)
 
-Presentaciones y material de producto MGT, unificado bajo `doc/mcm`.
+Presentaciones y material de producto MGT, unificado bajo `src/apps/sandbox/poc/mgt/doc`.
 
 - `v0.1` / `v0.2` / `v0.3` — Keynote + PDF (y assets de v0.1)
 - `v0.4` — Modelo (interno v0.10), método, pruebas y el artefacto Hiperesfera; ver `v0.4/CLAUDE.md`
