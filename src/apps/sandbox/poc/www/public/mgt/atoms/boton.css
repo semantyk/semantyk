@@ -1,0 +1,17 @@
+/* Átomo botón: luminosidad default 0|1 (--base), hover 0.5 (--mitad), pressed/selected 0 (--prs/--bg). */
+button{display:inline-flex;align-items:center;justify-content:center;gap:var(--gap);height:var(--ht);padding:var(--pt);border:0;border-radius:var(--rc);color:var(--muted);font:inherit;cursor:pointer;white-space:nowrap}
+button,.sel.morph,.val{background:rgb(var(--ink) / var(--base));transition:none}
+:is(button,.sel.morph,.item button):hover{background:var(--mitad);color:var(--mu-hc)}
+.val:hover:not(:focus):not(:disabled){background:var(--mitad)}
+:is(button,.sel.morph,.item button).on{background:var(--bg);color:var(--text)}
+:is(button,.sel.morph,.item button).on:hover{background:var(--mitad);color:var(--mu-sh)}
+:is(button,.sel.morph,.item button):active,:is(button,.sel.morph,.item button).on:active{background:var(--prs);color:var(--mu-pc)}
+button:disabled,button:disabled:is(:hover,:active,.on),.sel.morph:has(>button:disabled),.sel.morph:has(>button:disabled):is(:hover,:active,.on),.item button:disabled,.item button:disabled:hover{background:rgb(var(--ink) / var(--base));opacity:1;cursor:default;color:var(--mu-dc)}
+.sel.morph:has(>button:disabled)>button{color:var(--mu-dc)}
+.sel.morph.on>button{color:inherit}
+/* Ícono: .ic y selects morph redondos; cápsula/tab bar vía molécula. */
+button.ic,.capsula>button,.sel.morph>button,.cv>.vals>button{width:var(--h);height:var(--h);min-height:0;padding:0}
+button .ti{font-size:var(--ic);line-height:1}
+.ic{flex:none;width:var(--h);padding:0}
+:is(button,.val):focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+html:not([data-foco=tab]) :is(button,.val):focus-visible{outline:none}

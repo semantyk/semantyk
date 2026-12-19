@@ -1,0 +1,25 @@
+/* Unidad 8px = --u. --m = 2×--sp. Tinta negra en claro, blanca en oscuro.
+   Luminosidad controles: default 0|1 (--base), hover 0.5 (--mitad), pressed/selected 0 (--prs/--bg).
+   Superficie primer nivel = --fill (L1) + --blur. Tip = --mitad + --blur. Morph = --mor 200ms. */
+:root{--ink:255 255 255;--bg:#000;--paso:8%;
+ --t1:60%;--t2:68%;--t3:76%;--t4:84%;--t5:92%;--t6:100%;
+ --b0:0%;--b05:4%;--b1:8%;--b2:16%;--b3:24%;--b4:32%;--b5:40%;--b6:48%;
+ --fill:rgb(var(--ink) / var(--b1));--track:var(--fill);--blur:blur(0.4rem);
+ --tinta:rgb(var(--ink));
+ --text:color-mix(in srgb,var(--tinta) var(--t4),var(--bg));--muted:color-mix(in srgb,var(--tinta) var(--t2),var(--bg));--mu-hc:color-mix(in srgb,var(--tinta) var(--t3),var(--bg));--mu-sh:color-mix(in srgb,var(--tinta) var(--t5),var(--bg));--mu-pc:var(--tinta);--mu-dc:color-mix(in srgb,var(--tinta) var(--t1),var(--bg));
+ --borde:rgb(var(--ink) / var(--b2));--wire:rgb(var(--ink) / var(--b2));--sc:var(--b3);
+ --base:var(--b0);--mitad:color-mix(in srgb,var(--tinta) var(--b05),var(--bg));--prs:var(--bg);
+ --e:cubic-bezier(.33333,0,.66667,1);--dis:.35s;--mor:.2s;
+ --u:0.5rem;--sp:calc(1rem/3);--m:calc(2*var(--sp));--gap:var(--sp);--tipg:var(--sp);--pad:var(--sp);--pt:var(--sp);
+ --rc:var(--u);--rp:calc(var(--u) + var(--pad));--rpt:calc(var(--u) + var(--pt));--rs:var(--rpt);--rm:calc(var(--u) + 2 * var(--pt));
+ --rpill:calc(var(--ht) / 2);--rforma:calc(var(--rpill) + var(--pt));
+ --ic:1rem;--h:calc(var(--ic) + 2*var(--sp));--ht:calc(var(--fs) + 2*var(--pt));--hs:var(--ht);--hf:3rem;--fs:1rem;--fs2:0.75rem}
+html.claro{--ink:0 0 0;--bg:#fff}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);overflow:hidden;user-select:none}
+body{font:1rem/1 system-ui,sans-serif}
+/* Squircle del design system — no en tab bars / group capsules (van pill abajo). */
+button,.panel:not(.capsula):not(.bajo),.menu,.menu>.sec,.tip,[data-slot=tooltip-content],.item,.val,.sel.morph,.fantasma.meta,.caja.arr::before,.plega.hueco::after,.uni{corner-shape:squircle}
+.capsula>button,.bajo>button,.sel.morph:not(.suelto):not(.meta):not(.vals),
+.sel.morph:not(.meta):not(.vals)>button,button.ic:not(.atr>*),.forma .sel.vals,.forma .vals>button{border-radius:50%;corner-shape:round}
+.seg,[data-slot=toggle-group]{border-radius:var(--rpill);overflow:hidden;corner-shape:round}
+.regula [data-slot=slider-thumb]{corner-shape:round;border-radius:50%}

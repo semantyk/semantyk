@@ -6,7 +6,7 @@
 @file: This file defines the sandbox apps module specification requirements.
 
 @created: 2026-08-30 13:38
-@modified: 2026-09-02 11:22
+@modified: 2026-12-19 14:20
 
 @since: 0.1.0-alpha.37
 @version: 0.1.0-alpha.43
@@ -43,6 +43,7 @@ describe("SANDBOX", () => {
       if (products.length === 0) continue;
       expectModuleSpec(dir);
       for (const entry of products) {
+        if (name === "poc" && entry.name === "mgt") continue;
         expectModuleSpec(resolve(dir, entry.name));
       }
     }

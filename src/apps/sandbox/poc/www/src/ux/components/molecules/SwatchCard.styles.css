@@ -1,9 +1,8 @@
 .swatch-card {
+  --frame-fill: var(--card);
+  --frame-radius: var(--swatch-radius);
   container-type: inline-size;
-  padding: var(--spacing-2);
-  border: var(--shell-frame);
-  border-radius: var(--swatch-radius);
-  background: var(--card);
+  padding: calc(var(--spacing-2) + var(--shell-frame-width));
 }
 
 .swatch {
@@ -31,7 +30,7 @@
 
 .swatch-name {
   min-width: 0;
-  font-size: var(--text-sm);
+  font-size: var(--text-s);
   font-weight: 500;
   line-height: var(--leading-tight);
   text-align: center;

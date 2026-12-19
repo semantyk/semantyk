@@ -30,11 +30,31 @@ export function systemTheme(): Theme {
   return window.matchMedia(DARK_SCHEME_QUERY).matches ? "dark" : "light";
 }
 
+/**
+ * Safari 27.2 keeps the used background and color of html/body from first paint
+ * after light-dark() tokens change. Recreating the body box refreshes them.
+ */
+export function restyleThemeColors() {
+  if (!isBrowser() || !document.body) return;
+  const x = window.scrollX;
+  const y = window.scrollY;
+  const body = document.body;
+  const previous = body.style.display;
+  body.style.display = "none";
+  void body.offsetHeight;
+  body.style.display = previous;
+  window.scrollTo(x, y);
+}
+
 /** Notifies on system color-scheme changes; returns the unsubscribe function. */
 export function subscribeSystemTheme(onChange: () => void) {
   const query = window.matchMedia(DARK_SCHEME_QUERY);
-  query.addEventListener("change", onChange);
-  return () => query.removeEventListener("change", onChange);
+  const handle = () => {
+    restyleThemeColors();
+    onChange();
+  };
+  query.addEventListener("change", handle);
+  return () => query.removeEventListener("change", handle);
 }
 
 /**
@@ -46,6 +66,7 @@ export function applyThemeChoice(choice: Theme | null) {
   const root = document.documentElement;
   if (choice) root.dataset.theme = choice;
   else delete root.dataset.theme;
+  restyleThemeColors();
 }
 
 /** Theme on screen: the manual choice, or the system when there is none. */

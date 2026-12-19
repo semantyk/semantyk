@@ -6,7 +6,7 @@
 @file: This file defines the `CodeSample.logic.ts` module.
 
 @created: 2026-09-28 10:20
-@modified: 2026-09-28 10:20
+@modified: 2026-12-20 01:16
 
 @since: 0.1.0-alpha.50
 @version: 0.1.0-alpha.50
@@ -15,8 +15,6 @@
 @maintainer: Daniel Bakas <daniel@semantyk.com>
 @copyright: Semantyk © 2026
 –––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
-
-import { type Monaco } from "@/ux/lib/monaco";
 
 export const SOURCE = `// mandala.js
 class Mandala {
@@ -30,39 +28,42 @@ class Mandala {
 const app = new Mandala('Mundo');
 console.log(app.saludar());`;
 
-export const LANGUAGE = "sample";
+export type CodeRole = "comment" | "storage" | "keyword" | "operator" | "name" | "string" | "punct";
 
-/** Tokenizer tailored to SOURCE: every token maps to a theme role. */
-const TOKENIZER = {
-  tokenizer: {
-    root: [
-      [/\/\/.*$/, "comment"],
-      [/`/, "string", "@template"],
-      [/'[^']*'/, "string"],
-      [/"[^"]*"/, "string"],
-      [/\b(class|const|constructor)\b/, "storage"],
-      [/\breturn\b/, "keyword"],
-      [/\b(new|console|log)\b/, "operator"],
-      [/\b(Mandala|saludar)\b/, "name"],
-      [/[{}()[\].,;]/, "delimiter"],
-      [/=/, "operator"],
-      [/\s+/, "white"],
-      [/[A-Za-z_]\w*/, ""],
-    ],
-    template: [
-      [/\$\{/, "delimiter", "@expr"],
-      [/`/, "string", "@pop"],
-      [/[^`$]+/, "string"],
-    ],
-    expr: [[/\}/, "delimiter", "@pop"], { include: "root" }],
-  },
-};
+export type CodeToken = { text: string; role?: CodeRole };
 
-let languageRegistered = false;
+const RULES: [RegExp, CodeRole | undefined][] = [
+  [/^\/\/.*/, "comment"],
+  [/^`(?:\\.|[^`])*`/, "string"],
+  [/^'(?:\\.|[^'])*'/, "string"],
+  [/^"(?:\\.|[^"])*"/, "string"],
+  [/^(?:class|const|constructor)\b/, "storage"],
+  [/^return\b/, "keyword"],
+  [/^(?:new|console|log)\b/, "operator"],
+  [/^(?:Mandala|saludar)\b/, "name"],
+  [/^[{}()[\].,;=]/, "punct"],
+  [/^\s+/, undefined],
+  [/^[A-Za-z_]\w*/, undefined],
+];
 
-export function registerLanguage(monaco: Monaco) {
-  if (languageRegistered) return;
-  monaco.languages.register({ id: LANGUAGE });
-  monaco.languages.setMonarchTokensProvider(LANGUAGE, TOKENIZER);
-  languageRegistered = true;
+/** Parte una línea del ejemplo en tokens con rol de color. */
+export function highlightLine(line: string): CodeToken[] {
+  const tokens: CodeToken[] = [];
+  let rest = line;
+
+  while (rest) {
+    const rule = RULES.find(([pattern]) => pattern.test(rest));
+    if (!rule) {
+      tokens.push({ text: rest[0] });
+      rest = rest.slice(1);
+      continue;
+    }
+    const text = rest.match(rule[0])?.[0] ?? rest[0];
+    tokens.push(rule[1] ? { text, role: rule[1] } : { text });
+    rest = rest.slice(text.length);
+  }
+
+  return tokens;
 }
+
+export const LINES = SOURCE.split("\n").map(highlightLine);

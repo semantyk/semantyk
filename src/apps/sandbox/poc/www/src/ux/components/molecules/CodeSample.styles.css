@@ -1,38 +1,58 @@
 @reference "@semantyk/ux/styles";
 
-.type-steps > .type-code {
-  background: light-dark(var(--card), var(--ink));
-  color: light-dark(var(--ink-dark), var(--paper-light));
-}
-
 .type-code {
-  position: relative;
-  /* 2 cifras, el icono de plegado, y el píxel que Monaco redondea. */
-  --code-gutter: calc(2ch + 28px);
-  width: max-content;
-  min-width: max-content;
-  overflow: clip;
-  font-size: var(--text-sm);
-  line-height: var(--text-sm--line-height);
-}
-
-.type-code-measure {
-  visibility: hidden;
-  white-space: pre;
-  font: inherit;
+  min-width: 0;
+  margin: 0;
   padding: var(--inner-pad);
-  padding-inline-start: calc(var(--code-gutter) + var(--inner-pad));
+  color: light-dark(var(--ink-dark), var(--paper-light));
+  font-family: var(--font-mono);
+  font-size: var(--text-s);
+  line-height: var(--text-s--line-height);
 }
 
-.type-code-editor {
-  position: absolute;
-  inset: var(--inner-pad);
+.type-code code {
+  display: grid;
+  overflow-x: auto;
+  font: inherit;
 }
 
-.type-code .monaco-editor,
-.type-code .monaco-editor .overflow-guard,
-.type-code .monaco-editor-background,
-.type-code .monaco-editor .margin {
-  background: transparent !important;
-  outline: none;
+.type-code-line {
+  display: grid;
+  grid-template-columns: 2ch minmax(max-content, 1fr);
+  gap: var(--spacing-3);
+  white-space: pre;
+}
+
+.type-code-n {
+  color: light-dark(var(--gray-10), var(--gray-9));
+  text-align: right;
+  user-select: none;
+}
+
+.code-comment {
+  color: light-dark(var(--gray-7), var(--gray-12));
+}
+
+.code-storage {
+  color: light-dark(var(--ochre-dark), var(--ochre-light));
+}
+
+.code-keyword {
+  color: light-dark(var(--terracotta-dark), var(--terracotta-light));
+}
+
+.code-operator {
+  color: light-dark(var(--rust-dark), var(--rust-light));
+}
+
+.code-name {
+  color: light-dark(var(--gray-10), var(--gray-9));
+}
+
+.code-string {
+  color: light-dark(var(--moss-dark), var(--moss-light));
+}
+
+.code-punct {
+  color: light-dark(var(--gray-9), var(--gray-10));
 }

@@ -1,0 +1,80 @@
+# Auditoría UI Hiperesfera (vivo) — 2026-12-21
+
+## Código vivo (camino real /mgt)
+- CSS: www/public/mgt/hiperesfera.css (~260 líneas) — único stylesheet de la UI
+- Markup: www/src/logic/hiperesfera/markup.ts
+- Arranque: www/src/logic/hiperesfera/arranque.js → cromo, panel, morph, tooltip, dibujo, vista
+- App Next: www/src/app/mgt/{page,layout,HiperesferaApp,tema}
+- UX JS: mgt/src/ux/{cromo,panel,morph,tooltip,medidas}.js
+- Logic/data: mgt/src/{logic,data}/* (fuera de “átomos UI” pero acoplado a panel)
+
+## Código muerto / paralelo (NO alimenta /mgt)
+- mgt/src/ux/components/** (Control, FocoFila, Escena, Hiperesfera, Esferas, Inicio + CSS)
+- mgt/src/ux/styles/mgt.styles.css (tokens distintos; no enlazado desde layout mgt)
+- mgt/src/ux/hooks/* (useEscena, useMarcaFondos) — solo para esa capa React muerta
+
+## 1. Duplicación
+- Botón luminosidad: reglas base (button/.sel.morph/.val) + copia casi idéntica en .item button/.item .val
+- Cápsula: .panel, .forma::before, .fantasma.meta, body>.sel.morph.suelto — blur/fill repetidos
+- Forma: HTML enorme en HS.unaForma (panel.js) + estilos grid/plega/flanco muy específicos IDs
+- Tooltip: un solo crearTooltip (bien); lados hardcoded por closest(#esp|#abajo|…)
+- Morph: un solo crearMorph (bien); fundeIcono + ponCara
+- Select: .sel.morph repetido en markup (ex, mf, or, fov) + generación en filas
+- Iconos: clases ti ti-* stringly; ICO_DIM/ICO_M maps en panel
+- Radios: --rc/--rp/--rpt/--rm/--rpill/--rforma mezclados con calc(#id / 2) ad-hoc
+
+## 2. Capas rotas (dotted vs blur) — CAUSA RAÍZ
+Estructura ya separada:
+  .forma.espacio > .luz  → backdrop-filter: var(--blur); z-index:-1
+  .forma.espacio > .trazo → border: 2px dotted; sin blur; z-index:2
+Markup correcto (panel.js unaForma con .luz+.trazo).
+
+Fallo: `border: dotted` + `border-radius` pill (mitad lado corto) en Chromium/WebKit
+NO pinta puntos visibles (borde “se come” / desaparece). No es que blur y border
+estén en la misma capa — el dotted CSS nativo falla en cápsulas redondas.
+Captura usuario: pastilla Volumen sin contorno punteado.
+
+Fix: trazo con anillo de puntos via mask + radial-gradient (o SVG stroke-linecap:round),
+SIN backdrop-filter en .trazo. .luz sigue detrás.
+
+## 3. Tokens (vivos en :root de hiperesfera.css)
+- Luminosidad fondos: --base default 0|1 (--b0 / fill panel); --mitad hover (--b05≈4%); --prs pressed/selected = --bg (0)
+- Tinta: --tinta opaca; --muted/--mu-hc/--mu-sh/--mu-pc/--mu-dc por --t1..t6
+- Tiempo: --mor:.2s; --e:cubic-bezier(.33333,0,.66667,1); --dis:.35s
+- Blur: --blur:blur(0.4rem) [= 5u]; solo primer nivel (.panel/.luz/…); interiores backdrop none
+- Espacio: --m:calc(2*--sp); --sp:calc(1rem/3); --u:.5rem; --pad/--pt/--gap = --sp
+- Radios: pill --rpill=--ht/2; contenedor --rforma=--rpill+--pt; botón cuadrado 50% (=círculo)
+- Fill panel: --fill = ink/--b1 (8%); borde wire --b2; dotted intenta --b4 (40%)
+
+## 4. Mapa propuesto
+Átomos:
+  Icono (fundeIcono / --mor)
+  Botón (luminosidades + .ic)
+  Tip (.tip + crearTooltip)
+  Val/campo (input.val)
+Moléculas:
+  GrupoBotones / cápsula (.panel, .bajo, .reps)
+  TabBar (#tabs)
+  Forma (.forma + .luz/.trazo si espacio)
+  SelectMorph (.sel.morph + crearMorph)
+Organismos:
+  Metaformas (#mfCaja/#mf)
+  Cámara (#abajo: p, fov, geo, c)
+  Chrome superior (#top: bar, tabs, mando/ex, reps, marca)
+  Espacio (#esp pastilla abajo-centro)
+Página:
+  /mgt → HiperesferaApp + markup + arranque
+
+## 5. Borrable al unificar
+- Todo mgt/src/ux/components/** React scaffold + hooks + mgt.styles.css (~300+ líneas)
+- Reglas CSS .item luminosidad si se unifican bajo el átomo Botón/Val
+- Selectores IDs duplicando border-radius ya cubierto por tokens
+- Comentarios/reglas ::before de espacio ya anulados (líneas residuales indenta)
+- Duplicación markup helpers si átomos generan HTML
+
+## Plan refactor (Fase 2) — HECHO 2026-12-21
+1. Dotted: SVG stroke-linecap:round en .trazo (CSS dotted+pill no pinta). observarTrazos + pintaTrazo.
+2. Átomos: mgt/src/ux/atoms/{icono,boton,trazo}.js; morph reexporta fundeIcono/ponCara.
+3. Borrado scaffold React muerto (components/, hooks/, styles/).
+4. Verificado Volumen claro: puntos en perímetro (muestreo ~7–13 clusters en borde superior). Magenta al ras confirma capa encima del blur.
+5. Queda: seguir partiendo panel.js (Forma/listas); dedupe CSS .item vs button.

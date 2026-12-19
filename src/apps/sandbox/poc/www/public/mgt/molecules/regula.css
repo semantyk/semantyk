@@ -1,0 +1,104 @@
+/* Regulador — patrón shadcn/Base UI Slider (data-slot), tokens MGT.
+   Vertical en menú morph (Visibilidad/FOV): max arriba, sin rotate(-90°).
+   Horizontal en .item / demos: misma anatomía, track/range/thumb.
+   Cápsula suelta = misma pill que #camara (ancho h+2pad, radio mitad). */
+
+/* —— Vertical (menú) —— */
+.menu:has(>.sec>.regula){
+  align-items:center;justify-content:center;
+  box-sizing:border-box;
+  width:calc(var(--h) + 2 * var(--pad));
+  min-width:calc(var(--h) + 2 * var(--pad));
+  padding:var(--pad);
+  border-radius:inherit;corner-shape:inherit;
+}
+.menu>.sec:has(>.regula){
+  display:flex;align-items:center;justify-content:center;
+  width:var(--h);height:calc(4 * var(--h));
+  padding:0;margin:0;border-radius:0;background:transparent;
+  corner-shape:round;
+}
+.menu .regula[data-slot=slider][data-orientation=vertical]{
+  position:relative;display:flex;width:var(--h);height:100%;
+  touch-action:none;user-select:none;
+}
+.menu .regula[data-orientation=vertical] [data-slot=slider-control]{
+  position:relative;display:flex;flex:1;align-items:center;justify-content:center;
+  width:100%;height:100%;cursor:pointer;
+}
+.menu .regula[data-orientation=vertical][data-disabled=true] [data-slot=slider-control],
+.menu .regula[data-orientation=vertical].disabled [data-slot=slider-control]{cursor:default}
+.menu .regula[data-orientation=vertical] [data-slot=slider-track]{
+  position:relative;width:var(--u);height:100%;
+  overflow:hidden;border-radius:calc(var(--u) / 2);
+  background:var(--track);
+}
+.menu .regula[data-orientation=vertical] [data-slot=slider-range]{
+  position:absolute;left:0;right:0;bottom:0;width:100%;height:0;
+  background:color-mix(in srgb,var(--tinta) var(--t2),var(--bg));
+  border-radius:inherit;pointer-events:none;
+}
+.menu .regula[data-orientation=vertical] [data-slot=slider-thumb]{
+  position:absolute;left:50%;bottom:0;
+  width:var(--ic);height:var(--ic);margin:0;
+  translate:-50% 50%;
+  border:0;border-radius:50%;corner-shape:round;
+  background:var(--text);box-shadow:none;outline:none;
+  pointer-events:none;
+}
+
+/* —— Horizontal (panel .item / demos) —— */
+.regula[data-slot=slider][data-orientation=horizontal]{
+  position:relative;display:flex;flex:1;min-width:0;width:auto;height:var(--hs);
+  align-self:center;touch-action:none;user-select:none;
+}
+.regula[data-orientation=horizontal] [data-slot=slider-control]{
+  position:relative;display:flex;flex:1;align-items:center;width:100%;height:100%;cursor:pointer;
+}
+.regula[data-orientation=horizontal][data-disabled=true] [data-slot=slider-control],
+.regula[data-orientation=horizontal].disabled [data-slot=slider-control]{cursor:default}
+.regula[data-orientation=horizontal] [data-slot=slider-track]{
+  position:relative;width:100%;height:var(--u);
+  overflow:hidden;border-radius:calc(var(--u) / 2);
+  background:var(--track);
+}
+.item .regula[data-orientation=horizontal] [data-slot=slider-track]{
+  background:color-mix(in srgb,var(--tint) var(--k),rgb(var(--ink) / var(--b0)));
+}
+.regula[data-orientation=horizontal] [data-slot=slider-range]{
+  position:absolute;top:0;bottom:0;left:0;height:100%;width:0;
+  background:color-mix(in srgb,var(--tinta) var(--t2),var(--bg));
+  border-radius:inherit;pointer-events:none;
+}
+.regula[data-orientation=horizontal] [data-slot=slider-thumb]{
+  position:absolute;top:50%;left:0;
+  width:var(--ic);height:var(--ic);margin:0;
+  translate:-50% -50%;
+  border:0;border-radius:50%;corner-shape:round;
+  background:var(--text);box-shadow:none;outline:none;
+  pointer-events:none;
+}
+#sb .regula[data-orientation=horizontal],#sm .regula[data-orientation=horizontal]{flex:none;width:7.5rem}
+
+/* —— Estados comunes —— */
+.regula:not(.disabled):not([data-disabled=true]):hover [data-slot=slider-thumb]{background:var(--mu-hc)}
+.regula.dragging [data-slot=slider-thumb],
+.regula:not(.disabled):not([data-disabled=true]):active [data-slot=slider-thumb]{background:var(--mu-pc)}
+.regula.disabled [data-slot=slider-thumb],
+.regula[data-disabled=true] [data-slot=slider-thumb]{background:var(--mu-dc)}
+.item.oculta .regula [data-slot=slider-thumb]{background:var(--mu-dc)}
+.regula [data-slot=slider-thumb]:focus-visible{
+  outline:2px solid currentColor;outline-offset:2px;
+}
+html:not([data-foco=tab]) .regula [data-slot=slider-thumb]:focus-visible{outline:none}
+
+/* Cápsula suelta: pill + fill L1 (superficie), ancla al botón vía morph. */
+body>.sel.morph.suelto:has(.regula){
+  box-sizing:border-box;
+  width:calc(var(--h) + 2 * var(--pad));
+  border-radius:calc(var(--h) / 2 + var(--pad));
+  corner-shape:round;
+}
+body>.sel.morph.suelto:has(.regula)>.menu{
+  border-radius:inherit;corner-shape:inherit;
+}

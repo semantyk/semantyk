@@ -7,7 +7,7 @@
 # @file: This file renders Shiro from CREDENTIALS, starts Fuseki, and seeds datasets.
 #
 # @created: 2026-09-02 12:16
-# @modified: 2026-09-02 14:32
+# @modified: 2026-09-28 11:10
 #
 # @since: 0.1.0-alpha.42
 # @version: 0.1.0-alpha.50
@@ -31,7 +31,7 @@ ADMIN_PASSWORD="${CREDENTIALS#*:}"
 [ "${ADMIN_USER}" != "${CREDENTIALS}" ] || { echo "CREDENTIALS must be user:password" >&2; exit 1; }
 
 export ADMIN_USER ADMIN_PASSWORD
-export SEMANTYK_NS="${SEMANTYK_NS:-http://localhost:3031}"
+export SEMANTYK_NS="${SEMANTYK_NS:-http://localhost:3030}"
 
 FUSEKI_CONFIG="${FUSEKI_BASE}/configuration"
 FUSEKI_SEED="${FUSEKI_SEED:-${FUSEKI_BASE}/seed}"

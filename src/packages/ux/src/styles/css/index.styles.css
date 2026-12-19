@@ -24,10 +24,15 @@
 @source "../../components";
 
 /*
- * Tailwind v4 theme — same names/utilities as Tailwind, φ values.
- * Spacing is the length ladder; text sizes that land on the same φⁿ reuse it.
+ * Tailwind v4 theme. Spacing keeps the φ length ladder.
+ * Text follows the standard interface scale, md = 1rem.
+ * Body: xs · s · md · l · xl · 2xl. Headings: h4 xl · h3 2xl · h2 3xl · h1 4xl.
+ * Display from 5xl uses line-height 1. A wrapped display uses 1.25 so ÁÉÍÓÚÑ clear the line above.
+ * Headings and displays step up at md and xl.
  *
- *   φⁿ·u ≈  3.1 · 4.9 · 8 · 12.9 · 16.4 · 20.9 · 26.9 · 33.9 · 42.9 · 54.8 · …
+ *   xs = 0.75 · s = 0.875 · md = 1 · l = 1.125 · xl = 1.25 · 2xl = 1.5
+ *   3xl = 1.875 · 4xl = 2.25 · 5xl = 3 · 6xl = 3.75 · 7xl = 4.5 · 8xl = 6 · 9xl = 8 rem
+ *   px, con la letra del navegador en 16: 12 · 14 · 16 · 18 · 20 · 24 · 30 · 36 · 48 · 60 · 72 · 96 · 128
  */
 @theme inline {
   /* Colors */
@@ -58,23 +63,35 @@
   --leading-snug: calc(1 + pow(var(--phi), -2)); /* ≈ 1.382 */
   --leading-normal: var(--phi); /* ≈ 1.618 */
 
-  /* Text → text-* (half-steps unique; integer φⁿ = spacing) */
-  --text-xs: calc(var(--u) * pow(var(--phi), 0.5)); /* ≈ 10.1 */
+  /* Body → text-xs, text-s, text-md, text-l, text-xl, text-2xl */
+  --text-xs: 0.75rem;
   --text-xs--line-height: var(--leading-tight);
-  --text-sm: var(--spacing-4);
-  --text-sm--line-height: var(--leading-tight);
-  --text-base: calc(var(--u) * pow(var(--phi), 1.5)); /* ≈ 16.4 */
-  --text-base--line-height: var(--leading-normal);
-  --text-lg: var(--spacing-6);
-  --text-lg--line-height: var(--leading-normal);
-  --text-xl: calc(var(--u) * pow(var(--phi), 2.5)); /* ≈ 26.9 */
+  --text-s: 0.875rem;
+  --text-s--line-height: var(--leading-tight);
+  --text-md: 1rem;
+  --text-md--line-height: var(--leading-normal);
+  --text-l: 1.125rem;
+  --text-l--line-height: var(--leading-snug);
+  --text-xl: 1.25rem;
   --text-xl--line-height: var(--leading-snug);
-  --text-2xl: var(--spacing-8);
+  --text-2xl: 1.5rem;
   --text-2xl--line-height: var(--leading-snug);
-  --text-3xl: calc(var(--u) * pow(var(--phi), 3.5)); /* ≈ 42.9 */
-  --text-3xl--line-height: var(--leading-none);
-  --text-4xl: var(--spacing-10);
+  /* Headings → h4 xl, h3 2xl, h2 3xl, h1 4xl */
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: var(--leading-snug);
+  --text-4xl: 2.25rem;
   --text-4xl--line-height: var(--leading-none);
+  /* Display → line-height 1. d5 5xl … d2 8xl; d1 is 8rem */
+  --text-5xl: 3rem;
+  --text-5xl--line-height: var(--leading-none);
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: var(--leading-none);
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: var(--leading-none);
+  --text-8xl: 6rem;
+  --text-8xl--line-height: var(--leading-none);
+  --text-9xl: 8rem;
+  --text-9xl--line-height: var(--leading-none);
 
   /* Radius → rounded-* */
   --radius-sm: calc(var(--radius) * pow(var(--phi), -1));

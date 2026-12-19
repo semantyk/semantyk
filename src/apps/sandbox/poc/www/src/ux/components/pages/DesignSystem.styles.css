@@ -25,11 +25,13 @@
   --inner-pad: calc(var(--section-gap) * var(--phi-inv));
   --inner-pad-sm: calc(var(--inner-pad) * var(--phi-inv));
 
+  --shell-frame-width: calc(var(--stroke-xs) * var(--space));
   --shell-frame-color: var(--primary);
-  --shell-frame: calc(var(--stroke-xs) * var(--space)) solid var(--shell-frame-color);
-  /* --r-adaptive (px) lo escribe adaptive-radius.ts: lado menor de las secciones × pct. */
+  /* --r-adaptive (px) lo escribe adaptive-radius.ts: lado menor de las secciones × pct.
+     El radio de marco queda en --spacing-10 cuando el adaptativo es mayor:
+     el mismo tope de statement y score, también en el fallback circular. */
   --r-adaptive-pct: pow(var(--phi), -5);
-  --shell-radius: var(--r-adaptive, calc(100% * var(--r-adaptive-pct)));
+  --shell-radius: min(var(--r-adaptive, calc(100% * var(--r-adaptive-pct))), var(--spacing-10));
 }
 
 /* Registrada para que el color del marco participe en la transición de tema. */
@@ -51,9 +53,18 @@ html {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
-  font-size: var(--text-base);
   line-height: var(--leading-normal);
   overflow-x: auto;
+}
+
+/* Safari 27.2 puede conservar el background y el color usados de html/body
+   del primer pintado cuando cambian los tokens light-dark(). body cubre el
+   viewport; restyleThemeColors() recrea esa caja al cambiar de tema. */
+body {
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: var(--text-md);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -63,12 +74,24 @@ html {
       color var(--default-transition-duration) ease-in-out,
       --shell-frame-color var(--default-transition-duration) ease-in-out;
   }
+
+  body {
+    transition:
+      background-color var(--default-transition-duration) ease-in-out,
+      color var(--default-transition-duration) ease-in-out;
+  }
 }
 
-/* El marco se desvanece. El grosor se queda, para que el color salga igual que entra.
-   Los separadores internos siguen en --primary. */
+/* Solo el borde externo se apaga. El fondo de cada marco se queda,
+   y los separadores internos siguen en --primary.
+   El trazo ya es transparente; el relleno cubre el marco al ras. */
 [data-shell-borders="off"] {
   --shell-frame-color: transparent;
+}
+
+[data-shell-borders="off"] :is(.shell, .swatch-card, .type-card, .tool, .tool-menu)::before {
+  inset: 0;
+  border-radius: var(--frame-radius);
 }
 
 /* Page shell */
@@ -91,6 +114,13 @@ html {
   corner-shape: squircle;
 }
 
+/* Cápsulas, círculos y chips conservan corner-shape round:
+   el radio ya es la mitad del lado corto. */
+.design-system :is(.tool, .swatch-chip),
+.design-system .tool::before {
+  corner-shape: round;
+}
+
 .page-stack {
   width: 100%;
   min-width: min-content;
@@ -101,20 +131,61 @@ html {
   gap: var(--section-gap);
 }
 
-/* Marco compartido. El radio pleno es de sección; las celdas lo topan. */
+/* Marco compartido. El trazo es el fondo, visible alrededor del relleno.
+   El relleno usa el radio exterior menos el trazo, para que la curva
+   conserve el mismo grosor que el lado recto. */
+
+.shell,
+.swatch-card,
+.type-card,
+.tool,
+.tool-menu {
+  position: relative;
+  border: 0;
+  border-radius: var(--frame-radius);
+  background: var(--shell-frame-color);
+}
+
+.shell::before,
+.swatch-card::before,
+.type-card::before,
+.tool::before,
+.tool-menu::before {
+  content: "";
+  position: absolute;
+  inset: var(--shell-frame-width);
+  z-index: 0;
+  border-radius: max(0px, calc(var(--frame-radius) - var(--shell-frame-width)));
+  corner-shape: squircle;
+  background: var(--frame-fill);
+  pointer-events: none;
+}
 
 .shell {
+  --frame-radius: var(--shell-radius);
+  --frame-fill: var(--surface-raised);
   display: flex;
   flex-direction: column;
   gap: var(--inner-pad);
-  padding: var(--section-gap);
-  border: var(--shell-frame);
-  background: var(--surface-raised);
+  padding: calc(var(--section-gap) + var(--shell-frame-width));
 }
 
-.statement-cell,
+.shell > *,
+.swatch-card > *,
+.tool > *,
+.tool-menu > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Las tarjetas statement son bajas: a --spacing-10 el fallback circular
+   junta las curvas y la celda se lee como cápsula. */
+.statement-cell {
+  --frame-radius: min(var(--shell-radius), var(--spacing-8));
+}
+
 .score-cell {
-  border-radius: min(var(--shell-radius), var(--spacing-10));
+  --frame-radius: min(var(--shell-radius), var(--spacing-10));
 }
 
 .eyebrow {

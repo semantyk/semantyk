@@ -6,28 +6,39 @@
 
 .type-row {
   display: grid;
-  grid-template-columns: var(--spacing-8) minmax(0, max-content);
+  grid-template-columns: var(--spacing-8) minmax(0, 1fr);
   gap: var(--spacing-3);
   align-items: center;
+  width: 100%;
   max-width: 100%;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .type-row > :first-child {
   font-family: var(--font-mono);
-  font-size: var(--text-sm);
+  font-size: var(--text-s);
   line-height: var(--leading-none);
   color: var(--muted-foreground);
 }
 
 .type-row > :last-child {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
   line-height: var(--leading-tight);
+  white-space: nowrap;
+}
+
+/* 1.25 deja aire a los acentos si el display parte línea. */
+.type-row > .type-display {
+  line-height: 1.25;
+  white-space: normal;
 }
 
 @media (width <= --theme(--breakpoint-sm)) {
   /* Columna angosta: el tag sube sobre la muestra. */
   .type-row {
-    grid-template-columns: minmax(0, max-content);
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--spacing-1);
   }
 }

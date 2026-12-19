@@ -1,7 +1,6 @@
 @reference "@semantyk/ux/styles";
 
 .statement-cell {
-  container-type: inline-size;
   height: 100%;
   text-align: center;
 }
@@ -13,19 +12,19 @@
 .statement {
   flex: 1;
   min-width: 0;
-  font-size: calc(100cqi * pow(var(--phi), -6));
+  font-size: var(--text-xl);
   line-height: var(--leading-tight);
 }
 
 .statement-cell--featured > .statement {
-  font-size: calc(100cqi * pow(var(--phi), -5));
+  font-size: var(--text-3xl);
   white-space: pre-line;
 }
 
 .statement-cell > h2 {
   margin-top: auto;
   font-family: var(--font-mono);
-  font-size: var(--text-base);
+  font-size: var(--text-s);
   line-height: var(--leading-snug);
 }
 

@@ -1,0 +1,44 @@
+@view-transition {
+  navigation: auto;
+}
+
+.home-marca,
+.inicio-marca,
+#inicio {
+  view-transition-name: semantyk-marca;
+}
+
+#inicio-hueco {
+  display: block;
+  flex: 0 0 auto;
+  width: calc(var(--h) + 2 * var(--pad));
+  height: calc(var(--h) + 2 * var(--pad));
+  pointer-events: none;
+}
+
+html:has(.mgt-root) {
+  font-size: 16px;
+}
+
+body:has(.mgt-root) #inicio {
+  position: fixed;
+  left: var(--m);
+  top: var(--m);
+  z-index: 6;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(semantyk-marca) {
+  animation-duration: 0.2s;
+  animation-timing-function: cubic-bezier(0.33333, 0, 0.66667, 1);
+  z-index: 100;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.2s;
+  animation-timing-function: cubic-bezier(0.33333, 0, 0.66667, 1);
+}

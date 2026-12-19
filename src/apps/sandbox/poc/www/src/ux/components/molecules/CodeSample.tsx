@@ -1,16 +1,26 @@
-"use client";
-
-import { useCodeSample } from "./CodeSample.hook";
+import { LINES } from "./CodeSample.logic";
 
 export function CodeSample() {
-  const { host, source } = useCodeSample();
-
   return (
-    <div className="type-code">
-      <pre className="type-code-measure" aria-hidden="true">
-        {source}
-      </pre>
-      <div ref={host} className="type-code-editor" />
-    </div>
+    <pre className="type-code">
+      <code>
+        {LINES.map((tokens, index) => (
+          <span key={index} className="type-code-line">
+            <span className="type-code-n">{index + 1}</span>
+            <span>
+              {tokens.map((token, tokenIndex) =>
+                token.role ? (
+                  <span key={tokenIndex} className={`code-${token.role}`}>
+                    {token.text}
+                  </span>
+                ) : (
+                  token.text
+                ),
+              )}
+            </span>
+          </span>
+        ))}
+      </code>
+    </pre>
   );
 }

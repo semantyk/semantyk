@@ -20,7 +20,8 @@
  * Primitives only. Public scale = Tailwind namespaces in @theme
  * (spacing-*, text-*, leading-*, breakpoint-*, radius-*, duration).
  *
- * φ ≈ 1.618 · --space = 1px · --time = 1s · --u = 8·--space
+ * φ ≈ 1.618 · --space = 1px · --time = 1s · --u = 0.5rem
+ * Con la letra del navegador en 16 px, --u mide 8 px.
  */
 
 :root {
@@ -29,7 +30,7 @@
 
   --space: 1px;
   --time: 1s;
-  --u: calc(8 * var(--space));
+  --u: 0.5rem;
 
   /* Radius base — ladder in @theme as rounded-* */
   --radius: calc(var(--u) * var(--phi-inv)); /* ≈ 4.9px */

@@ -1,0 +1,14 @@
+/* MGT hiperesfera — entry atómico. Orden = cascada. */
+@import "./tokens.css";
+@import "./organisms/escena.css";
+@import "./atoms/superficie.css";
+@import "./molecules/capsula.css";
+@import "./atoms/boton.css";
+@import "./organisms/chrome.css";
+@import "./molecules/forma.css";
+@import "./organisms/espacio.css";
+@import "./molecules/select.css";
+@import "./atoms/icono.css";
+@import "./atoms/tip.css";
+@import "./molecules/item.css";
+@import "./molecules/regula.css";

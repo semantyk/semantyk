@@ -4,7 +4,65 @@ Versión 0.11 · 2026-12-16 · Dan
 
 Lee las partes 1 y 2 antes de empezar. Consulta la parte 3 cuando te atores o al diagnosticar.
 
+Lo que sigue, en la Parte 1, es el texto fundamental de Dan del 20 dic. Las palabras son suyas. Debajo de ese bloque, y en las hipótesis, van decisiones y abiertos del mismo mensaje, separados de ese texto.
+
 ## Parte 1. El modelo
+
+### El MGT primario (palabras de Dan, 20 dic)
+
+Dan, 20 dic. Este bloque es su texto. Queda aquí porque lo dijo fundamental para el MGT. No se reescribe su sentido.
+
+Justo eran parte de un MGT para conformar El Foco (que es en realidad un enfoque, o la transformación de lo que no podemos nombrar en un enfoque mediante enfocar)
+
+1. Las definiciones son contraintuitivas porque se usan artefactos en las posiciones del MGT para definir a los componentes del MGT, como fractales, pero voy a intentar explicarlo lo mejor que pueda desde un primer nivel
+2. Lo que no se puede nombrar no se puede definir. No se puede enfocar, no se puede conformar. Por esa razón, en el MGT, usamos formas. Todo, desde lo que no se puede nombrar, desde los focos, los fines, las formas, las transformaciones y las isologías, son formas. Pero para efectos didácticos vamos a usar formas para cada uno de esos componentes
+3. Pasos:
+   1. Reconocer la dualidad didáctica de no-forma y forma para lo que Nagarjuna rechaza definir
+   2. Realizar este MGT primario, que incluye:
+      1. Un foco: Para este MGT, ese foco será lo que Nagarjuna rechaza definir
+      2. Un fin. Para este MGT, ese fin será definir lo que Nagarjuna rechaza definir
+      3. Una forma inicial: Para este MGT, la forma inicial será la no-forma de lo que Nagarjuna rechaza definir
+      4. Una forma final: Para este MGT, la forma final será la forma que le daremos a lo que Nagarjuna rechaza definir
+      5. Una transformación: Para este MGT la transformación será definir o invertir la no-forma en forma
+      6. Isologías entre componentes:
+         1. enfocar: De lo que Nagarjuna rechaza definir al foco
+         2. conformar: Del foco a la forma inicial
+         3. transformar (isología de entrada a la transformación, y de salida de la transformación): De la forma inicial a la transformación, de la transformación a la forma final, y lo que transforma de la forma inicial a la forma final
+         4. deformar: De la forma inicial al fin
+         5. desenfocar: Del fin de vuelta a lo que Nagarjuna rechaza
+4. Para eso pusimos un ejemplo:
+   1. Para representar un foco, arrastramos la metaforma Enfoque
+   2. Para representar la isología de enfocar, arrastramos la metaforma enfocar
+   3. Con eso, aparecía el botón de Enfocar
+   4. Para representar la forma inicial, arrastramos la metaforma Conformación
+   5. Para representar la isología de conformar, arrastramos la metaforma conformar
+   6. Con eso aparecía el botón de Conformar
+   7. Para representar la transformación de Conformación, el botón de Conformar desaparecía, y en la representación aparecía un Foco (representado por un punto)
+   8. Para representar la isología de transformar, yo presionaba el botón (la entrada a la transformación) e internamente el código realizaba una computación (la transformación misma)
+   9. Con eso, desaparecía la forma inicial y se realizaba la transformación. Y con eso se realizaría la transformación de definir lo que Nagarjuna rechaza definir
+   10. Con eso, emergía una tensión, una dualidad, entre la no-forma y la forma que acabábamos de conformar
+   11. Para que el MGT sea consistente, para todo camino que conforme una dualidad, existe un camino que la disuelve
+   12. Con eso, llevaríamos a cabo el camino de vuelta para aliviar esa tensión entre la no-forma y la forma
+   13. Para representar el fin, arrastramos la metaforma Desenfoque
+   14. Para representar la isología de desenfocar, arrastramos la metaforma desenfocar
+   15. Con eso, aparecía el botón de Desenfocar
+   16. Para representar la forma final, arrastramos la metaforma Deformación
+   17. Para representar la isología de deformar, arrastramos la metaforma deformar
+   18. Con eso aparecía el botón de Deformar
+   19. Para representar la transformación de Deformación, el botón de Deformar desaparecía, y en la representación desaparecía el Foco
+   20. Para representar la isología de transformar, yo presionaba el botón (la salida de la transformación) e internamente el código realizaba una computación (la transformación misma)
+   21. Con eso, desaparecía la forma final y se realizaba la transformación. Y con eso se realizaría la transformación de deshacer la definición de lo que Nagarjuna rechaza definir
+   22. Con eso, se aliviaba la tensión, la dualidad, entre la no-forma y la forma
+   23. Y al final el MGT termina si la no-forma y la forma se disuelven
+5. Todo esto muestra simple y sencillamente un MGT para enfocar o desenfocar un Foco. De ida es un MGT cuyo fin es enfocar y conformar El Foco. De vuelta es un MGT cuyo fin es desenfocar El Foco
+6. Esas mismas metaformas las podríamos usar para enfocar y conformar El Foco, El Fin, La Forma Inicial, La Forma Final, La Transformación, y Las Isologías, entre cada uno de esos componentes. Y que a su vez, esos componentes nos permitirían entonces definir el MGT. Y una vez definido el MGT podríamos usar esos componentes para representar otras formas
+7. El primer objetivo que tengo entonces es que, una vez que entendiste el MGT primario para conformar sus propios componentes, pudiéramos usar esos componentes para representar al MGT mismo
+8. Ahora, para eso, necesitaba explicarte el MGT primario para conformar sus componentes, y en lo que estamos ahorita es en definir las formas que nuestro lienzo va a tener para corresponder cada componente del MGT con su representación en el lienzo
+9. Vamos a necesitar puntos, curvas, superficies, volúmenes e hipervolúmenes. Por eso quiero que vayamos paso a paso
+
+Lo dicho en el mismo mensaje, separado de ese texto: decisiones y abiertos.
+
+Hasta ahora hemos hecho el MGT que te acabo de describir para el Foco, pero aplicaría lo mismo para Flujo, Faz, Volumen e Hipervolumen. En ese sentido, dada una metaforma Foco, Flujo, Faz, Volumen e Hipervolumen ya podríamos realizar este MGT primario para cualquier dimensión. El siguiente paso será agregar formas a esas dimensiones. Punto (para 0D), Curva (para 1D), Superficie (para 2D), ? (aún no sé como se llamaría, pero sería para 3D) y ? (igual aún no sé como se llama, para 4D). Hasta ahí vamos según yo
 
 ### La unidad
 
@@ -177,6 +235,7 @@ En una igualdad y = f(x₁, …, xₙ):
 7. **Meta-formas por dimensión (hipótesis de Dan, 17 dic):** las meta-formas se agrupan por dimensión; hasta ahora MGT y Semiótica (hoy Signo) serían 3D y Cuaternión 4D.
 8. **La forma depende del espacio que la contiene (hipótesis de Dan, 18 dic):** "una forma dentro de esa forma 4D va a tener un comportamiento diferente que la misma en 3D". Una meta-forma de menor dimensión, puesta dentro de un espacio de mayor dimensión, no se comportaría igual que en el suyo.
    - **Pregunta abierta (Dan, 18 dic):** "se comporta diferente porque según yo es una forma diferente o no?". Si la misma meta-forma, en un espacio de más dimensiones, es otra forma.
+   - **Dicho por Dan, no aceptado (18 dic):** "Pero que se puedan agregar formas de diferentes dimensiones no significa que van a conservar su topología. Un objeto de mayor dimensión se va a proyectar, mientras que uno de menor si se puede quedar como es". No se da por buena.
 9. **El contacto no es arbitrario (hipótesis de Dan, 18 dic):** dónde toca el foco a sus formas "no es arbitrario... Hay una lógica", y se liga con el *blow-up* de la esfera de Riemann que llevó a la hiperesfera. Pendiente hasta llegar al cuaternión.
 10. **Muchos encuentros, un solo cuaternión cero (hipótesis de Dan, 18 dic):** "en la hiperesfera, hay muchos puntos en el que las 4 esferas se encuentran, pero solo uno que representa el cuaternión cero". Puede informar desde ahora cómo se acomodan las tres formas del cero semiótico.
    - **Nota abierta:** el cuaternión 0 no está sobre la hiperesfera unitaria; es su centro. Falta ver cómo se corresponde ese centro con un punto de encuentro.
@@ -185,17 +244,21 @@ En una igualdad y = f(x₁, …, xₙ):
 13. **El carácter es un punto con su semiótica sin enfocar (hipótesis de Dan, 18 dic):** un carácter "debe ser un Punto, que tenga una Semiótica conformada pero desenfocada", es decir, "que sea un punto y que su semiótica esté conformada pero su símbolo, significado y objeto estén desenfocados", para que, al usarlo como forma, se le puedan enfocar "un objeto, un significado y un símbolo". Cada carácter lleva así su semiótica en potencia, sin decidir aún qué la llena. Dan la precisó después: "cada caracter tiene una semiótica, donde el símbolo es el caracter y no tiene (aun) significado ni (aún) objeto". Así, de su semiótica, el carácter ya tiene enfocado su símbolo, que es él mismo, y su objeto y su significado siguen sin enfocar.
 14. **El significado es una forma semiótica (hipótesis de Dan, 18 dic):** "el significado es una forma semiótica en sí misma". Su objeto está enfocado pero no conformado, su significado también puede quedar enfocado pero no conformado, y su símbolo sería el texto, "donde cada una de sus formas sería un caracter por cada letra". Según Dan, así funcionaría para cualquier texto; queda como hipótesis. Con ella, el objeto deja de ser solo el foco sin forma de la 11: está enfocado, y puede quedar sin conformar.
 15. **Las metaformas se anidan por herencia (hipótesis de Dan, 18 dic):** "que en metaformas la indentación o la anidación sea por heredar su forma". Cada dimensión tiene su forma dimensional (Punto, Línea, Plano, Volumen, Hipervolumen) y debajo van las que heredan: "Caracter estaría dentro de 0D, Texto y Línea dentro de 1D, Plano dentro de 2D, Volumen dentro de 3D y Esfera y Cubo dentro de Volumen, E Hipervolumen dentro de 4D". Así se podrían crear "nuevas metaformas por cada dimensión, o formas más específicas que conforman a esa forma dimensional".
+   - **Descubierto (no de Dan):** Dan pidió que Volumen e Hipervolumen sean espacios y que Esfera, Cubo, Hiperesfera e Hipercubo queden sin esa indentación (hip. 56). Eso corrige el árbol de esta hipótesis: esos nombres dejan de ser la forma dimensional de la que se hereda. No se da por buena.
 16. **Todo empieza deformado y se explora paso a paso (hipótesis de Dan, 18 dic):** enfocar no conforma, en ningún nivel: lo enfocado queda deformado "hasta que el usuario conforme al presionar". Al conformar una forma, si dentro hay formas se muestran deformadas, y si no hay, solo su enfocar. "Lo default es que todo esté deformado y lo vamos explorando o creando paso a paso."
 17. **El árbol de las metaformas por dimensión (hipótesis de Dan, 18 dic):** primero dijo "Me imaginaba cada dimensión como una metaforma e indentada o anidada la forma más específica de esa dimensión", y luego lo precisó: "0D y dentro Punto, 1D y dentro Línea y Texto (al mismo nivel, porque la línea es una serie de puntos y el texto es una serie de signos), 2D y dentro Plano, 3D y dentro Volumen y dentro Esfera y Cubo (al mismo nivel, porque ambos son volúmenes), 4D y dentro Cuaternión, Hipervolumen y dentro Hiperesfera e Hipercubo (porque todos tienen 4 dimensiones)". La dimensión agrupa; dentro de ella están las metaformas que tienen esa dimensión, y una va dentro de otra cuando es un caso de ella (Esfera y Cubo son volúmenes; Hiperesfera e Hipercubo, hipervolúmenes). Sobre MGT: "MGT aún no sé. Ponlo al nivel de las XD": va al nivel de las dimensiones, fuera de ellas, porque aún no se sabe su dimensión. Signo y Carácter quedan donde están.
+   - **Descubierto (no de Dan):** con Volumen e Hipervolumen como espacios, Esfera y Cubo, e Hiperesfera e Hipercubo, quedan al mismo nivel que las demás metaformas de su dimensión (hip. 56). Eso corrige el árbol de 3D y 4D de esta hipótesis. No se da por buena.
 18. **La forma Signo (hipótesis de Dan, 18 dic):** "que la forma sea Signo y tenga Significante (lo que antes era símbolo), Significado y Referente (lo que antes era objeto)". Desde aquí, en las hipótesis 11, 13 y 14 y en las notas de semiótica, lo que se llamó Semiótica es el Signo, el símbolo es el significante y el objeto es el referente. Corresponde con la tríada de los estoicos (*sēmainon*, *sēmainomenon*, *tynchanon*); detalle en correspondencias/semiotica/sistema.md.
 19. **El hipervolumen ocupa el espacio entero (hipótesis de Dan, 18 dic):** "es un hipervolumen. No debería ocupar el espacio entero?". Nota mía: el espacio de 4D, como forma, no tiene borde dentro de lo que se ve; una hiperesfera es el borde de un hipervolumen acotado, no el hipervolumen.
 20. **Encimarse es fiel si es su lugar (hipótesis de Dan, 18 dic):** "No me preocupa que se encimen si esa es su posición real en el hiperespacio". Dos formas que se tapan en la representación no son un error mientras ese sea su lugar en el hiperespacio.
 21. **La representación corresponde a las transformaciones (hipótesis de Dan, 18 dic):** "todavía no correspondemos la representación con las transformaciones (como enfocar/desenfocar, conformar/deformar, etc), pero sí va a ser súper importante para que la representación sea fiel a lo que estamos haciendo". Cada transformación debe tener un cambio en la representación que signifique lo mismo.
+   - **Lo visto (18 dic):** al arrastrar, las formas y los puntos del espacio se movían desfasados, porque los puntos no salían del centro. Al pintarlos desde el centro, la forma y su punto se corren juntos. Sostiene que la representación tiene que moverse con lo que se hace (esta hipótesis y la 57). No se da por buena.
 22. **Deformar es unificar (hipótesis de Dan, 18 dic):** "siento que deformarla sería unificar sus formas". Una forma deformada se representa con sus formas como una sola; conformarla las separa.
 23. **Unir y diferenciar en cada vista (hipótesis de Dan, 18 dic):** en Agregada, "diferenciar sería ver las diferentes formas dentro, y unir sería ir viendo solo la forma más “de afuera”"; en Desagregada, "¿No es el punto de la anidada representar adentro y afuera? En desagregada sería en contacto o no en contacto". Adentro y afuera es de Agregada; en contacto o sin contacto, de Desagregada.
 24. **Un Signo como significante (hipótesis de Dan, 18 dic):** "el Signo podría tener como Significante un Signo (como “0”) que a su vez tiene Significante (un foco o punto “0”) y su referente y significado sería lo que no podemos nombrar, así que estarían enfocados pero no conformados". La cadena de significantes termina en un punto, que no tiene partes; el referente y el significado de cada Signo de la cadena están enfocados (se distinguen) pero no conformados (no tienen forma que los nombre).
 25. **El foco es 0D (hipótesis de Dan, 18 dic):** "Esque el foco lo pienso como un pedazo de lo que no podemos nombrar. Creo que el foco sí es de 0D porque es lo que emerge de lo que no podemos nombrar". El foco es un punto, sin largo, ancho ni fondo: lo mínimo que se distingue. La forma que el foco enfoca puede tener cualquier dimensión.
 26. **Las geometrías por dimensión, y la palabra como curva de puntos (hipótesis de Dan, 18 dic):** "Punto dentro de la sección 0D, Curva bajo 1D, Superficie bajo 2D, Volumen bajo 3D e Hipervolumen bajo 4D" (Curva en lugar de Línea, Superficie en lugar de Plano). Y Texto se quita: "no sería una curva con puntos entonces, donde el foco de cada punto sería un signo?". Una palabra es una Curva cuyas formas son Puntos en orden, y el foco de cada Punto es un signo letra. Corresponde con la linealidad del significante de Saussure (se despliega en una sola dimensión, uno tras otro) y con la doble articulación de Martinet (la palabra significa; la letra solo distingue). Nota: la dimensión de una forma (cuántas direcciones tiene) no es el número de sus papeles (el Signo tiene tres, y cada uno puede ser cualquier forma).
+   - **Descubierto (no de Dan):** Dan pidió que, de las metaformas, Volumen e Hipervolumen sean espacios (hip. 56). Eso corrige esta hipótesis en 3D y 4D: esos nombres quedan como espacios, y la forma de esas dimensiones sigue sin nombre nuevo. No se da por buena.
 27. **Una forma sin formas dentro es un foco (hipótesis de Dan, 18 dic):** "Una forma sin formas dentro es un foco. Es decir referente y significado estarían enfocados pero no conformados". Lo enfocado y no conformado no tiene formas dentro; lo que distingue a dos focos así es su papel, no lo que llevan.
 28. **El Signo es un punto y sus partes son ejes (hipótesis de Dan, 18 dic):** "el signo sería el punto, y sus 3 dimensiones (dado que estamos en 3 dimensiones) serían referente, significado y significante". Referente, Significado y Significante no son tres puntos, sino tres ejes del espacio del Signo; el Signo es un solo punto con un valor en cada eje.
 29. **El foco vuelve en todas sus dimensiones a lo que no podemos nombrar (hipótesis de Dan, 18 dic):** "El foco es lo que en todas sus dimensiones vuelve a lo que no podemos nombrar". Y "otros focos, podrían tener otras formas, es decir, que sus dimensiones no vuelvan a lo que no podemos nombrar". Queda abierto qué es un foco que tiene forma en alguna de sus dimensiones y no en las demás.
@@ -268,9 +331,73 @@ En una igualdad y = f(x₁, …, xₙ):
    - **Aceptada por Dan (18 dic):** "Si, hay que quitarle a foco y flujo que conformen" / "Sí, ármalo así".
    - **Pregunta de Dan (18 dic):** "Y que eso significa que tendríamos una Curva como espacio, una Forma como forma de esa curva y el foco en la forma no?".
    - **Respuesta propuesta (nota, no de Dan):** el espacio 1D es el Flujo, no la Curva (Curva es el nombre de una forma 1D); la forma es el punto sobre el Flujo; el foco es el espacio 0D que ese punto lleva, que se ve solo con el wireframe. Dan no la ha confirmado.
+   - **Corrección de Dan (18 dic):** "la tercera prueba no se llama forma, se llama Faz (2D)". El punto sobre el Flujo sigue en la prueba Flujo (hip. 51). La tercera prueba pasa a ser el espacio 2D (hip. 53).
 
 50. **El espacio 2D se llama "Faz" (hipótesis de Dan, 18 dic):** "Y que para 2D podríamos usar Faz".
-   - **Correspondencia (nota, no de Dan):** Faz es al espacio 2D lo que Foco al 0D y Flujo al 1D: un espacio, sin forma; Superficie sigue siendo la forma 2D, como Curva frente a Flujo. Los espacios 3D y 4D aún llevan nombres de forma (Volumen, Hipervolumen). No se da por buena.
+   - **Correspondencia (nota, no de Dan):** Faz es al espacio 2D lo que Foco al 0D y Flujo al 1D: un espacio, sin forma; Superficie sigue siendo la forma 2D, como Curva frente a Flujo. Después Dan pidió que Volumen e Hipervolumen, como metaformas, también sean espacios (hip. 56). No se da por buena.
+
+51. **El Flujo tiene un punto, dos puntos o una curva entre dos puntos (hipótesis de Dan, 18 dic):** "Quita el campo al punto. Todavía no llegamos a eso" y "el flujo tendría un punto, dos puntos o una curva (entre dos puntos)".
+   - **Nota (no de Dan):** la letra del punto queda para después. Con dos puntos ya en el Flujo, la Curva los toma como sus extremos. No se da por buena.
+   - **Lo visto (18 dic):** Dan: "Si pongo una curva entre dos puntos por qué no se está trazando la curva?" Elegir Curva, con dos puntos ya en el Flujo, los tomaba como extremos y el trazo se veía, con o sin wireframe. Soltarla los dejaba fuera: la Curva quedaba vacía y no había trazo. Con la misma regla al soltarla, los dos puntos pasan a ser sus extremos y el trazo se ve, con o sin wireframe. Sostiene la nota de que la Curva toma esos dos puntos como extremos. No se da por buena.
+
+52. **Bajo un punto solo puede haber un foco (hipótesis de Dan, 18 dic):** "Dentro de los puntos hay focos no?" y "Pero no me refiero a pintarlo, sino a hacerlo explícito en la identación o anidación. Bajo un punto solo puede haber un foco".
+   - **Nota (no de Dan):** el foco queda anidado bajo el punto, como espacio 0D, sin conformar ni deformar. No se da por buena.
+   - **Lectura confirmada (Dan, 18 dic):** "Y no te dije, pero lo entendiste perfecto." Confirma que el foco del punto se ve anidado, no pintado. La hipótesis sigue sin darse por buena.
+
+53. **La tercera prueba es Faz, el espacio 2D (hipótesis de Dan, 18 dic):** "Y la tercera prueba no se llama forma, se llama Faz (2D). Agrégale una faz a esa a ver como se ve".
+   - **Nota (no de Dan):** corrige el orden de la hip. 49, donde la tercera prueba era Forma, un punto sobre el Flujo. Faz es el espacio 2D (hip. 50), sin forma, visible con wireframe. No se da por buena.
+   - **Lo visto (18 dic):** Dan: "que la faz sea infinita como el flujo. Parecería que se corta". El plano se cortaba por un tope de fondo. Al quitarlo, la Faz llega al borde de la vista, como el Flujo. Sostiene que la Faz es un espacio sin borde, como el Flujo (hips. 50 y 53). No se da por buena.
+
+54. **La cámara se mueve en los ejes del espacio (hipótesis de Dan, 18 dic):** "la interacción de cada dimensión es importante. En el flujo el click drag solo mueve la cámara en el eje del flujo. En la faz, en los dos ejes del plano."
+   - **Nota (no de Dan):** en el Flujo, arrastrar solo corre la vista sobre la recta; en la Faz, sobre el plano, y de canto, sobre la recta que queda. El mensaje siguió con "Y vamos a" y se cortó: lo que sigue de la interacción no está dicho. No se da por buena.
+
+55. **Después de Faz, las pruebas de 3D y 4D se llaman Volumen e Hipervolumen (hipótesis de Dan, 18 dic):** "Agrega otra prueba después de faz para 3D con ícono de cubo. A esa ponle Volumen" y "Y otra para 4D con ícono de hexagon-3d. A esa ponle hipervolumen".
+   - **Nota (no de Dan):** Volumen e Hipervolumen ya eran los nombres de las formas 3D y 4D. Aquí Dan los usa para las pruebas del espacio. No se da por buena.
+
+56. **Volumen e Hipervolumen, como metaformas, son espacios (hipótesis de Dan, 18 dic):** "De las metaformas, que volumen sea un espacio y de-indentas esfera y cubo" e "Igual con hipervolumen".
+   - **Nota (no de Dan):** Volumen e Hipervolumen quedan como espacios, sin forma, al mismo nivel que Foco, Flujo y Faz. Esfera y Cubo dejan de heredar de Volumen; Hiperesfera e Hipercubo dejan de heredar de Hipervolumen. Los nombres de forma 3D y 4D quedan sin esa metaforma. No se da por buena.
+   - **Lo visto (18 dic):** en la lista, Volumen e Hipervolumen quedan punteados y al mismo nivel que Esfera, Cubo, Hiperesfera e Hipercubo. Soltarlas enfoca el espacio en 3D o en 4D, sin crear una forma. Sostiene esta hipótesis. No se da por buena.
+
+57. **Las formas y el espacio se mueven juntos (hipótesis de Dan, 18 dic):** "Cuándo hago click drag se siente como que el movimiento de las formas y el espacio está desfasada."
+   - **Nota (no de Dan):** si la representación es fiel (hip. 21), arrastrar corre la forma y el punto del espacio en el mismo movimiento. No se da por buena.
+   - **Lo visto (18 dic):** en el Flujo y en la Faz, al arrastrar, cada punto se queda sobre el mismo punto del wireframe. Sostiene esta hipótesis. No se da por buena.
+
+58. **En la Faz la rotación es del plano (hipótesis de Dan, 18 dic):** "en faz la rotación no es 2D sino 3D."
+   - **Nota (no de Dan):** la Faz es el espacio 2D (hips. 50 y 53). Girarla es girar ese plano, sin sacarlo de él. No se da por buena.
+   - **Lo visto (18 dic):** al rotar, dos puntos de la Faz siguen a la misma distancia del centro y el uno del otro, y se mueven en la vista. Sostiene que el giro es del plano. No se da por buena.
+
+59. **El wireframe marca las unidades del espacio desde el centro (hipótesis de Dan, 18 dic):** "que todos los puntito del wireframe se pinten a partir del puntito del centro para que lo que vayamos agregando coincida con los puntitos del wireframe. Como si el wireframe mostrara puntitos para las unidades en ese espacio".
+   - **Nota (no de Dan):** el centro es una unidad, y las demás se cuentan desde él. Lo que se agrega cae en esas unidades. No se da por buena.
+   - **Lo visto (18 dic):** en el Flujo, la Faz, el Volumen y el Hipervolumen hay un punto en el centro. Un punto solo, dos puntos y los extremos de una curva, en el Flujo, y dos puntos en la Faz, caen sobre esos puntos. Sostiene esta hipótesis. No se da por buena.
+
+60. **El wireframe tiene nivel de detalle (hipótesis de Dan, 18 dic):** "Que los wireframes tengan LOD y que si me acerco se fundan entrada más puntitos o si me alejo se fundan salida puntitos".
+   - **Nota (no de Dan):** al acercar, entran fundidos los puntos de en medio; al alejar, esos puntos se van fundidos y la separación vuelve a leerse. Los que se quedan siguen contados desde el centro. No se da por buena.
+   - **Lo visto (18 dic):** en el Flujo y en la Faz, a la vista de inicio, los puntos van a 32 y con la misma opacidad. Al acercar aparecen puntos de en medio, más tenues. Al alejar, esos se van y la separación vuelve cerca de 32. No queda un punto con opacidad nula. Un punto nuevo cae sobre un punto del wireframe. En el Volumen y el Hipervolumen, al cambiar el acercamiento, cambia cuántos puntos se ven y ninguno queda en opacidad nula. Sostiene esta hipótesis y la 59. No se da por buena.
+
+61. **Centrar deja el contenido en el centro (hipótesis de Dan, 18 dic):** "Que el botón de centrar si centre bien el contenido".
+   - **Nota (no de Dan):** el centro de lo dibujado queda en el centro de la ventana, también si la cámara está girada. No se da por buena.
+   - **Lo visto (18 dic):** después de correr o girar la vista, Centrar deja el centro de lo dibujado en el de la ventana, en el Flujo, en la Faz y en el cero semiótico, también al cambiar la orientación, la disposición, el giro y el wireframe. Sostiene esta hipótesis. No se da por buena.
+   - **Lo visto después (18 dic):** con el canvas a ventana completa, Centrar deja el centro de lo dibujado en el centro del hueco visible, no en el de la ventana. En la Faz, con tres puntos, el desvío fue 0. Corrige la nota de que el centro sea el de la ventana. No se da por buena.
+
+62. **Centrar no se encima con lo de alrededor (hipótesis de Dan, 18 dic):** "Que a pesar de que el canvas ocupe toda la ventana, que el centrado si tome en cuenta lo que tiene alrededor para no encimarse".
+   - **Nota (no de Dan):** el canvas sigue llenando la ventana; el contenido centrado queda en el hueco que no tapa el panel ni los controles. No se da por buena.
+   - **Lo visto (18 dic):** al centrar, el contenido no quedó debajo del panel ni de los botones, en el Flujo, en la Faz y en Cero Semiótico. El canvas midió la ventana. No se da por buena.
+
+63. **Centrar deja aire alrededor del contenido (hipótesis de Dan, 18 dic):** "Que el contenido no quede al ras del límite de la ventana al centrar. Que tenga algo de aire alrededor de botones y límites de la pantalla".
+   - **Nota (no de Dan):** el mismo aire, una sola medida, entre el contenido y los botones, el panel y los bordes libres de la ventana. No se da por buena.
+   - **Lo visto (18 dic):** el aire usado es 16 píxeles. En la Faz, con la vista isométrica, el contenido quedó a 17,1 del borde de abajo y a 17,1 del select. En Cero Semiótico el menor aire a la ventana fue 56,2. No quedó debajo de la interfaz. No se da por buena.
+
+### Decisiones y abiertos del 20 dic (separados del MGT primario)
+
+Estas entradas guardan lo demás del mismo mensaje de Dan. No forman parte del texto fundamental de arriba. Las palabras son suyas. No se dan por buenas.
+
+64. **Quedarse con Punto y Curva; el Punto soltado nace con su Foco, ya deformado (decisión de Dan, 20 dic):** "Un punto soltado sigue naciendo con su foco. Eso está bien. Y deformado ya para que si yo quiero lo conforme y vea qué tiene dentro". Por ahora se queda con Punto y Curva.
+65. **El Signo nace con sus 3 formas, y cada forma tiene un foco (Dan, 20 dic):** "Signo si debería nacer con sus 3 formas, y cada forma tener un foco. Ya si quiero meter formas intermedias, por ejemplo un valor para el significante, vamos a tener que ver qué hacemos". Las formas intermedias siguen abiertas.
+66. **Cómo proyectar las formas de dimensión mayor sigue abierto (Dan, 20 dic):** "De acuerdo, cómo proyectarlas sigue abierto". Esas formas se quedan en el panel.
+67. **El giro del grupo de forma se llama Giro (Dan, 20 dic):** "Ya lo agregaste al grupo? Justo se me hace que tenemos que ver cómo sería ese Giro (le puedes quitar el de Forma porque ya va a estar en el grupo de los controles de forma) para cada forma, pero vayamos viendo". Cómo sería ese Giro para cada forma sigue por verse.
+68. **El gris sería el interior de una forma sólida (hipótesis de Dan, 20 dic; no decidido):** "El gris sería el interior de una forma sólida. Tal vez deberíamos tener formas llamada Sólido para diferenciar las que tienen relleno y los que no. Guarda esa hipótesis. Tal vez el relleno es una forma en sí misma, y cuándo unimos una superficie con un volumen se puede dar un sólido o algo así". Queda como hipótesis.
+69. **El MGT primario del Foco aplicaría a Flujo, Faz, Volumen e Hipervolumen; las formas de 3D y 4D aún no tienen nombre (Dan, 20 dic):** "Hasta ahora hemos hecho el MGT que te acabo de describir para el Foco, pero aplicaría lo mismo para Flujo, Faz, Volumen e Hipervolumen. En ese sentido, dada una metaforma Foco, Flujo, Faz, Volumen e Hipervolumen ya podríamos realizar este MGT primario para cualquier dimensión. El siguiente paso será agregar formas a esas dimensiones. Punto (para 0D), Curva (para 1D), Superficie (para 2D), ? (aún no sé como se llamaría, pero sería para 3D) y ? (igual aún no sé como se llama, para 4D). Hasta ahí vamos según yo".
+70. **Punto y Caracter son formas distintas (lectura de Dan, 20 dic; por checar):** "El Punto sería un punto en el lienzo. Un Caracter sería un caracter en el lienzo. No confundamos una forma con la otra. Tanto un Punto como un Caracter serían formas para un foco. Y si entiendo bien, cada una de esas formas conformaría a un foco diferente. Eso hay que checarlo. En ese sentido, el Caracter tendría una forma (el caracter que pongamos en un campo), y un foco (El Foco), donde El Foco sería la forma y su foco sería lo que no podemos nombrar. Tiene sentido?". Es la lectura de Dan. Queda por checar contra el Punto actual.
 
 ### Isología y rigor
 

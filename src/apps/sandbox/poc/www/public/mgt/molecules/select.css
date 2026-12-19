@@ -1,0 +1,45 @@
+/* Molécula select morph + menú — anatomía alineada a shadcn Select
+   (data-slot=select-trigger|select-content|select-item) sin romper morph. */
+.sel{position:relative;transition:opacity calc(var(--dis)/2) var(--e) calc(var(--dis)/2)}
+.opr .sel>button{height:var(--ht);padding:var(--pt);font:400 var(--fs) system-ui,sans-serif}
+.sel>button.si,.sel>button.no,.sel>button.medio{color:var(--text);background:hsl(var(--h) 40% 50% / var(--b1))}
+.sel>button.si:hover,.sel>button.no:hover,.sel>button.medio:hover{background:hsl(var(--h) 40% 50% / var(--b2))}.sel>button.si:active,.sel>button.no:active,.sel>button.medio:active{background:rgb(var(--ink) / var(--b3));color:var(--mu-pc)}
+.sel>button.si{--h:140}.sel>button.no{--h:0}.sel>button.medio{--h:38}
+
+/* Popup / list — SelectContent + SelectItem */
+.menu,[data-slot=select-content]{
+  --base:var(--b0);--prs:var(--bg);display:none;flex-direction:column;gap:var(--gap);padding:var(--pt);box-sizing:border-box;
+  position:absolute;inset:0 auto auto 0;transform-origin:0 0;width:max-content;
+  border-radius:inherit;corner-shape:inherit;scrollbar-width:thin;scrollbar-color:rgb(var(--ink) / var(--sc)) transparent;
+  outline:none
+}
+.menu:focus-visible,[data-slot=select-content]:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+html:not([data-foco=tab]) .menu:focus-visible,
+html:not([data-foco=tab]) [data-slot=select-content]:focus-visible{outline:none}
+.menu.abierto,[data-slot=select-content].abierto{display:flex;overflow-x:hidden;overflow-y:auto}
+.menu>*,[data-slot=select-content]>*{flex:none}
+.menu button,[data-slot=select-item]{justify-content:flex-start}
+.menu .ti,[data-slot=select-item] .ti{font-size:var(--ic);width:var(--ic);text-align:center}
+.menu b,[data-slot=select-item] b{font-weight:400;font-size:var(--fs);width:var(--ic);text-align:center;color:var(--text)}
+.menu>:is(.grupo,.tit),[data-slot=select-content]>:is(.grupo,.tit){padding:var(--pt);font-size:var(--fs2);color:var(--muted)}
+.menu>.sec,[data-slot=select-content]>.sec{display:flex;flex-direction:column;gap:var(--gap);padding:var(--pt);border-radius:var(--rs)}
+.menu [hidden],[data-slot=select-content] [hidden]{display:none}
+.menu>.grupo+.sec,[data-slot=select-content]>.grupo+.sec{margin-top:calc(-1*var(--gap))}
+
+/* Trigger morph */
+.sel.morph{display:inline-flex;width:var(--h);height:var(--h);border-radius:var(--rc);overflow:hidden}
+.sel.morph.meta,.sel.morph.vals,.opr .sel.morph{width:auto;height:auto;min-height:var(--ht)}
+.sel.morph.meta,.sel.morph.meta>button,.sel.morph.vals{border-radius:var(--rpill);corner-shape:round}
+.opr .sel.morph>button,.sel.morph.meta>button,.sel.morph.vals>button{width:auto;height:var(--ht);padding:var(--pt)}
+.sel.morph>button,[data-slot=select-trigger]{flex:none;background:transparent}
+.sel.morph:hover>button{color:var(--mu-hc)}
+.sel.morph:active>button{color:var(--mu-pc)}
+body>.sel.morph.suelto{position:fixed;z-index:8;margin:0;--base:var(--b0);--prs:var(--bg);border-radius:var(--rpt)}
+/* Listas con .sec (no regulador): radio de menú. Regulador → pill en regula.css. */
+body>.sel.morph.suelto:has(.menu>.sec):not(:has(.regula)){border-radius:var(--rm)}
+.sel.suelto>button,.viajando{visibility:hidden;pointer-events:none}
+.sel.morphing>.menu{overflow:hidden;pointer-events:none}
+.sel>.viaje{position:absolute;translate:-50% -50%;z-index:1;pointer-events:none;
+ color:var(--text);line-height:1;white-space:nowrap;font-size:var(--fs)}
+.sel>.viaje.ti{font-size:var(--ic)}
+.morph-hueco{display:inline-flex;flex:none;pointer-events:none;visibility:hidden}

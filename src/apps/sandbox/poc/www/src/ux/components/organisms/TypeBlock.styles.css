@@ -1,21 +1,9 @@
 @reference "@semantyk/ux/styles";
 
-/* Cada card arma sus columnas. Un track compartido dejaría aire en la
-   penúltima caja de las dos primeras, o recortaría el código de Mono. */
-
 .type-families {
   display: grid;
-  grid-template-columns: minmax(max-content, 1fr);
+  grid-template-columns: minmax(0, 1fr);
   row-gap: var(--section-gap);
-}
-
-.type-families > .block-subsection {
-  display: grid;
-  grid-template-columns: subgrid;
-  grid-column: 1 / -1;
-  align-content: start;
-}
-
-.type-families .subhead {
-  grid-column: 1 / -1;
+  max-width: 100%;
+  min-width: 0;
 }

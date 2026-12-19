@@ -1,0 +1,19 @@
+/* Molécula cápsula: panel, tabs (tabs-list), reps, toggle-group (.seg), bajo. */
+.panel{pointer-events:auto;display:flex;flex-wrap:wrap;gap:var(--gap);padding:var(--pad);border-radius:var(--rp);--base:var(--b0);--prs:var(--bg)}
+.capsula,[data-slot=tabs-list]{display:flex;flex-wrap:wrap;gap:var(--gap);padding:var(--pad);align-items:center}
+/* Tab bar / group capsule = pill (radio = mitad del lado corto), nunca squircle. */
+.panel.capsula,.panel.bajo,.capsula,.reps,#tabs,#bar,[data-slot=tabs-list]{
+ border-radius:calc(var(--h) / 2 + var(--pad));
+ corner-shape:round;
+}
+#bar,#ctl1,#ctl2{padding:var(--pt)}#ctl3.lado:not(.cero){padding:var(--pt);border-radius:var(--rpt)}
+#ctl1,#ctl2{border-radius:calc(var(--rpt) + var(--pt))}
+.seg,[data-slot=toggle-group]{display:flex}
+.seg button,[data-slot=toggle-group-item],.seg [data-slot=toggle-group-item]{border-radius:0}
+.seg button:first-child,[data-slot=toggle-group]>button:first-child{border-radius:var(--rpill) 0 0 var(--rpill);corner-shape:round}
+.seg button:last-child,[data-slot=toggle-group]>button:last-child{border-radius:0 var(--rpill) var(--rpill) 0;corner-shape:round}
+.seg button:only-child,[data-slot=toggle-group]>button:only-child{border-radius:var(--rpill);corner-shape:round}
+.bajo{position:fixed;z-index:2;display:flex;flex-direction:column;flex-wrap:nowrap;align-items:center;gap:var(--gap);overflow:visible}
+.bajo .sel.morph,#camara .sel.morph,#abajo .sel.morph{align-self:center}
+.fila{display:flex;gap:var(--gap)}.fila.mas{justify-content:center}
+.col{display:flex;flex-direction:column;gap:var(--gap)}.lec{margin:0;padding:var(--pt);min-width:2rem;display:flex;align-items:center;color:var(--muted);font-size:var(--fs2)}

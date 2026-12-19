@@ -1,41 +1,51 @@
 @reference "@semantyk/ux/styles";
 
 /* El dorado es el fondo del grid: el hueco es el separador, en cualquier eje.
-   El card de afuera queda del color de las celdas para que la curva no pinte un pelo. */
+   type-steps deja ver ese fondo: si pinta el suyo, el cuadrado asoma en la curva. */
 .type-grid,
 .type-weights,
 .type-steps {
   gap: calc(var(--stroke-xs) * var(--space));
+}
+
+.type-grid,
+.type-weights {
   background: var(--primary);
 }
 
 .type-card {
+  --type-card-radius: calc(var(--shell-radius) * pow(var(--phi), -2));
+  --type-card-inner-radius: calc(var(--type-card-radius) - var(--shell-frame-width));
+  --frame-radius: var(--type-card-radius);
+  --frame-fill: var(--card);
   display: grid;
-  /* El nombre toma el sobrante. Peso, cursiva y pasos abrazan el contenido. */
-  grid-template-columns: minmax(max-content, 1fr) max-content max-content max-content;
-  grid-column: 1 / -1;
-  border: var(--shell-frame);
-  border-radius: calc(var(--shell-radius) * pow(var(--phi), -2));
-  background: var(--card);
-  overflow: hidden;
-  min-width: max-content;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: var(--shell-frame-width);
   color: light-dark(var(--gray-20), var(--gray-1));
 }
 
+/* Nombre, pesos, y debajo displays a la izquierda con encabezados y cuerpo a la derecha. */
 .type-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
-  grid-template-columns: subgrid;
-  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr);
   min-width: 0;
+  border-radius: var(--type-card-inner-radius);
 }
 
-.type-card.font-serif {
+.type-card.font-serif,
+.type-card.font-mono {
   font-synthesis: none;
 }
 
 .type-name,
 .type-weights li,
-.type-steps > * {
+.type-block,
+.type-code {
   background: var(--card);
 }
 
@@ -47,73 +57,110 @@
 }
 
 .type-name {
+  min-width: 0;
   padding: var(--inner-pad);
-  font-size: var(--text-xl);
-  line-height: var(--text-xl--line-height);
-  white-space: nowrap;
+  border-start-start-radius: var(--type-card-inner-radius);
+  border-start-end-radius: var(--type-card-inner-radius);
+  font-size: var(--text-2xl);
+  line-height: var(--text-2xl--line-height);
+  white-space: normal;
 }
 
-/* Pares regular/cursiva en tracks compartidos del padre (subgrid). */
+/* Regular y cursiva en dos columnas, a lo ancho del card. */
 .type-weights {
-  grid-column: 2 / 4;
   display: grid;
-  grid-template-columns: subgrid;
-  grid-auto-rows: 1fr;
-  font-size: var(--text-base);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  font-size: var(--text-md);
   line-height: var(--leading-snug);
 }
 
 .type-weights li {
+  min-width: 0;
   padding: var(--inner-pad-sm);
-  white-space: nowrap;
+  white-space: normal;
 }
 
-/* Las dos columnas abrazan el texto. El código marca su propio ancho. */
+/* Displays en un bloque a la izquierda. A la derecha, encabezados arriba y cuerpos abajo.
+   Mitades iguales, alineadas con el corte de pesos. Si un título no cabe, baja de tamaño. */
 .type-steps {
-  grid-column: 4;
   display: grid;
-  grid-template-columns: max-content max-content;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  min-width: 0;
+  max-width: 100%;
 }
 
-.type-col {
+.type-block {
   display: grid;
+  /* La columna mide lo que mide la muestra más ancha y queda centrada en la celda.
+     Dentro, cada texto sigue alineado a la izquierda. */
+  grid-template-columns: minmax(0, max-content);
+  justify-content: center;
+  /* El bloque estira con la fila: las muestras se reparten de arriba a abajo. */
   align-content: space-between;
-  justify-items: start;
   gap: var(--inner-pad-sm);
+  min-width: 0;
   padding: var(--inner-pad);
 }
 
-@media (width <= --theme(--breakpoint-xl)) {
-  .type-card {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.type-steps > .type-block:nth-child(1) {
+  grid-column: 1;
+  grid-row: 1 / 3;
+}
 
-  .type-name {
-    white-space: normal;
-  }
+.type-steps > .type-block:nth-child(2) {
+  grid-column: 2;
+  grid-row: 1;
+}
 
-  .type-weights,
-  .type-steps {
-    grid-column: auto;
-  }
+.type-steps > .type-block:nth-child(3) {
+  grid-column: 2;
+  grid-row: 2;
+}
 
-  /* Pares regular/cursiva: 2 columnas mientras quepan, si no 1. */
-  .type-weights {
-    grid-template-columns: repeat(
-      auto-fit,
-      minmax(min(100%, max(calc(50% - var(--stroke-xs) * var(--space)), 9em)), 1fr)
-    );
-  }
+.type-code {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  border-end-start-radius: var(--type-card-inner-radius);
+  border-end-end-radius: var(--type-card-inner-radius);
+}
 
-  .type-weights li {
-    justify-items: stretch;
-    white-space: normal;
-  }
+/* Sin código, el bloque de displays cierra la curva izquierda y el de cuerpos la derecha. */
+.type-card:not(:has(.type-code)) .type-steps > .type-block:first-child {
+  border-end-start-radius: var(--type-card-inner-radius);
+}
+
+.type-card:not(:has(.type-code)) .type-steps > .type-block:nth-child(3) {
+  border-end-end-radius: var(--type-card-inner-radius);
 }
 
 @media (width <= --theme(--breakpoint-md)) {
-  /* Pasos en una sola columna. El código marca el ancho: la línea no se parte. */
+  /* Columna angosta: displays, encabezados, cuerpos y código, cada bloque en su fila. */
   .type-steps {
-    grid-template-columns: max-content;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .type-steps > .type-block:nth-child(1),
+  .type-steps > .type-block:nth-child(2),
+  .type-steps > .type-block:nth-child(3),
+  .type-steps > .type-code {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .type-card:not(:has(.type-code)) .type-steps > .type-block:first-child {
+    border-end-start-radius: 0;
+  }
+
+  .type-card:not(:has(.type-code)) .type-steps > .type-block:nth-child(3) {
+    border-end-start-radius: var(--type-card-inner-radius);
+    border-end-end-radius: var(--type-card-inner-radius);
+  }
+}
+
+@media (width <= --theme(--breakpoint-sm)) {
+  .type-weights {
+    grid-template-columns: minmax(0, 1fr);
   }
 }

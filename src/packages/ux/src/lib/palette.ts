@@ -24,8 +24,10 @@ export const NEUTRALS = [
   "linen",
   "stone",
   "driftwood",
+  "walnut",
   "charcoal",
   "ink",
+  "obsidian",
 ] as const;
 
 export const HUES = [

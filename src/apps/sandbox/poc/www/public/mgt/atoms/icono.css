@@ -1,0 +1,3 @@
+/* Átomo ícono: disolución --mor sobre el botón. */
+:is(button,.sel>button):has(>i.icono-sale){position:relative}
+i.icono-sale{position:absolute;pointer-events:none;line-height:1}

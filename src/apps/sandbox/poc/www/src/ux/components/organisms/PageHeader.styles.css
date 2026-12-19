@@ -6,9 +6,91 @@
   gap: var(--inner-pad);
 }
 
+.page-header-start {
+  display: flex;
+  align-items: center;
+  gap: var(--inner-pad);
+  min-width: 0;
+}
+
+/* Misma marca circular que el botón Inicio de MGT: isotipo, vuelve al home. */
+.page-header .inicio-marca {
+  --mgt-rem: 16px;
+  --mgt-sp: calc(var(--mgt-rem) / 3);
+  --mgt-h: calc(var(--mgt-rem) + 2 * var(--mgt-sp));
+  --mgt-btn: calc(var(--mgt-h) + 2 * var(--mgt-sp));
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--mgt-btn);
+  height: var(--mgt-btn);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  corner-shape: round;
+  background: color-mix(in srgb, var(--foreground) 16%, transparent);
+  color: color-mix(in srgb, var(--foreground) 68%, transparent);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(0.8rem);
+  backdrop-filter: blur(0.8rem);
+  transition:
+    background-color 0.125s cubic-bezier(0.33333, 0, 0.66667, 1),
+    color 0.125s cubic-bezier(0.33333, 0, 0.66667, 1),
+    background 0.125s cubic-bezier(0.33333, 0, 0.66667, 1);
+  view-transition-name: semantyk-marca;
+}
+
+.page-header .inicio-marca:hover {
+  background: color-mix(in srgb, var(--foreground) 24%, transparent);
+  color: color-mix(in srgb, var(--foreground) 76%, transparent);
+}
+
+.page-header .inicio-marca:active {
+  background: color-mix(in srgb, var(--foreground) 48%, transparent);
+  color: var(--foreground);
+}
+
+.page-header .inicio-marca:focus-visible {
+  outline: 2px dotted currentColor;
+  outline-offset: 2px;
+}
+
+.inicio-marca .brand-logo {
+  width: calc(var(--mgt-btn) * 11 / 13);
+  height: calc(var(--mgt-btn) * 11 / 13);
+  overflow: visible;
+  display: block;
+}
+
+.inicio-marca .brand-logo path {
+  fill: currentColor;
+}
+
+.inicio-marca .brand-logo circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 10;
+}
+
 .page-header h1 {
   font-family: var(--font-serif);
-  font-size: min(var(--text-3xl), calc(100cqi * pow(var(--phi), -4.5)));
+  font-size: var(--text-2xl);
   font-weight: 600;
-  line-height: var(--leading-none);
+  line-height: var(--leading-snug);
+}
+
+@media (width >= --theme(--breakpoint-md)) {
+  .page-header h1 {
+    font-size: var(--text-3xl);
+  }
+}
+
+@media (width >= --theme(--breakpoint-xl)) {
+  .page-header h1 {
+    font-size: var(--text-4xl);
+  }
 }

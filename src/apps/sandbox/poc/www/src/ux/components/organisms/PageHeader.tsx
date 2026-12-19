@@ -1,3 +1,4 @@
+import { InicioLink } from "@/ux/components/atoms/InicioLink";
 import {
   HeaderTools,
   type HeaderToolsProps,
@@ -10,7 +11,10 @@ export type PageHeaderProps = {
 export function PageHeader({ title, ...tools }: PageHeaderProps) {
   return (
     <header className="page-header">
-      <h1>{title}</h1>
+      <div className="page-header-start">
+        <InicioLink />
+        <h1>{title}</h1>
+      </div>
       <HeaderTools {...tools} />
     </header>
   );
