@@ -6,7 +6,7 @@
 @file: This file defines the `README.md` module.
 
 @created: 2026-09-28 10:20
-@modified: 2026-09-28 10:20
+@modified: 2026-12-18 18:00
 
 @since: 0.1.0-alpha.50
 @version: 0.1.0-alpha.50
@@ -21,6 +21,7 @@
 Presentaciones y material de producto MGT, unificado bajo `doc/mcm`.
 
 - `v0.1` / `v0.2` / `v0.3` — Keynote + PDF (y assets de v0.1)
+- `v0.4` — Modelo (interno v0.10), método, pruebas y el artefacto Hiperesfera; ver `v0.4/CLAUDE.md`
 - `Investigación | MGT.pdf`
 - `MGT.pages`
 - `Carpeta.docx`

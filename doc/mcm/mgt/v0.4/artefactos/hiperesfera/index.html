@@ -95,11 +95,12 @@ button .ti{font-size:var(--ic);line-height:1}
    que vuelve a lo que no podemos nombrar), y más claros al pasar encima. El texto neutro es blanco o blanco tenue. */
 .forma{--luz:transparent;background:linear-gradient(var(--luz) 0 0),hsl(var(--t) 7%/.35)}
 .forma:not(.forma .forma),#esp.indenta .forma,#esp.indenta .forma.deforma{background:none}
-.forma:not(.forma .forma)::before,#esp.indenta .forma::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:var(--rc);
+.forma:not(.forma .forma):not(.espacio)::before,#esp.indenta .forma:not(.espacio)::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:var(--rc);
  background:linear-gradient(var(--luz) 0 0),linear-gradient(hsl(var(--t) 7%/var(--o)) 0 0),hsl(var(--t) 92%/.18)}
-/* El espacio no tiene forma: en lugar de fondo, su borde punteado, el mismo del wireframe y del lienzo cuando se suelta en
-   él una metaforma (de 2 px, un punto cada 6, redondos, del color del texto al 60 %), donde estaría su fondo. No se toca. */
-#espW .forma.espacio{cursor:default}#espW .forma.espacio::before{content:none}
+/* Lo sin forma (el espacio y las metaformas de los espacios): en lugar de fondo, su borde punteado, el mismo del wireframe
+   y del lienzo cuando se suelta en él una metaforma (de 2 px, un punto cada 6, redondos, del color del texto al 60 %), donde
+   estaría su fondo. El espacio no se toca. */
+#espW .forma.espacio{cursor:default}
 .forma>.borde{position:absolute;inset:0;pointer-events:none;z-index:-1}#esp.indenta .forma>.borde{position:relative;inset:auto;grid-area:1/1/2/4;align-self:stretch}
 .borde>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .borde rect{x:1px;y:1px;width:calc(100% - 2px);height:calc(100% - 2px);rx:var(--rc);fill:none;stroke:var(--text);stroke-width:2;stroke-dasharray:0 6;stroke-linecap:round;opacity:.6}
@@ -843,15 +844,18 @@ const qgiro=(t,n)=>[Math.cos(t/2),...mul(n,Math.sin(t/2))],qrot=(q,v)=>qm(qm(q,[
  // primero es su foco y el último el que se ve por ella). Un punto se escribe: su foco es su letra o una forma (así, una curva es una
  // recta de puntos). Las del cuaternión son las unidades de Hamilton, a·1 + b·i + c·j + d·k. Las del MGT del foco (la
  // transformación Enfoque y su proceso Enfocar, y la Conformación y su proceso Conformar) aún no tienen dimensión
- METAFORMAS=[['foco','Foco',0],['flujo','Flujo',1],['punto','Punto',0],['curva','Curva',1],['superficie','Superficie',2],
+ METAFORMAS=[['foco','Foco',0],['flujo','Flujo',1],['faz','Faz',2],['punto','Punto',0],['curva','Curva',1],['superficie','Superficie',2],
   ['volumen','Volumen',3],['esfera','Esfera',null,null,'volumen'],['cubo','Cubo',null,null,'volumen'],['mgt','MGT',null,['Foco','Forma inicial','Forma final']],
   ['signo','Signo',3,['Referente','Significado','Significante']],['cuaternion','Cuaternión',4,['1','i','j','k']],['hipervolumen','Hipervolumen',4],
   ['hiperesfera','Hiperesfera',null,null,'hipervolumen'],['hipercubo','Hipercubo',null,null,'hipervolumen'],
   ['enfoque','Enfoque',null],['enfocar','Enfocar',null],['conformacion','Conformación',null],['conformar','Conformar',null]],
  // las pruebas del cero semiótico, por su número en el select, todas con las mismas metaformas (METAFORMAS): la
  // dimensión de su espacio, si empieza enfocado (d), y sus formas de inicio (F). Cero Semiótico: el espacio 4D con su
- // forma Signo completa; Cuaternión Cero, nada (el espacio llega al soltar una metaforma en el dibujo); Foco, el espacio
+ // forma Signo completa; Cuaternión Cero, nada (el espacio llega al soltar en el dibujo una metaforma sin forma); Foco, el espacio
  // 0D (el foco); Flujo, el espacio 1D (el flujo); Forma, el Flujo con una forma Punto sin letra
+ // las metaformas sin forma: las de los espacios (Foco, Flujo y Faz). Soltar una en el dibujo enfoca el espacio en su
+ // dimensión y nada más; ninguna forma la elige ni la lleva adentro, y ninguna metaforma hereda de ella
+ SIN=new Set(['foco','flujo','faz']),sinForma=D=>!!D&&!!D.def&&SIN.has(D.k),
  PRUEBA={1:{d:4,F:()=>[signo()]},2:{},3:{d:0},4:{d:1},5:{d:1,F:()=>[ya(hace(null,'punto'))]}},
  // las piezas, que no tienen papeles (sus formas de adentro, si tiene, son sus valores), y las que dibujan una forma chica,
  // como subetiqueta, por su lugar
@@ -1237,11 +1241,11 @@ const bot=(k,t,ic='')=>`<button class="ic" data-k="${k}" data-tip="${t}" aria-la
  sel3=(k,tip)=>`<span class="sel meta"><button data-k="${k}S" data-tip="${tip}" aria-label="${tip}" aria-haspopup="menu"><span></span></button><div class="menu" data-k="${k}SM" role="menu"></div></span>`,
  seccion=n=>`<span class="grupo" role="presentation">${n}D</span>`,
  opsD=()=>DIM.map((d,n)=>seccion(n)+`<button data-d="${n}" role="menuitem">${d}</button>`).join(''),
- opsH=A=>DIM.map((_,n)=>`<button data-d="${n}" role="menuitem">${n}D</button>`+arbol(n).filter(([D])=>!desciende(D,A))
+ opsH=A=>DIM.map((_,n)=>`<button data-d="${n}" role="menuitem">${n}D</button>`+arbol(n).filter(([D])=>!desciende(D,A)&&!sinForma(D))
   .map(([D,h])=>`<button data-he="${D.k}" role="menuitem" style="--n:${h+1}">${nombreDe(D)}</button>`).join('')).join(''),
  // lo que hereda una metaforma, como dice su select: la que la da o su dimensión; sin elegir, Metaforma
  heredaDe=A=>padreDe(A)?nombreDe(padreDe(A)):A.m!=null?A.m+'D':'Metaforma',
- opsF=(lim,txt,no)=>DC.filter(F=>!F.gone&&F.tri.m!=null&&lim!=null&&F.tri.m<=lim&&(!txt||escribe(F.tri.k))&&F.tri.k!==no).map(F=>F.tri)
+ opsF=(lim,txt,no)=>DC.filter(F=>!F.gone&&!sinForma(F.tri)&&F.tri.m!=null&&lim!=null&&F.tri.m<=lim&&(!txt||escribe(F.tri.k))&&F.tri.k!==no).map(F=>F.tri)
   .sort((a,b)=>a.m-b.m||nombreDe(a).localeCompare(nombreDe(b),'es'))
   .map((D,i,L)=>(!i||D.m!==L[i-1].m?seccion(D.m):'')+`<button data-meta="${D.k}" role="menuitem">${nombreDe(D)}</button>`).join(''),
  opsR=m=>(nombres(m)||[]).map((n,j)=>`<button data-papel="${j}" role="menuitem">${n}</button>`).join(''),
@@ -1262,9 +1266,9 @@ const bot=(k,t,ic='')=>`<button class="ic" data-k="${k}" data-tip="${t}" aria-la
  // adentro; a la derecha, su enfocar (circle-dot: enfoca lo que le falta). Deformado, todo se pliega menos su texto, al
  // centro: su select, si conformado lo dice él (sin elegir, es otro botón adentro, .pide, que abre su menú), o si no su
  // etiqueta (.uni, en el lugar del campo, con el texto donde lo tiene el campo); es un solo botón. Su fondo es el de su nivel (--o), y tocarlo deformado lo conforma (también Enter cuando tiene el
- // foco del teclado); arrastrarlo lo cambia de lugar. El espacio (esp) no tiene forma: no se conforma ni se deforma, solo
- // se enfoca y se desenfoca
- unaForma=(k,lv,sel,adentro='',esp=false)=>`<div class="forma${esp?' espacio':''}" data-f="${k}"${esp?'':' tabindex="0"'} style="--o:${+(1-.65**lv).toFixed(3)}">${esp?'<div class="borde" aria-hidden="true"><svg><rect/></svg></div>':''}<div class="izq"><div class="flanco"><div><div>${bot(k+'X','Desenfocar','circle-x')}${esp?'':bot(k+'D','Deformar','square-dashed-x')}</div></div></div><div class="plega dos"><div>${sel}</div></div></div>`
+ // foco del teclado); arrastrarlo lo cambia de lugar. Lo sin forma (sin: el espacio y las metaformas de los espacios) no
+ // tiene fondo, sino un borde punteado; el espacio, además, no se conforma ni se deforma (fija): solo se enfoca y se desenfoca
+ unaForma=(k,lv,sel,adentro='',sin=false,fija=false)=>`<div class="forma${sin?' espacio':''}" data-f="${k}"${fija?'':' tabindex="0"'} style="--o:${+(1-.65**lv).toFixed(3)}">${sin?'<div class="borde" aria-hidden="true"><svg><rect/></svg></div>':''}<div class="izq"><div class="flanco"><div><div>${bot(k+'X','Desenfocar','circle-x')}${fija?'':bot(k+'D','Deformar','square-dashed-x')}</div></div></div><div class="plega dos"><div>${sel}</div></div></div>`
   +`<div class="plega dos campo" data-c="${k}"><div><div class="cc"><div class="plega dos"><div><span class="cv">${flota(k)}<span class="sel vals"><button data-k="${k}V" data-tip="Elegir su valor" aria-label="Elegir su valor" aria-haspopup="menu"><i class="ti ti-chevron-down"></i></button><div class="menu" data-k="${k}VM" role="menu"></div></span></span></div></div><div class="plega dos"><div><span class="uni"></span></div></div></div></div></div>`
   +`<div class="flanco der"><div><div><span class="lat"><span>${bot(k+'A','Enfocar','circle-dot')}</span></span></div></div></div>`
   +`<div class="plega dos hijos fuera" data-h="${k}" inert><div><div class="col">${adentro}</div></div></div></div>`,
@@ -1333,7 +1337,7 @@ const bot=(k,t,ic='')=>`<button class="ic" data-k="${k}" data-tip="${t}" aria-la
 function fila(lista,F,t,mas,mueve){const caja=document.createElement('div');caja.className=(t===3?'plega dos':'caja')+(F.d<1?' fuera':'');
  const fsim=flota('forma','Significante'),fsig=flota('sig','Significado'),gp=t!==2?'':`<span class="grip" data-tip="Arrastrar para reordenar" aria-label="Reordenar"><i class="ti ti-grip-vertical"></i></span>`;
  // en el cero semiótico, la fila es una forma
- caja.innerHTML=t===3?`<div>${unaForma('n'+F.tri.id,F.tri.def?0:1,selDe(F.tri))}</div>`:(t!==2?'':`<div class="opr"><div class="sel"><button data-k="op" data-tip="" aria-haspopup="menu"><span></span><i class="ti ti-chevron-down"></i></button><div class="menu" role="menu">${['≠','=','/'].map(o=>`<button data-o="${o}" role="menuitem"><b>${o}</b>${OPN[o]}</button>`).join('')}</div></div></div>`)+`<div class="item">${gp}<div class="cols"><div class="r">${fsim+bot('ojo','Ocultar')+bot('x','Desenfocar','circle-x')}</div>`
+ caja.innerHTML=t===3?`<div>${unaForma('n'+F.tri.id,F.tri.def?0:1,selDe(F.tri),'',sinForma(F.tri))}</div>`:(t!==2?'':`<div class="opr"><div class="sel"><button data-k="op" data-tip="" aria-haspopup="menu"><span></span><i class="ti ti-chevron-down"></i></button><div class="menu" role="menu">${['≠','=','/'].map(o=>`<button data-o="${o}" role="menuitem"><b>${o}</b>${OPN[o]}</button>`).join('')}</div></div></div>`)+`<div class="item">${gp}<div class="cols"><div class="r">${fsim+bot('ojo','Ocultar')+bot('x','Desenfocar','circle-x')}</div>`
   +`<div class="r at">${(t===1?'':bloque(bot('magm','Magnitud: 1 menos','chevron-left'),bot('mag','Magnitud: quitar o devolver','resize'),campo('magv','Magnitud','decimal'),bot('magp','Magnitud: 1 más','chevron-right')))
    +bloque(bot('izq','Sentido: rotar a la izquierda (una rotación más)','rotate-2'),bot('sen','Sentido: rotar a la izquierda (Mayús: a la derecha)','view-360-arrow'),campo('senv','Sentido (rotaciones)'),bot('der','Sentido: rotar a la derecha (una rotación menos)','rotate-clockwise-2'))
    +bloque(bot('dirm','Dirección: 90° menos','chevron-left'),`<span class="ico" data-k="dico" data-tip="Dirección"><i class="ti ti-angle"></i></span>`,campo('dir','Dirección (grados)','numeric'),bot('dirp','Dirección: 90° más','chevron-right'))}`
@@ -1514,7 +1518,7 @@ const MAG={'0':0,'1':1,'∞':2},NOM=['0','1','∞'],OPN={'≠':'Distinguir','=':
 // su forma; las que no, se desenfocan. En Desagregada, la vista de omisión, las formas de adentro se ven como una lista
 // indentada; en Agregada y Unificada, una dentro de otra.
 const T3=(()=>{const wE=$('espW'),k='esp',esp=$('esp');
- wE.firstChild.innerHTML=unaForma(k,0,sel3(k,'Metaforma'),'<div id="lista3" class="formas"></div>',true);
+ wE.firstChild.innerHTML=unaForma(k,0,sel3(k,'Metaforma'),'<div id="lista3" class="formas"></div>',true,true);
  const e=s=>wE.querySelector(`[data-k="${k}${s}"]`),cc=wE.querySelector(`[data-c="${k}"]`),h=wE.querySelector(`[data-h="${k}"]`),
   sb=e('S'),sm=e('SM'),ag=e('A'),
   vivas=()=>TC.filter(F=>!F.gone),
@@ -1537,11 +1541,12 @@ const T3=(()=>{const wE=$('espW'),k='esp',esp=$('esp');
  for(const u of['u0','u1','u2'])$(u).addEventListener('click',anida);esp.classList.toggle('indenta',enLista());
  // soltar una metaforma (D) en el punto pt del dibujo: cae en la forma más de adentro de lo que se dibuja bajo el puntero
  // que pueda tenerla (recibe: un papel sin valor, Referente también, como su valor; una curva, si es un Punto, como otro
- // punto); si no la hay, en el espacio: se enfoca deformada en él (si no había espacio, uno de 4D). Si no cabe en el espacio, vuelve a su lugar. Se ve en las formas. Mientras se lleva sobre el
+ // punto); si no la hay, en el espacio: se enfoca deformada en él. Sin espacio, una forma no cabe: primero se suelta un espacio. Una
+ // metaforma sin forma (un espacio) no cae en nada: el espacio se enfoca en su dimensión, y lo que ya no quepa se desenfoca. Si no cabe en el espacio, vuelve a su lugar. Se ve en las formas. Mientras se lleva sobre el
  // dibujo, si cabe, el dibujo señala donde entraría (VT.bl): la forma (VT.bt), con el contorno punteado de lo que se
  // dibuja de ella, o el espacio (null), con el lienzo entero
- const cabe=D=>D.m!=null&&D.m<=(ESP.en?ESP.d:4),
-  recibe=(A,D)=>A.en&&D.m<=limDe(A)&&(A.r||escribe(A.m)?falta(A):A.m==='curva'&&escribe(D.k)),
+ const cabe=D=>D.m!=null&&(sinForma(D)||ESP.en&&D.m<=ESP.d),
+  recibe=(A,D)=>!sinForma(D)&&A.en&&D.m<=limDe(A)&&(A.r||escribe(A.m)?falta(A):A.m==='curva'&&escribe(D.k)),
   // lo que se dibuja bajo el puntero (esferas y placas de letras), de lo más chico a lo más grande, y lo que lo contiene
   bajo=(D,{x,y})=>{if(!VC)return null;const R=R0(),X=x*DPR,Y=y*DPR,H=[...[...VC.S,...VC.D].map(e=>{const c=scr(e.C),r=e.r==null?PT:R*e.r;return Math.hypot(x-c.x,y-c.y)<=r&&[e.A,r*r]}),
     ...VC.P.map(({A,b:[bx,by,w,h]})=>X>=bx&&X<=bx+w&&Y>=by&&Y<=by+h&&[A,w*h])].filter(h=>h&&h[0]).sort((a,b)=>a[1]-b[1]);
@@ -1549,8 +1554,8 @@ const T3=(()=>{const wE=$('espW'),k='esp',esp=$('esp');
   // sobre el dibujo: fuera del panel
   en=({x,y})=>!sobre($('ctl3'),x,y),
   apunta=(D,pt)=>{VT.bl=!!pt&&cabe(D);if(VT.bl)VT.bt=bajo(D,pt)},
-  suelta=(D,pt)=>{if(!cabe(D))return;const B=bajo(D,pt);pestana(false);if(B)return TC.find(F=>!F.gone&&F.tri===raiz(B)).fila.recibe(B,D);
-  if(!ESP.en)Object.assign(ESP,{en:true,d:4});L3.nuevo([tri(foco('',0),nodo(null,false,D.k))])};
+  suelta=(D,pt)=>{if(!cabe(D))return;pestana(false);if(sinForma(D)){Object.assign(ESP,{en:true,d:D.m});return L3.mas()}const B=bajo(D,pt);if(B)return TC.find(F=>!F.gone&&F.tri===raiz(B)).fila.recibe(B,D);
+  L3.nuevo([tri(foco('',0),nodo(null,false,D.k))])};
  return{todo,fuera,en,suelta,apunta,pestana}})();
 // el orden de las metaformas en su pestaña: por dimensión, bajo su encabezado (nD, oculto si no tiene ninguna), cada una
 // en el árbol de lo que heredan, con la sangría de su hondura; las que no tienen dimensión, al final y al nivel de los encabezados

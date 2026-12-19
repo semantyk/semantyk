@@ -6,7 +6,7 @@
 @file: Contexto para trabajar el MGT v0.4 con Claude Code.
 
 @created: 2026-12-18 17:30
-@modified: 2026-12-18 17:30
+@modified: 2026-12-18 18:00
 
 @author: Semantyk Team
 @maintainer: Daniel Bakas
@@ -87,14 +87,15 @@ Nombres en minúsculas, sin acentos, sin fechas ni versiones en el nombre (salvo
 
 - **Modelo:** v0.10 interno; hipótesis hasta la 50 en `modelo/MGT.md`.
 - **Pruebas:** E1–E3 empate; E5: el MGT no ayuda (+0,004, p 0,46), midió recuerdo, no descubrimiento. E6 diseñada, sin correr: Dan quiere cerrar antes los puntos conceptuales ("Aguanta").
-- **Artefacto, versión v125:**
+- **Artefacto, versión v126:**
+  - Soltar Foco, Flujo o Faz solo enfoca ese espacio (0D, 1D o 2D), sin crear un Hipervolumen. Las metaformas sin forma se ven punteadas y sin fondo también en la lista. Hay metaforma Faz. Sin espacio, una forma soltada no se crea.
   - El espacio, en todas las pruebas, ya no se conforma ni deforma: solo su dimensión, Enfocar y Desenfocar; botón sin fondo y con borde punteado. Las formas sí tienen su fondo normal.
   - Prueba **Forma**: el Flujo y un punto lleno sin letra, visible sin wireframe (hip. 49).
   - Cero Semiótico arranca con el Signo "0" directo en el Flujo, sin Curva (hip. 47–48): referente = lo que no podemos nombrar, significado = el foco, significante/Forma = "0".
   - Le gusta el punteado fino del flujo; debe verse infinito al rotar. Lista completa de metaformas en todas las pruebas.
 - **Pendientes del artefacto:**
   1. El espacio 4D de Cero Semiótico también perdió conformar.
-  2. 3D/4D del espacio con nombres de forma; falta la metaforma Faz.
+  2. 3D/4D del espacio con nombres de forma. Solo Punto se ve sin wireframe. Las metaformas sin dimensión no se pueden soltar ni avisan. Las sin forma aún se conforman y deforman en la fila.
   3. Un punto sin letra dentro de una curva no se dibuja.
   4. El Signo (3D) no cabe en el Flujo (1D) con la regla actual; opciones propuestas en `artefactos/hiperesfera/notas.md` y en el historial.
   5. El "0" encima de "Cero" (Dan: "no está roto").
