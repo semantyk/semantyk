@@ -112,12 +112,12 @@ button .ti{font-size:var(--ic);line-height:1}
 .forma .val{background:var(--bg);caret-color:var(--text)}.forma .val:hover:not(:focus):not(:disabled){background:hsl(var(--t) 11%)}.forma .val::placeholder{color:var(--muted)}
 /* En Desagregada, lo de adentro de cada forma va debajo de ella, indentado (una lista): su fondo es solo el de su renglón
    (::before), y lo de adentro, a todo su ancho, queda fuera de él. Al cambiar de vista el panel se apaga, cambia y se
-   enciende (muda). */
+   enciende (muda); al cambiar de prueba, también el dibujo. */
 #esp.indenta .forma{grid-template-columns:auto auto auto 1fr;padding:0}
 #esp.indenta .forma::before{position:static;grid-area:1/1/2/4;align-self:stretch}
 #esp.indenta .forma>:is(.izq,.der){grid-row:1}#esp.indenta .forma>:is(.izq,.der,.campo){padding-block:var(--pad)}#esp.indenta .forma>.izq{padding-left:var(--pad)}#esp.indenta .forma>.der{padding-right:var(--pad)}
 #esp.indenta .forma>.hijos{grid-area:2/1/3/5;margin:var(--gap) 0 0 calc(var(--h)/2)}#esp.indenta .forma>.hijos.fuera{margin-top:0}
-#hojas{transition:opacity calc(var(--dis)/2) var(--e)}#esp.muda #hojas{opacity:0}
+#hojas,#dm,#cv,#s{transition:opacity calc(var(--dis)/2) var(--e)}#esp.muda #hojas,body.muda :is(#hojas,#dm,#cv,#s){opacity:0}
 .campo .cf{flex:none;width:var(--wf)}.sel.meta>button{padding:0 8px;white-space:nowrap;font:400 14px system-ui,sans-serif;transition:background-color var(--dis) var(--e),color var(--dis) var(--e)}.meta>button.sin{color:var(--muted)}
 /* Los campos del panel miden lo que los botones (--h), así que el espacio a su alrededor es el mismo. */
 .forma [hidden]{display:none!important}.forma .cf{height:var(--h)}
@@ -409,9 +409,9 @@ const SINF='#969db0',   // el gris del texto tenue (--muted)
  DC=[];
 // Las dos vistas de focos de Esferas y del cero semiótico del sandbox: su lista y su representación (rp, animada en rw); en
 // Esferas, también 4D o 3D (cuatro, animado en md); en el cero semiótico, también su disposición (ro, de GEO.ORIENTA, animada
-// en ow; Profunda Positiva, hacia la cámara, por omisión), su orientación (cam, de CAMARAS; Frontal por
-// omisión) y la dimensión de su espacio (d: 4D, Hipervolumen, por omisión).
-const VE={L:FC,cuatro:true,md:1,rp:0,rw:[1,0,0]},VT={L:TC,rp:0,rw:[1,0,0],ro:4,ow:[0,0,0,0,1,0],cam:0,bl:false,bt:null,bw:0},
+// en ow) y su orientación (cam, de CAMARAS), las de inicio de cada prueba (VISTA: Profunda Positiva, hacia la cámara,
+// e Isométrica), y la dimensión de su espacio (d: 4D, Hipervolumen, por omisión).
+const VISTA={ro:4,cam:1},VE={L:FC,cuatro:true,md:1,rp:0,rw:[1,0,0]},VT={L:TC,rp:0,rw:[1,0,0],...VISTA,ow:[0,0,0,0,1,0],bl:false,bt:null,bw:0},
  // el espacio del cero semiótico: si está enfocado y su dimensión
  ESP={en:false,d:4};
 const dirigir=(F,th)=>{F.t0=F.ta;F.th=th;F.tp=0},medir=(F,r)=>{F.m0=F.m;F.r=r;F.mp=0;if(r>0)F.mk=r};
@@ -1278,6 +1278,8 @@ const bot=(k,t,ic='')=>`<button class="ic" data-k="${k}" data-tip="${t}" aria-la
  pliega=(el,v)=>{el.classList.toggle('fuera',!v);el.inert=!v},
  // si el punto (x, y) cae en el rectángulo de el
  sobre=(el,x,y)=>{const r=el.getBoundingClientRect();return x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom},cruza=(el,v)=>{el.classList.toggle('oculto',!v);el.inert=!v},
+ // un cambio que se funde: lo de el se apaga (en DIS/2), cambia (f) y se enciende
+ muda=(el,f)=>{el.classList.add('muda');setTimeout(()=>{f();el.classList.remove('muda')},DIS*500)},
  // lo que se funde en el lugar del campo (su campo, su etiqueta o su botón de metaforma): un pliegue a lo ancho, encimado con los
  // otros, así que el campo mide lo que muestra
  funde=(el,v)=>pliega(el.parentNode.parentNode,v),
@@ -1530,8 +1532,7 @@ const T3=(()=>{const wE=$('espW'),k='esp',esp=$('esp');
   // las pestañas: la elegida, encendida; su hoja se funde en la otra
   pestana=m=>{$('pM').classList.toggle('on',m);$('pF').classList.toggle('on',!m);cruza($('hM'),m);cruza($('hF'),!m)},
   // en Desagregada (rp 0) la lista; si no, anidadas. El cambio se funde: el panel se apaga, cambia y se enciende
-  enLista=()=>VT.rp===0,anida=()=>{if(esp.classList.contains('indenta')===enLista())return;esp.classList.add('muda');
-   setTimeout(()=>{esp.classList.toggle('indenta',enLista());todo();esp.classList.remove('muda')},DIS*500)};
+  enLista=()=>VT.rp===0,anida=()=>{if(esp.classList.contains('indenta')!==enLista())muda(esp,()=>{esp.classList.toggle('indenta',enLista());todo()})};
  ag.id='mas3';
  const elige=()=>{if(abierto===sm)return abre(null);sm.innerHTML=opsD();
   for(const o of sm.querySelectorAll('[data-d]')){const d=+o.dataset.d;o.classList.toggle('on',d===ESP.d);o.onclick=ev=>{ev.preventDefault();abre(null);if(d!==ESP.d){ESP.d=d;todo()}}}abre(sm)};
@@ -1565,11 +1566,11 @@ const ordenM=()=>{let k=0;const G=$('lista4').querySelectorAll(':scope>.grupo'),
 lista(1,I1,1);lista(2,FC,2,iguala);const L3=lista(3,TC,3,T3.todo),L4=lista(4,DC,3,T3.todo,()=>{const D=nodo(null);return Object.assign(D,{def:true,k:'m'+D.id,he:null})},ordenM);
 // Elegir una prueba del cero semiótico distinta de la última que se cargó la carga desde el principio (PRUEBA): lo de
 // antes se desenfoca, vuelven sus metaformas de inicio, y su espacio y sus formas de inicio, deformados; se abren sus formas
-// y la vista va a la de inicio (Centrar), para que quede al centro de la ventana. Volver a la misma, o pasar por las
-// demostraciones, la deja como estaba. El sandbox empieza cargando Foco, la primera del select
+// y la vista va a la de inicio: sin Rotar, con su disposición y su orientación de inicio (VISTA), centrada en la ventana.
+// Volver a la misma, o pasar por las demostraciones, la deja como estaba. El sandbox empieza cargando Foco, la primera del select
 let cargado;const carga=e=>{cargado=e;const{d,F=()=>[]}=PRUEBA[e];for(const L of[TC,DC])for(const G of L)if(!G.gone)T3.fuera(G);
  L4.nuevo(metaformas(METAFORMAS).map(D=>tri(foco('',0),D)),false);Object.assign(ESP,{en:d!=null,d:d??4});
- L3.nuevo(F().map(T=>tri(foco('',0),T)),false);L3.mas();T3.pestana(false);centra();$('esp').scrollTop=0};
+ L3.nuevo(F().map(T=>tri(foco('',0),T)),false);L3.mas();T3.pestana(false);Object.assign(VT,VISTA);run=false;camara();ponOr();ponCam();centra();$('esp').scrollTop=0};
 // El panel del sandbox: arriba el experimento, las demostraciones de antes o el cero semiótico. En las demostraciones, cuál; en Conmutación el caso y el intercambio, y en las otras dos el significante y la dirección en 4D de A
 // y de B (de 0° a 720°: la dirección más 180° por cada rotación) y lo que mide el arco. En Monopolo: carga o dipolo; con carga,
 // n y el lazo (tamaño, inclinación y giro de su centro); con dipolo, la posición y el tamaño del anillo; y lo que miden.
@@ -1596,12 +1597,14 @@ let enC=false,centro=null;const enCero=()=>tab==3&&SB.e>0,EXP=['Demostraciones',
   // al entrar al cero semiótico la cámara se detiene y va a su vista de inicio, con la cámara elegida; al salir se queda como está
   const ya=enCero();if(ya&&!enC){run=false;camara();centra()}enC=ya};
 // la disposición del cero semiótico: un select que parece botón, con el ícono de la elegida
-{const b=$('or').querySelector('button'),m=$('or').querySelector('.menu'),ic=k=>'ti ti-'+GEO.ORIENTA[k][2];
+const ponOr=(()=>{const b=$('or').querySelector('button'),m=$('or').querySelector('.menu'),ic=k=>'ti ti-'+GEO.ORIENTA[k][2];
  m.innerHTML=GEO.ORIENTA.map(([n],k)=>`<button data-or="${k}" role="menuitem"><i class="${ic(k)}"></i>${n}</button>`).join('');
  const pon=()=>{b.firstChild.className=ic(VT.ro);const t='Disposición';b.dataset.tip=t;b.setAttribute('aria-label',t);
   for(const x of m.children)x.classList.toggle('on',+x.dataset.or===VT.ro)};
- b.onclick=()=>abre(abierto===m?null:m);for(const x of m.children)x.onclick=()=>{VT.ro=+x.dataset.or;abre(null);pon()};pon()}
-{const m=$('ex').querySelector('.menu');$('ex').querySelector('button').onclick=()=>abre(abierto===m?null:m);for(const x of m.querySelectorAll('[data-e]'))x.onclick=()=>{SB.e=+x.dataset.e;abre(null);if(SB.e&&SB.e!==cargado)carga(SB.e);sbPinta()}}
+ b.onclick=()=>abre(abierto===m?null:m);for(const x of m.children)x.onclick=()=>{VT.ro=+x.dataset.or;abre(null);pon()};pon();return pon})();
+// cambiar de prueba se funde: el panel y el dibujo se apagan, cambian (con la vista ya en la de llegada) y se encienden
+{const m=$('ex').querySelector('.menu');$('ex').querySelector('button').onclick=()=>abre(abierto===m?null:m);
+ for(const x of m.querySelectorAll('[data-e]'))x.onclick=()=>{const e=+x.dataset.e;abre(null);if(e!==SB.e)muda(document.body,()=>{SB.e=e;if(e&&e!==cargado)carga(e);sbPinta();centrar(DIS)})}}
 for(const j of[0,1,2,3])$('d'+j).onclick=()=>{SB.d=j;sbPinta()};for(const j of[0,1])$('mo'+j).onclick=()=>{SB.m.dp=j;sbPinta()};
 for(const x of $('mq').children)x.onclick=()=>{SB.m.n=+x.dataset.n;sbPinta()};for(const x of $('sm').querySelectorAll('input')){x.value=SB.m[x.dataset.m];x.oninput=()=>{SB.m[x.dataset.m]=+x.value;sbPinta()}}
 for(const j of[0,1])$('s'+j).onclick=()=>{SB.sg=j;sbPinta()};$('sx').onclick=()=>SB.to=1-SB.to;
@@ -1650,11 +1653,11 @@ const CAMARAS=[['Frontal',[0,0],'square'],['Isométrica',[-Math.PI/4,Math.asin(1
 // Centrar, un botón; y en el cero semiótico, Orientación, un select de su cámara que parece botón, con el ícono de la
 // elegida: elegir una la pone y encuadra.
 $('c').onclick=()=>centra();
-{const b=$('cam').querySelector('button'),m=$('cam').querySelector('.menu');
+const ponCam=(()=>{const b=$('cam').querySelector('button'),m=$('cam').querySelector('.menu');
  m.innerHTML=CAMARAS.map(([n,,i],k)=>`<button data-cam="${k}" role="menuitem"><i class="ti ti-${i}"></i>${n}</button>`).join('');
  const pon=()=>{b.firstChild.className='ti ti-'+CAMARAS[VT.cam][2];b.dataset.tip='Orientación';b.setAttribute('aria-label','Orientación');
   for(const x of m.children)x.classList.toggle('on',+x.dataset.cam===VT.cam)};
- b.onclick=()=>abre(abierto===m?null:m);for(const x of m.children)x.onclick=()=>{VT.cam=+x.dataset.cam;abre(null);pon();centra()};pon()}
+ b.onclick=()=>abre(abierto===m?null:m);for(const x of m.children)x.onclick=()=>{VT.cam=+x.dataset.cam;abre(null);pon();centra()};pon();return pon})();
 const centrar=dt=>{if(!centro)return;const c=centro;c.p=Math.min(1,c.p+dt/DIS);const e=ease(c.p);zoom=c.z**(1-e)*c.z1**e;panX=c.x+(c.x1-c.x)*e;panY=c.y+(c.y1-c.y)*e;
  yaw=c.y0+c.dy*e;pitch=c.p0+(c.p1-c.p0)*e;if(c.p===1)centro=null};
 // Un botón que alterna algo: dice qué hará al pulsarlo (en su texto, o en su tooltip si es solo ícono) y queda marcado
