@@ -1,0 +1,7 @@
+/* #esp abajo-centro; position:fixed (no translate: rompe frost). */
+#esp{display:block;position:fixed;left:0;right:0;bottom:var(--m);margin-inline:auto;z-index:2;width:max-content;max-width:calc(100vw - 2 * (var(--m) + var(--h) + 2 * var(--pad) + var(--sp)));padding:0;box-sizing:border-box;overflow:visible;pointer-events:auto}
+html:not([data-cero="1"]) #esp{display:none}
+html[data-cero="1"] #esp:has(#espW.fuera){padding:0;overflow:hidden;pointer-events:none}
+#hF{width:max-content}
+#esp .fila.mas{justify-content:flex-start}
+#espW{width:max-content}

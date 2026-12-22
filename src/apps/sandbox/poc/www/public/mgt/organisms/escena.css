@@ -1,0 +1,9 @@
+/* Escena: un canvas (#cv) presenta; el frost lo muestrea. Gestos en #s. */
+body:has(.mgt-root)>*{overflow:visible!important}
+html:has(.mgt-root):not(.mgt-listo) :is(#ui,.bajo,#inicio){opacity:var(--apa,0)}
+canvas,#s{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;z-index:0}
+#cv{pointer-events:none}#s{z-index:1}
+.cuadro-mgt{position:absolute;inset:0;pointer-events:none;background:var(--bg);z-index:0}
+.cuadro-mgt :is(canvas,svg){position:absolute;inset:0;width:100%;height:100%;display:block}
+text{pointer-events:none}#fx{position:absolute;width:0;height:0}
+#s .luz{stroke:none}

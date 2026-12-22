@@ -1,0 +1,8 @@
+/* Átomo superficie: fill L1 + --blur. Hosts transparentes no frostan. Interior no re-frost. */
+:is(.panel,#inicio,#ex,#mf,.sel.suelto,.forma:not(.espacio),.fantasma,.forma.espacio>.luz){background:var(--fill);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+:is(.panel.lado,#ctl3.cero,#mfCaja){background:none;--base:var(--b0);--prs:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}
+#mfCaja.panel{padding:0;box-shadow:none}
+:is(.panel,.forma.espacio,.sel.suelto) :is(button,.sel.morph,.item,.opr,.menu,.val),.forma :is(button,.sel.morph,.val),.forma .forma,.forma .forma::before{-webkit-backdrop-filter:none;backdrop-filter:none}
+#lista3.indenta .forma:not(.espacio){background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+#lista3.indenta .forma:not(.espacio)::before{background:var(--fill);-webkit-backdrop-filter:var(--blur);backdrop-filter:var(--blur)}
+#lista3.indenta .forma .forma:not(.espacio)::before{-webkit-backdrop-filter:none;backdrop-filter:none}

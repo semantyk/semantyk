@@ -1,0 +1,37 @@
+/* Molécula item / campo / rango (listas 1–2). Ranges → .regula horizontal (regula.css). */
+.cf{position:relative;flex:1;min-width:0;display:flex;height:var(--hf)}
+.cf>.val{height:100%;padding:var(--pt)}.cf>.val:has(+.et){padding-top:calc(var(--pt) + var(--fs))}
+.cf>.et{position:absolute;left:calc(1.5*var(--sp));top:50%;translate:0 -50%;font-size:var(--fs);line-height:1;color:var(--muted);pointer-events:none;transition:top calc(var(--dis)/2) var(--e),font-size calc(var(--dis)/2) var(--e)}
+.cf>.val:focus+.et,.cf>.val:not(:placeholder-shown)+.et{top:calc(1.5*var(--sp));font-size:var(--fs2)}
+.val[readonly]{color:var(--muted)}
+.item{box-sizing:border-box;height:var(--hi);margin-bottom:var(--gap);display:flex;align-items:unsafe center;gap:var(--gap);padding:var(--pt);--k:16%;border-radius:var(--rpt);transition:height var(--dis) var(--e),margin-bottom var(--dis) var(--e),translate var(--dis) var(--e),transform var(--dis) var(--e)}
+.caja.fuera{pointer-events:none}.caja.fuera .item{height:0;margin-bottom:0}
+.cols{flex:1;min-width:0;display:flex;flex-direction:column;gap:var(--gap)}
+.grip{flex:none;align-self:stretch;width:var(--ic);display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:grab;touch-action:none}
+.grip .ti{font-size:var(--ic)}
+.caja{position:relative}.caja.arr::before{content:'';position:absolute;left:0;right:0;bottom:var(--gap);height:var(--hi);background:var(--bg);border-radius:var(--rpt)}
+.caja.arr .item{position:relative;z-index:1}.caja.arr .item>.grip{cursor:grabbing;color:var(--text)}
+.opr{height:var(--hs);margin-bottom:var(--gap);display:flex;justify-content:center;transition:height var(--dis) var(--e),margin-bottom var(--dis) var(--e)}
+.caja.fuera .opr,.caja.primera .opr{height:0;margin-bottom:0}.caja.fuera .opr .sel,.caja.primera .opr .sel{opacity:0;pointer-events:none;transition:opacity calc(var(--dis)/2) var(--e)}
+.item>*{transition:opacity calc(var(--dis)/2) var(--e) calc(var(--dis)/2),filter var(--dis) var(--e)}
+.caja.fuera .item>*{opacity:0;transition:opacity calc(var(--dis)/2) var(--e),filter var(--dis) var(--e)}
+.r{flex:none;display:flex;align-items:center;gap:var(--gap)}
+/* Tint de fila; controles siguen luminosidad 0|1 → hover 0.5 → pressed/selected 0 (átomo botón). */
+.item{--b:var(--b1);--l:var(--b);--prs:var(--bg);--tint:color-mix(in srgb,var(--c) var(--b1),transparent)}.item,.item button,.item .val,.item .ico{background:color-mix(in srgb,var(--tint) var(--k),rgb(var(--ink) / var(--l)))}
+.item button,.item .ico{--l:var(--b0);color:var(--muted)}
+.item .val{--l:var(--b0)}.item .val:hover:not(:focus):not(:disabled){background:var(--mitad)}.item .val:focus{--l:var(--b3)}
+.r.at{align-items:stretch}
+.atr{flex:1;min-width:0;display:grid;grid-template-columns:var(--ic) minmax(0,1fr) var(--ic);grid-template-rows:var(--hs) var(--hs)}
+.atr .ic{width:auto;height:auto;border-radius:0}.atr .ti{font-size:var(--ic)}
+.atr>button:first-child{grid-column:1;grid-row:1/3;border-radius:var(--rc) 0 0 var(--rc)}.atr>button:last-child{grid-column:3;grid-row:1/3;border-radius:0 var(--rc) var(--rc) 0}
+.atr>button:first-child .ti,.atr>button:last-child .ti{font-size:var(--ic)}
+.atr>:nth-child(2){grid-column:2;grid-row:1}.atr .val{grid-column:2;grid-row:2;height:auto;border-radius:0;padding:var(--pt);text-align:center;font-size:var(--fs)}
+.ico{display:flex;align-items:center;justify-content:center;color:var(--muted)}.ico.off{color:var(--mu-dc);opacity:1}
+.val::placeholder{color:var(--muted)}.val:has(+.et)::placeholder{color:transparent}
+.item.oculta{--k:16%}.item.oculta .val{color:var(--mu-dc)}
+.item input:disabled{opacity:1;cursor:default;color:var(--mu-dc)}
+.val:disabled{color:var(--mu-dc)}.val{user-select:text;-webkit-user-select:text;box-sizing:border-box;display:flex;color:var(--text);align-items:center;justify-content:center;flex:1;min-width:0;height:var(--ht);padding:var(--pt);border:0;border-radius:var(--rc);font:400 var(--fs) system-ui,sans-serif;text-align:left}
+.val.rep{text-decoration:line-through}
+.val.ajena{background:hsl(0 40% 50% / var(--b1))}.val.ajena:hover:not(:focus){background:hsl(0 40% 50% / var(--b2))}.val.ajena:focus{background:hsl(0 40% 50% / var(--b3))}
+.val.falta{background:hsl(38 40% 50% / var(--b1))}.val.falta:hover:not(:focus){background:hsl(38 40% 50% / var(--b2))}.val.falta:focus{background:hsl(38 40% 50% / var(--b3))}
+#lm{width:19rem}
