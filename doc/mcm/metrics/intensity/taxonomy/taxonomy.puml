@@ -22,7 +22,7 @@
 '* Imports
 !include ../../../../../src/packages/ux/src/styles/puml/main.styles.puml
 
-mainframe <<métricas>>\n**INTENSIDAD**\n{Dimensión}{1–5}
+mainframe <<métricas>>\n**INTENSIDAD**
 
 *
  * 1 · EXTREMA
