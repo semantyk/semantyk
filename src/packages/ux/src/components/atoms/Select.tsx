@@ -85,7 +85,7 @@ export function SelectItem({
     <SelectPrimitive.Item
       data-slot="select-item"
       className={cn(
-        "relative flex w-full cursor-default items-center rounded-md [corner-shape:squircle] py-2 pr-(--control-trailing) pl-3 text-sm font-normal outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-selected:font-semibold",
+        "relative flex w-full cursor-default items-center rounded-md [corner-shape:squircle] py-2 pr-(--control-trailing) pl-3 text-s font-normal outline-none select-none data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-accent data-highlighted:text-accent-foreground data-selected:font-semibold",
         className,
       )}
       {...props}

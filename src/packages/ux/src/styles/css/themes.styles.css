@@ -24,14 +24,14 @@
 :root {
   color-scheme: light dark;
 
-  /* Light: paper, then one gray-step down per level behind it. */
-  --theme-light-card: var(--paper);
-  --theme-light-surface: oklch(from var(--theme-light-card) calc(l - var(--gray-step)) c h);
-  --theme-light-background: oklch(from var(--theme-light-surface) calc(l - var(--gray-step)) c h);
+  /* Light: paper, then one gray-step down per level in front of it. */
+  --theme-light-background: var(--paper);
+  --theme-light-surface: oklch(from var(--theme-light-background) calc(l - var(--gray-step)) c h);
+  --theme-light-card: oklch(from var(--theme-light-surface) calc(l - var(--gray-step)) c h);
 
-  /* Dark: ink plus soft-l, then one gray-step up per level. */
-  --theme-dark-background: oklch(from var(--ink) calc(l + var(--soft-l)) c h);
-  --theme-dark-surface: oklch(from var(--theme-dark-background) calc(l + var(--gray-step)) c h);
+  /* Dark: obsidian. Surface rises by --soft-l; card rises one gray-step from the surface. */
+  --theme-dark-background: var(--obsidian);
+  --theme-dark-surface: oklch(from var(--theme-dark-background) calc(l + var(--soft-l)) c h);
   --theme-dark-card: oklch(from var(--theme-dark-surface) calc(l + var(--gray-step)) c h);
 
   --background: light-dark(var(--theme-light-background), var(--theme-dark-background));

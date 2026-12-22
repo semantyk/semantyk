@@ -167,9 +167,10 @@
     --d3-sub-size: var(--type-md);
     --d4-sub-size: var(--type-sm);
 
-    /* Tipografía — divisores internos (mismo trazo que el marco de tarjeta) */
+    /* Tipografía — divisores internos. El trazo coincide con el marco,
+       el color se queda aunque se apaguen los bordes externos. */
     --type-divider-width: var(--shell-frame-width);
-    --type-divider: var(--shell-frame-color);
+    --type-divider: var(--c-apricot);
 
     /* Button states — knockout + luminosidad; selected = borde */
     --shell-border-width: 1px;

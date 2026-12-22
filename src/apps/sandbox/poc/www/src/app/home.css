@@ -1,0 +1,162 @@
+@import "@semantyk/ux/styles";
+
+/* Misma carga de tokens que `/identity`. El marco de página es el de DesignSystem. */
+
+html:has(.home) {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: var(--leading-normal);
+  overflow: auto;
+  height: auto;
+  user-select: auto;
+}
+
+html:has(.home) body {
+  margin: 0;
+  height: auto;
+  overflow: auto;
+  user-select: auto;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: var(--text-md);
+}
+
+.home {
+  --section-gap: clamp(var(--spacing-4), calc(100vw * pow(var(--phi), -6)), var(--spacing-8));
+  --inner-pad: calc(var(--section-gap) * var(--phi-inv));
+  /* Misma escala que el botón #inicio de MGT, con 1 rem = 16 px. */
+  --mgt-rem: 16px;
+  --mgt-sp: calc(var(--mgt-rem) / 3);
+  --mgt-h: calc(var(--mgt-rem) + 2 * var(--mgt-sp));
+  --mgt-pad: var(--mgt-sp);
+  --mgt-btn: calc(var(--mgt-h) + 2 * var(--mgt-pad));
+  --mgt-ink: light-dark(#000, #fff);
+  --mgt-btn-bg: color-mix(in srgb, var(--mgt-ink) 8%, transparent);
+  --mgt-btn-h: color-mix(in srgb, var(--mgt-ink) 16%, transparent);
+  --mgt-btn-p: color-mix(in srgb, var(--mgt-ink) 24%, transparent);
+  --mgt-muted: color-mix(in srgb, var(--mgt-ink) 68%, transparent);
+  --mgt-hover: color-mix(in srgb, var(--mgt-ink) 76%, transparent);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--section-gap);
+}
+
+/* Misma columna que `.page-stack` en `/identity`. */
+.home-stack {
+  width: 100%;
+  max-width: var(--breakpoint-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-6);
+}
+
+/* Misma fila de marca + título que el encabezado de `/identity`. */
+.home-header {
+  display: flex;
+  align-items: center;
+  gap: var(--inner-pad);
+  min-width: 0;
+}
+
+.home-marca {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--mgt-btn);
+  height: var(--mgt-btn);
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  corner-shape: round;
+  background: var(--mgt-btn-bg);
+  color: var(--mgt-muted);
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(0.8rem);
+  backdrop-filter: blur(0.8rem);
+  view-transition-name: semantyk-marca;
+}
+
+.home-marca:hover {
+  background: var(--mgt-btn-h);
+  color: var(--mgt-hover);
+}
+
+.home-marca:active {
+  background: var(--mgt-btn-p);
+  color: var(--mgt-ink);
+}
+
+.home-marca:focus-visible {
+  outline: 2px dotted currentColor;
+  outline-offset: 2px;
+}
+
+.home-marca .brand-logo {
+  width: calc(var(--mgt-btn) * 11 / 13);
+  height: calc(var(--mgt-btn) * 11 / 13);
+  overflow: visible;
+  display: block;
+}
+
+.home-marca .brand-logo path {
+  fill: currentColor;
+}
+
+.home-marca .brand-logo circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 10;
+}
+
+.home h1 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: var(--text-2xl);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+}
+
+@media (width >= --theme(--breakpoint-md)) {
+  .home h1 {
+    font-size: var(--text-3xl);
+  }
+}
+
+@media (width >= --theme(--breakpoint-xl)) {
+  .home h1 {
+    font-size: var(--text-4xl);
+  }
+}
+
+.home ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+  margin: 0;
+  padding-inline-start: var(--spacing-6);
+  list-style: disc;
+}
+
+.home a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.home a.home-marca {
+  color: var(--mgt-muted);
+  text-decoration: none;
+}
+
+.home a.home-marca:hover {
+  color: var(--mgt-hover);
+}
+
+.home a.home-marca:active {
+  color: var(--mgt-ink);
+}

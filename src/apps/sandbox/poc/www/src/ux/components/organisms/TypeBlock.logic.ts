@@ -28,10 +28,11 @@ function numberedSteps(prefix: string, name: string, styles: string[]): TypeStep
 }
 
 const SCALE: TypeStep[] = [
+  { tag: "2XL", sample: "Doble extra", className: "text-2xl" },
   { tag: "XL", sample: "Extra grande", className: "text-xl" },
-  { tag: "LG", sample: "Grande", className: "text-lg" },
-  { tag: "MD", sample: "Mediano", className: "text-base" },
-  { tag: "SM", sample: "Pequeño", className: "text-sm" },
+  { tag: "L", sample: "Grande", className: "text-l" },
+  { tag: "MD", sample: "Mediano", className: "text-md" },
+  { tag: "S", sample: "Pequeño", className: "text-s" },
   { tag: "XS", sample: "Extra pequeño", className: "text-xs" },
 ];
 
@@ -56,6 +57,24 @@ const TEXT_WEIGHTS: [string, string][] = [
   ["Regular", "font-normal"],
 ];
 
+const DISPLAYS = numberedSteps("D", "Título", [
+  "type-display text-5xl font-bold md:text-7xl xl:text-9xl",
+  "type-display text-4xl font-semibold md:text-6xl xl:text-8xl",
+  "type-display text-3xl font-medium md:text-5xl xl:text-7xl",
+  "type-display text-2xl font-normal md:text-4xl xl:text-6xl",
+  "type-display text-xl font-medium md:text-3xl xl:text-5xl",
+]);
+
+const HEADINGS = numberedSteps("H", "Encabezado", [
+  "text-2xl font-bold md:text-3xl xl:text-4xl",
+  "text-xl font-bold md:text-2xl xl:text-3xl",
+  "text-l font-semibold md:text-xl xl:text-2xl",
+  "text-md font-semibold md:text-l xl:text-xl",
+  "text-s font-medium md:text-md xl:text-l",
+]);
+
+const BODY = quietFrom("MD");
+
 export type TypeFamily = {
   title: string;
   font: string;
@@ -71,16 +90,7 @@ export const FAMILIES: TypeFamily[] = [
     font: "font-serif",
     name: "Libre Baskerville",
     weights: withItalics(TEXT_WEIGHTS),
-    columns: [
-      numberedSteps("D", "Título", [
-        "text-4xl font-bold",
-        "text-3xl font-semibold",
-        "text-2xl font-medium",
-        "text-xl font-normal",
-        "text-lg font-medium",
-      ]),
-      quietFrom("MD"),
-    ],
+    columns: [DISPLAYS, HEADINGS, BODY],
   },
   {
     title: "Sans",
@@ -92,16 +102,7 @@ export const FAMILIES: TypeFamily[] = [
       ["Fina", "font-light"],
       ["Extrafina", "font-extralight"],
     ]),
-    columns: [
-      numberedSteps("H", "Encabezado", [
-        "text-2xl font-bold",
-        "text-xl font-bold",
-        "text-lg font-semibold",
-        "text-base font-semibold",
-        "text-sm font-medium",
-      ]),
-      quietFrom("MD"),
-    ],
+    columns: [DISPLAYS, HEADINGS, BODY],
   },
   {
     title: "Mono",
@@ -112,7 +113,7 @@ export const FAMILIES: TypeFamily[] = [
       ["Regular", "font-normal"],
       ["Fina", "font-light"],
     ]),
-    columns: [quietFrom("SM")],
+    columns: [DISPLAYS, HEADINGS, BODY],
     code: true,
   },
 ];

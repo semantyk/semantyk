@@ -6,27 +6,30 @@
 
 .tool,
 .tool-menu {
-  --tool-radius: calc(var(--spacing-8) / 2);
-  border-radius: var(--tool-radius);
-  border-width: calc(var(--stroke-xs) * var(--space));
-  border-color: var(--shell-frame-color);
+  --frame-radius: calc(var(--spacing-8) / 2);
 }
 
 .tool-menu {
-  padding: var(--spacing-1);
-  background: var(--card);
+  --frame-fill: var(--card);
+  padding: calc(var(--spacing-1) + var(--shell-frame-width));
+  overflow: visible;
   box-shadow: none;
 }
 
 /* On the page, one step above the background. Inside a section, one step above that. */
 .tool {
+  --frame-fill: var(--surface-raised);
   height: var(--spacing-8);
   color: var(--primary);
-  background: var(--surface-raised);
+}
+
+/* Tailwind hover would paint the fill over the frame. */
+.tool:hover {
+  background: var(--shell-frame-color);
 }
 
 .shell .tool {
-  background: var(--card);
+  --frame-fill: var(--card);
 }
 
 .tool svg {
@@ -60,7 +63,8 @@
 .tool-menu [data-slot="select-item"] {
   min-height: calc(var(--spacing-8) - 2 * var(--spacing-1));
   padding-block: 0;
-  border-radius: calc(var(--tool-radius) - var(--spacing-1));
+  border-radius: calc(var(--frame-radius) - var(--spacing-1));
+  corner-shape: round;
 }
 
 .tool-menu [data-slot="select-item"][data-highlighted] {

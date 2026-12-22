@@ -1,5 +1,8 @@
+"use client";
+
 import type { ReactNode } from "react";
 import { TypeSample, type TypeStep } from "@/ux/components/atoms/TypeSample";
+import { useTypeCardFit } from "./TypeCard.hook";
 
 export type TypeWeight = { label: string; className: string };
 
@@ -8,13 +11,26 @@ export type TypeCardProps = {
   name: string;
   weights: readonly TypeWeight[];
   columns: readonly (readonly TypeStep[])[];
-  /** Rendered as the first steps column (e.g. a code sample). */
+  /** Rendered under the sample grid (e.g. a code sample). */
   sample?: ReactNode;
 };
 
-export function TypeCard({ font, name, weights, columns, sample }: TypeCardProps) {
+function SampleBlock({ steps }: { steps: readonly TypeStep[] }) {
   return (
-    <article className={`type-card ${font}`}>
+    <div className="type-block">
+      {steps.map((step) => (
+        <TypeSample key={step.tag} {...step} />
+      ))}
+    </div>
+  );
+}
+
+export function TypeCard({ font, name, weights, columns, sample }: TypeCardProps) {
+  const [displays = [], headings = [], body = []] = columns;
+  const card = useTypeCardFit();
+
+  return (
+    <article ref={card} className={`type-card ${font}`}>
       <div className="type-grid">
         <p className="type-name">{name}</p>
         <ul className="type-weights">
@@ -25,14 +41,10 @@ export function TypeCard({ font, name, weights, columns, sample }: TypeCardProps
           ))}
         </ul>
         <div className="type-steps">
+          <SampleBlock steps={displays} />
+          <SampleBlock steps={headings} />
+          <SampleBlock steps={body} />
           {sample}
-          {columns.map((column) => (
-            <div key={column[0].tag} className="type-col">
-              {column.map((step) => (
-                <TypeSample key={step.tag} {...step} />
-              ))}
-            </div>
-          ))}
         </div>
       </div>
     </article>

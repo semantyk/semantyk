@@ -76,9 +76,17 @@
   --charcoal: oklch(0.286 0.013 62);
   --charcoal-dark: var(--charcoal);
   --charcoal-light: oklch(from var(--charcoal) calc(l + var(--soft-l)) c h);
+  /* Between driftwood and charcoal. */
+  --walnut: oklch(0.396 0.018 64);
+  --walnut-dark: var(--walnut);
+  --walnut-light: oklch(from var(--walnut) calc(l + var(--soft-l)) c h);
   --ink: oklch(0.118 0.014 76);
   --ink-dark: var(--ink);
   --ink-light: oklch(from var(--ink) calc(l + var(--soft-l)) c h);
+  /* Darker than ink. Dark theme background. */
+  --obsidian: oklch(0.055 0.012 76);
+  --obsidian-dark: var(--obsidian);
+  --obsidian-light: oklch(from var(--obsidian) calc(l + var(--soft-l)) c h);
 
   /* Hues */
   --wine: oklch(0.471 0.105 14);
