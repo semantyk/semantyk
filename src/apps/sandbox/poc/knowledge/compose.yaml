@@ -6,7 +6,7 @@
 # @file: This file defines the Docker Compose services for the knowledge app.
 #
 # @created: 2026-09-02 11:06
-# @modified: 2026-09-02 14:20
+# @modified: 2026-09-28 11:10
 #
 # @since: 0.1.0-alpha.42
 # @version: 0.1.0-alpha.49
@@ -20,12 +20,12 @@ name: semantyk
 
 services:
   knowledge:
-    container_name: knowledge
+    container_name: semantyk-knowledge
     build: .
     env_file:
       - .env
     ports:
-      - "3031:3030"
+      - "3030:3030"
     volumes:
       - ./src/data:/fuseki/databases
       - ./src/config:/fuseki/configuration
@@ -41,5 +41,4 @@ services:
 
 networks:
   knowledge:
-    name: knowledge
     driver: bridge
