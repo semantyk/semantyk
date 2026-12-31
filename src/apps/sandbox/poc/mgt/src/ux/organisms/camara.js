@@ -12,7 +12,7 @@ export function instalarCamara(HS) {
     ["Inferior", [0, Math.PI / 2], "arrow-down"],
     ["Libre", [-Math.PI / 4, Math.asin(1 / Math.sqrt(3))], "cube"],
   ];
-  HS.FOVS = [["Isométrica", "cube"], ["Focal", "frustum"], ["Angular", "perspective"]];
+  HS.FOVS = ["Isométrica", "Focal", "Angular"];
   HS.centra = () => {
     const [y, p] = HS.enCero() ? HS.CAMARAS[HS.VT.cam][1] : [HS.YAW, HS.PITCH];
     const [z, x, v] = HS.enCero() ? HS.encuadre() : [1, 0, 0];
@@ -61,7 +61,7 @@ export function instalarCamara(HS) {
       const v = sliderDe(HS.VT.fov);
       if (rango.value !== v) rango.value = v;
       rango.disabled = !ok;
-      rango.setAttribute("aria-valuetext", HS.FOVS[HS.VT.fov]?.[0] ?? "");
+      rango.setAttribute("aria-valuetext", HS.FOVS[HS.VT.fov] ?? "");
     };
     selector(HS, b, m, null, pon);
     rango.addEventListener("input", () => {
@@ -69,7 +69,7 @@ export function instalarCamara(HS) {
       if (fov === HS.VT.fov) return;
       HS.VT.fov = fov;
       HS.VT.fovEle = true;
-      rango.setAttribute("aria-valuetext", HS.FOVS[fov][0]);
+      rango.setAttribute("aria-valuetext", HS.FOVS[fov]);
     });
     pon();
     return pon;

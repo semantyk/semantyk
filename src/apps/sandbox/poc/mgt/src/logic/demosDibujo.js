@@ -1,12 +1,11 @@
 export function instalarDemosDibujo(HS) {
  HS.pre=([x,y,z])=>{if(z>=0){const k=1/Math.sqrt(2*(1+z));return[Math.sqrt((1+z)/2),0,x*k,-y*k]}const k=1/Math.sqrt(2*(1-z));return[x*k,y*k,Math.sqrt((1-z)/2),0]},
- HS.fase=(q,a)=>{const c=Math.cos(a),s=Math.sin(a);return[q[0]*c-q[1]*s,q[0]*s+q[1]*c,q[2]*c-q[3]*s,q[2]*s+q[3]*c]},   // e^{ia}·q: correr a por su fibra
- HS.argip=(x,y)=>Math.atan2(x[0]*y[1]-x[1]*y[0]+x[2]*y[3]-x[3]*y[2],HS.dot(x,y)),   // el ángulo de ⟨x, y⟩ = x̄₁y₁ + x̄₂y₂
+ HS.fase=(q,a)=>{const c=Math.cos(a),s=Math.sin(a);return[q[0]*c-q[1]*s,q[0]*s+q[1]*c,q[2]*c-q[3]*s,q[2]*s+q[3]*c]},
+ HS.argip=(x,y)=>Math.atan2(x[0]*y[1]-x[1]*y[0]+x[2]*y[3]-x[3]*y[2],HS.dot(x,y)),
  HS.vuelta=a=>(a%HS.TAU+HS.TAU)%HS.TAU;
 HS.levanta=function levanta(P){const Q=[HS.pre(P[0])];for(let k=1;k<P.length;k++){const t=HS.pre(P[k]);Q.push(HS.fase(t,HS.argip(t,Q[k-1])))}return{Q,D:HS.argip(Q[0],Q[Q.length-1])}}
- HS.NL=720;   // pasos de cada lazo; el último punto es el primero
-
- HS.VER={si:'#33cc66',medio:'#cc9433',no:'#cc3333'},   // los colores del operador: tonos 140, 38 y 0, a 60 % y 50 %
+ HS.NL=720;
+ HS.VER={si:'#33cc66',medio:'#cc9433',no:'#cc3333'},
 HS.SB={e:8,d:0,sg:0,p:0,to:0,sep:0,f:[{b:0,ph:0},{b:0,ph:180}],m:{dp:0,n:1,a:90,i:0,g:0,c:-.4,u:1/3}},
  HS.DD=.4,HS.monopolo=()=>{const M=HS.SB.m;
   if(!M.dp){const a=M.a*HS.RAD,i=M.i*HS.RAD,g=M.g*HS.RAD,c=[Math.sin(i)*Math.cos(g),Math.sin(i)*Math.sin(g),Math.cos(i)],e1=HS.unit(Math.abs(c[2])<.9?HS.cross([0,0,1],c):HS.cross([1,0,0],c)),e2=HS.cross(c,e1),

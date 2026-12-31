@@ -8,14 +8,14 @@ import { add, cross, dot, mul, orth, unit, type Vec } from "./algebra";
 import { DIST, distVista, fovPerspectiva, nearVista, R0, rot, type Camara } from "./camara";
 import type { EsferaVista, FlechaVista } from "./escena";
 import {
-  cuentaVentana, DOT, LUZ_FINO, LUZ_MEDIO, LUZ_UNIDAD_GRUESO, uniformsReticula, type CamReticula,
+  cuentaVentana, DOT, LUZ_FINO, LUZ_MEDIO, LUZ_UNIDAD_GRUESO, uniformsReticula,
 } from "./reticula";
 
 type TrazoVista = { pts: Vec[]; col: string; op: number; dotted?: boolean };
 type MarcaVista = { x: number; y: number; r: number; col: string; op: number; fill?: boolean; w?: number };
 type Cuadro = {
   S?: EsferaVista[]; A?: FlechaVista[]; trazos?: TrazoVista[]; marcas?: MarcaVista[];
-  reticula?: { d: number; al: number; cam: CamReticula } | null; wire?: string;
+  reticula?: { d: number; al: number; cam: Camara } | null; wire?: string;
 };
 type TintaLlena = (col: string, fuerza: number) => THREE.Color;
 
@@ -274,16 +274,16 @@ function creaReticulaGpu(reticula: THREE.Group, canvas: HTMLCanvasElement, tinta
   let vistaClave = "", paleta = "", viva = false;
   const vaciarReticula = () => { mesh.count = 0; viva = false; vistaClave = paleta = ""; };
 
-  const ponUniforms = (d: number, cam: CamReticula) => {
-    const { L, fog: fogR, ventana, ejes: [zx, zy, zz] } = uniformsReticula(d, cam);
+  const ponUniforms = (d: number, cam: Camara) => {
+    const { L, fog: fogR, ventana, ejes: [zx, zy, zz], dim, modo } = uniformsReticula(d, cam);
     const X = rot(cam, [1, 0, 0]), Y = rot(cam, [0, 1, 0]), Z = rot(cam, [0, 0, 1]);
     reticula.matrix.makeBasis(new THREE.Vector3(...X), new THREE.Vector3(...Y), new THREE.Vector3(...Z));
     reticula.matrixWorldNeedsUpdate = true;
     u.centro.value.set(...fogR.centro);
     if (fogR.eje) u.eje.value.set(...fogR.eje);
     u.near.value = fogR.near; u.far.value = fogR.far; u.fade.value = L.fade;
-    u.dim.value = Math.min(3, Math.max(0, d >= 4 ? 3 : d));
-    u.modo.value = d >= 3 ? 3 : Math.max(0, d);
+    u.dim.value = dim;
+    u.modo.value = modo;
     u.focal.value = cam.focal ? 1 : 0;
     const R = R0({ W: cam.W, H: cam.H, zoom: cam.zoom, d });
     u.d.value = Math.max(cam.W, cam.H) / Math.max(R, Number.MIN_VALUE) / 2;

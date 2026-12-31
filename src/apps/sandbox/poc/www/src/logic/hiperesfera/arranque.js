@@ -1,7 +1,6 @@
 import { crearGEO } from "../../../../mgt/src/data/letras.js";
-import { FORMAS as B } from "../../../../mgt/src/data/formas.ts";
+import { FORMAS as B, fib } from "../../../../mgt/src/data/formas.ts";
 import { TAU, RAD, add, cj, cross, dot, ease, mul, orth, qm, unit } from "../../../../mgt/src/logic/algebra.ts";
-import { fib } from "../../../../mgt/src/logic/hopf.ts";
 import { raizPx } from "../../../../mgt/src/ux/medidas.js";
 import { crearTooltip } from "../../../../mgt/src/ux/tooltip.js";
 import { fundeIcono } from "../../../../mgt/src/ux/atoms/icono.js";

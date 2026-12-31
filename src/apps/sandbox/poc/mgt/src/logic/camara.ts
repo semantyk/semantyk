@@ -15,6 +15,7 @@ export type Camara = {
   fov?: number;
   d?: number;
   faz?: boolean;
+  vis?: number;
 };
 
 export function camaraInicial(): Camara {
@@ -75,12 +76,11 @@ export function limitaZoom(z: number) {
 }
 
 export function camaraDe(hs: Camara & {
-  vis?: number;
   enCero?: () => boolean;
   enFaz?: () => boolean;
   ESP?: { d: number; en: boolean };
   VT?: { fov: number };
-}): Camara & { vis?: number } {
+}): Camara {
   const cero = !!hs.enCero?.();
   const d = cero ? hs.ESP?.d : undefined;
   const fov = hs.VT?.fov ?? 1;

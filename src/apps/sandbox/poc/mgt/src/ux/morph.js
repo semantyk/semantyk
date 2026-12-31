@@ -65,7 +65,7 @@ export function crearMorph({ ui, muestra, signal }) {
       recoge(estado, estado.cerrar);
       const el = document.activeElement;
       if (!estado.cerrar && el !== menu && menu.contains(el)) el.scrollIntoView({ block: "nearest" });
-    }, () => {}); // cancel() al desmontar o reabrir.
+    }, () => {});
   }
 
   const opcionesDe = menu => [...menu.querySelectorAll("button:enabled:not([hidden])")];

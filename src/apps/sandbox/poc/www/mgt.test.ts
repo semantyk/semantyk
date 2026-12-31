@@ -63,7 +63,7 @@ test("fog: radio continuo y la ventana cubre el visor", () => {
   expect(v.ni % 2).toBe(1);
   expect(v.nj).toBe(v.ni);
   expect(v.nk).toBe(v.ni);
-  expect(v.box.maxX).toBeGreaterThan(v.box.minX);
+  expect((v.i0 + v.ni - 1) * v.u).toBeGreaterThan(v.i0 * v.u);
 });
 
 test("visibilidad: escala fog y radio de chunks", () => {

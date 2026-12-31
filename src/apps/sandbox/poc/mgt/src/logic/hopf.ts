@@ -2,8 +2,6 @@ import { FORMAS, fib, type Forma } from "../data/formas";
 import { SC } from "../data/visual";
 import { AX, add, dot, mul, orth, unit, type Vec } from "./algebra";
 
-export { fib };
-
 const P = fib([-0.4, 0.4], 0.4);
 const E: Vec[] = [];
 for (const e of AX) {
