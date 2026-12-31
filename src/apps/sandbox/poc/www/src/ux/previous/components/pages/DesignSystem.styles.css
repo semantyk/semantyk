@@ -1,0 +1,195 @@
+@reference "@semantyk/ux/styles";
+
+@import "../atoms/Divider.styles.css";
+@import "../atoms/ShowcaseSection.styles.css";
+@import "../atoms/StatementCell.styles.css";
+@import "../atoms/Subsection.styles.css";
+@import "../atoms/TypeSample.styles.css";
+@import "../molecules/CodeSample.styles.css";
+@import "../molecules/HeaderTools.styles.css";
+@import "../molecules/Palette.styles.css";
+@import "../molecules/ScoreSample.styles.css";
+@import "../molecules/ShowcaseFooter.styles.css";
+@import "../molecules/SwatchCard.styles.css";
+@import "../molecules/TypeCard.styles.css";
+@import "../organisms/BrandBlock.styles.css";
+@import "../organisms/ColorBlock.styles.css";
+@import "../organisms/MandalaFrame.styles.css";
+@import "../organisms/PageHeader.styles.css";
+@import "../organisms/PhilosophyBlock.styles.css";
+@import "../organisms/TypeBlock.styles.css";
+
+:root {
+  /* Padding de página: un solo aire, φ⁻⁶ del viewport. */
+  --section-gap: clamp(var(--spacing-4), calc(100vw * pow(var(--phi), -6)), var(--spacing-8));
+  --inner-pad: calc(var(--section-gap) * var(--phi-inv));
+  --inner-pad-sm: calc(var(--inner-pad) * var(--phi-inv));
+
+  --shell-frame-width: calc(var(--stroke-xs) * var(--space));
+  --shell-frame-color: var(--primary);
+  /* --r-adaptive (px) lo escribe adaptive-radius.ts: lado menor de las secciones × pct.
+     El radio de marco queda en --spacing-10 cuando el adaptativo es mayor:
+     el mismo tope de statement y score, también en el fallback circular. */
+  --r-adaptive-pct: pow(var(--phi), -5);
+  --shell-radius: min(var(--r-adaptive, calc(100% * var(--r-adaptive-pct))), var(--spacing-10));
+}
+
+/* Registrada para que el color del marco participe en la transición de tema. */
+@property --shell-frame-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+/* Registrada para que getComputedStyle dé un número.
+ * initial-value no admite var(); el valor real es el de :root, φ⁻⁵. */
+@property --r-adaptive-pct {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+:root:has(.design-system) {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: var(--leading-normal);
+  overflow-x: auto;
+}
+
+/* Safari 27.2 puede conservar el background y el color usados de html/body
+   del primer pintado cuando cambian los tokens light-dark(). body cubre el
+   viewport; restyleThemeColors() recrea esa caja al cambiar de tema. */
+:root:has(.design-system) body {
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+  font-size: var(--text-md);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root:has(.design-system) {
+    transition:
+      background-color var(--default-transition-duration) ease-in-out,
+      color var(--default-transition-duration) ease-in-out,
+      --shell-frame-color var(--default-transition-duration) ease-in-out;
+  }
+
+  :root:has(.design-system) body {
+    transition:
+      background-color var(--default-transition-duration) ease-in-out,
+      color var(--default-transition-duration) ease-in-out;
+  }
+}
+
+/* Solo el borde externo se apaga. El fondo de cada marco se queda,
+   y los separadores internos siguen en --primary.
+   El trazo ya es transparente; el relleno cubre el marco al ras. */
+[data-shell-borders="off"] {
+  --shell-frame-color: transparent;
+}
+
+[data-shell-borders="off"] :is(.shell, .swatch-card, .type-card, .tool, .tool-menu)::before {
+  inset: 0;
+  border-radius: var(--frame-radius);
+}
+
+/* Page shell */
+
+.design-system {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(var(--section-gap) / 2);
+  padding: var(--section-gap);
+  padding-bottom: calc(var(--section-gap) / 2);
+}
+
+.design-system--frame {
+  display: block;
+}
+
+.design-system,
+.design-system :where(*) {
+  corner-shape: squircle;
+}
+
+/* Cápsulas, círculos y chips conservan corner-shape round:
+   el radio ya es la mitad del lado corto. */
+.design-system :is(.tool, .swatch-chip),
+.design-system .tool::before {
+  corner-shape: round;
+}
+
+.page-stack {
+  width: 100%;
+  min-width: min-content;
+  max-width: var(--breakpoint-xl);
+  container-type: inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: var(--section-gap);
+}
+
+/* Marco compartido. El trazo es el fondo, visible alrededor del relleno.
+   El relleno usa el radio exterior menos el trazo, para que la curva
+   conserve el mismo grosor que el lado recto. */
+
+.shell,
+.swatch-card,
+.type-card,
+.tool,
+.tool-menu {
+  position: relative;
+  border: 0;
+  border-radius: var(--frame-radius);
+  background: var(--shell-frame-color);
+}
+
+.shell::before,
+.swatch-card::before,
+.type-card::before,
+.tool::before,
+.tool-menu::before {
+  content: "";
+  position: absolute;
+  inset: var(--shell-frame-width);
+  z-index: 0;
+  border-radius: max(0px, calc(var(--frame-radius) - var(--shell-frame-width)));
+  corner-shape: squircle;
+  background: var(--frame-fill);
+  pointer-events: none;
+}
+
+.shell {
+  --frame-radius: var(--shell-radius);
+  --frame-fill: var(--surface-raised);
+  display: flex;
+  flex-direction: column;
+  gap: var(--inner-pad);
+  padding: calc(var(--section-gap) + var(--shell-frame-width));
+}
+
+.shell > *,
+.swatch-card > *,
+.tool > *,
+.tool-menu > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Las tarjetas statement son bajas: a --spacing-10 el fallback circular
+   junta las curvas y la celda se lee como cápsula. */
+.statement-cell {
+  --frame-radius: min(var(--shell-radius), var(--spacing-8));
+}
+
+.score-cell {
+  --frame-radius: min(var(--shell-radius), var(--spacing-10));
+}
+
+.eyebrow {
+  font-style: italic;
+  color: var(--gray-10);
+  text-transform: uppercase;
+}

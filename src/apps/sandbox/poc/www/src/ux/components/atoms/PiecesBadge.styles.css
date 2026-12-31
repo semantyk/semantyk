@@ -1,0 +1,8 @@
+.pieces-badge {
+  padding: calc(0.5 * var(--u)) calc(0.75 * var(--u));
+  border-radius: calc(0.75 * var(--u));
+  background: var(--fill-0);
+  color: var(--content-2);
+  font-size: var(--text-xs);
+  font-weight: var(--weight-medium);
+}

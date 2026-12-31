@@ -1,0 +1,10 @@
+.pieces-example {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: calc(2 * var(--u));
+  margin-block: calc(4 * var(--u)) calc(6 * var(--u));
+
+  /* La casilla del navegador mide 13 px. La pieza Checkbox la reemplaza. */
+  & input { width: calc(2 * var(--u)); height: calc(2 * var(--u)); }
+}

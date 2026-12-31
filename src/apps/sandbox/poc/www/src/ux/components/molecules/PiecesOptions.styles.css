@@ -1,0 +1,40 @@
+@reference "@semantyk/ux/styles";
+
+.pieces-options {
+  display: grid;
+  gap: calc(2 * var(--u));
+  margin-top: calc(3 * var(--u));
+
+  @media (width >= --theme(--breakpoint-sm)) { grid-template-columns: repeat(auto-fit, minmax(calc(90% / var(--columns)), 1fr)); }
+
+  /* Cada opción es el bloque completo: la vista previa y su badge. */
+  & > button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: calc(1.5 * var(--u));
+    padding: calc(2.5 * var(--u)) calc(2 * var(--u));
+    border-radius: var(--size-radius);
+    font-size: var(--heading-3);
+    font-weight: var(--weight-medium);
+  }
+  & .pieces-badge { color: inherit; }
+}
+
+/* Los niveles de una escala. */
+.pieces-options--scale {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: calc(0.5 * var(--u));
+
+  /* Según el ancho de la sección, no de la ventana: el sidebar también ocupa lugar. */
+  @container (width >= 31rem) { grid-template-columns: repeat(round(up, var(--columns) / 2, 1), minmax(0, 1fr)); }
+  @container (width >= 57rem) { grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); }
+
+  & > button {
+    gap: var(--u);
+    padding: calc(0.25 * var(--u)) calc(0.25 * var(--u)) var(--u);
+    /* Lo que se dispersa, como una sombra, no invade a las de junto. */
+    overflow: clip;
+  }
+}

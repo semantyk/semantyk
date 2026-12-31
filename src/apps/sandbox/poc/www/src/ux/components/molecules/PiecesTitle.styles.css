@@ -1,0 +1,6 @@
+.pieces-title { justify-content: flex-start; width: 100%; }
+
+/* El título de la página va al máximo y cada nivel baja uno, hasta el de un botón normal:
+   el que sigue es el de Disabled. Con hover, sube uno. */
+h2 > .pieces-title { --content-default: var(--level-3); --content-hover: var(--level-4); }
+h3 > .pieces-title { --content-default: var(--level-2); --content-hover: var(--level-3); }

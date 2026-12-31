@@ -1,0 +1,152 @@
+/*–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+# `colors.styles.css`
+@organization: Semantyk
+@project: Ecosystem
+
+@file: This file defines the color primitives of the v0.3.
+
+@created: 2026-09-23 15:03
+@modified: 2026-12-30 10:40
+
+@since: 0.1.0-alpha.50
+@version: 0.1.0-alpha.50
+
+@author: Semantyk Team
+@maintainer: Daniel Bakas <daniel@semantyk.com>
+@copyright: Semantyk © 2026
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
+
+:root {
+  /* -light is darker, for light backgrounds. -dark is lighter, for dark backgrounds. */
+  --soft-l: 0.12;
+
+  /* Grays — knobs → steps (1 light … 20 dark). Count mirrored by GRAY_COUNT in lib/palette.ts */
+  --gray-l: 0.993;
+  --gray-step: 0.046;
+  --gray-c: 0.01;
+  --gray-h: 72;
+  --gray-1: oklch(calc(var(--gray-l) - 0 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-2: oklch(calc(var(--gray-l) - 1 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-3: oklch(calc(var(--gray-l) - 2 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-4: oklch(calc(var(--gray-l) - 3 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-5: oklch(calc(var(--gray-l) - 4 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-6: oklch(calc(var(--gray-l) - 5 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-7: oklch(calc(var(--gray-l) - 6 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-8: oklch(calc(var(--gray-l) - 7 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-9: oklch(calc(var(--gray-l) - 8 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-10: oklch(calc(var(--gray-l) - 9 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-11: oklch(calc(var(--gray-l) - 10 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-12: oklch(calc(var(--gray-l) - 11 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-13: oklch(calc(var(--gray-l) - 12 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-14: oklch(calc(var(--gray-l) - 13 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-15: oklch(calc(var(--gray-l) - 14 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-16: oklch(calc(var(--gray-l) - 15 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-17: oklch(calc(var(--gray-l) - 16 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-18: oklch(calc(var(--gray-l) - 17 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-19: oklch(calc(var(--gray-l) - 18 * var(--gray-step)) var(--gray-c) var(--gray-h));
+  --gray-20: oklch(calc(var(--gray-l) - 19 * var(--gray-step)) var(--gray-c) var(--gray-h));
+
+  /*
+   * --{name} is the original color. It is also --{name}-dark, used in light mode.
+   * --{name}-light is that color lifted by --soft-l, used in dark mode.
+   * Two colors. The card repeats the one for the current mode.
+   * Names mirrored by NEUTRALS / HUES in lib/palette.ts
+   */
+
+  /* Neutrals */
+  --paper: oklch(0.993 0.012 76);
+  --paper-dark: var(--paper);
+  --paper-light: oklch(from var(--paper) calc(l + var(--soft-l)) c h);
+  /* Warm beige between paper and sand. */
+  --parchment: oklch(0.91 0.03 72);
+  --parchment-dark: var(--parchment);
+  --parchment-light: oklch(from var(--parchment) calc(l + var(--soft-l)) c h);
+  --sand: oklch(0.790 0.053 83);
+  --sand-dark: var(--sand);
+  --sand-light: oklch(from var(--sand) calc(l + var(--soft-l)) c h);
+  --linen: oklch(0.740 0.031 71);
+  --linen-dark: var(--linen);
+  --linen-light: oklch(from var(--linen) calc(l + var(--soft-l)) c h);
+  --stone: oklch(0.656 0.023 72);
+  --stone-dark: var(--stone);
+  --stone-light: oklch(from var(--stone) calc(l + var(--soft-l)) c h);
+  --driftwood: oklch(0.507 0.022 67);
+  --driftwood-dark: var(--driftwood);
+  --driftwood-light: oklch(from var(--driftwood) calc(l + var(--soft-l)) c h);
+  --charcoal: oklch(0.286 0.013 62);
+  --charcoal-dark: var(--charcoal);
+  --charcoal-light: oklch(from var(--charcoal) calc(l + var(--soft-l)) c h);
+  /* Between driftwood and charcoal. */
+  --walnut: oklch(0.396 0.018 64);
+  --walnut-dark: var(--walnut);
+  --walnut-light: oklch(from var(--walnut) calc(l + var(--soft-l)) c h);
+  --ink: oklch(0.118 0.014 76);
+  --ink-dark: var(--ink);
+  --ink-light: oklch(from var(--ink) calc(l + var(--soft-l)) c h);
+  /* Darker than ink. Dark theme background. */
+  --obsidian: oklch(0.055 0.012 76);
+  --obsidian-dark: var(--obsidian);
+  --obsidian-light: oklch(from var(--obsidian) calc(l + var(--soft-l)) c h);
+
+  /* Hues */
+  --wine: oklch(0.471 0.105 14);
+  --wine-dark: var(--wine);
+  --wine-light: oklch(from var(--wine) calc(l + var(--soft-l)) c h);
+  --crimson: oklch(0.510 0.109 30);
+  --crimson-dark: var(--crimson);
+  --crimson-light: oklch(from var(--crimson) calc(l + var(--soft-l)) c h);
+  --terracotta: oklch(0.569 0.113 41);
+  --terracotta-dark: var(--terracotta);
+  --terracotta-light: oklch(from var(--terracotta) calc(l + var(--soft-l)) c h);
+  --rust: oklch(0.602 0.116 52);
+  --rust-dark: var(--rust);
+  --rust-light: oklch(from var(--rust) calc(l + var(--soft-l)) c h);
+  --clay: oklch(0.669 0.104 68);
+  --clay-dark: var(--clay);
+  --clay-light: oklch(from var(--clay) calc(l + var(--soft-l)) c h);
+  --apricot: oklch(0.727 0.103 84);
+  --apricot-dark: var(--apricot);
+  --apricot-light: oklch(from var(--apricot) calc(l + var(--soft-l)) c h);
+  --ochre: oklch(0.697 0.124 95);
+  --ochre-dark: var(--ochre);
+  --ochre-light: oklch(from var(--ochre) calc(l + var(--soft-l)) c h);
+  --amber: oklch(0.765 0.142 105);
+  --amber-dark: var(--amber);
+  --amber-light: oklch(from var(--amber) calc(l + var(--soft-l)) c h);
+  --marigold: oklch(0.758 0.148 113);
+  --marigold-dark: var(--marigold);
+  --marigold-light: oklch(from var(--marigold) calc(l + var(--soft-l)) c h);
+  --olive: oklch(0.652 0.122 120);
+  --olive-dark: var(--olive);
+  --olive-light: oklch(from var(--olive) calc(l + var(--soft-l)) c h);
+  --sage: oklch(0.612 0.095 129);
+  --sage-dark: var(--sage);
+  --sage-light: oklch(from var(--sage) calc(l + var(--soft-l)) c h);
+  --moss: oklch(0.549 0.102 137);
+  --moss-dark: var(--moss);
+  --moss-light: oklch(from var(--moss) calc(l + var(--soft-l)) c h);
+  --fern: oklch(0.518 0.101 143);
+  --fern-dark: var(--fern);
+  --fern-light: oklch(from var(--fern) calc(l + var(--soft-l)) c h);
+  --cedar: oklch(0.515 0.083 150);
+  --cedar-dark: var(--cedar);
+  --cedar-light: oklch(from var(--cedar) calc(l + var(--soft-l)) c h);
+  --celadon: oklch(0.591 0.081 168);
+  --celadon-dark: var(--celadon);
+  --celadon-light: oklch(from var(--celadon) calc(l + var(--soft-l)) c h);
+  --denim: oklch(0.535 0.059 235);
+  --denim-dark: var(--denim);
+  --denim-light: oklch(from var(--denim) calc(l + var(--soft-l)) c h);
+  --indigo: oklch(0.445 0.077 268);
+  --indigo-dark: var(--indigo);
+  --indigo-light: oklch(from var(--indigo) calc(l + var(--soft-l)) c h);
+  --mauve: oklch(0.462 0.088 305);
+  --mauve-dark: var(--mauve);
+  --mauve-light: oklch(from var(--mauve) calc(l + var(--soft-l)) c h);
+  --plum: oklch(0.476 0.105 328);
+  --plum-dark: var(--plum);
+  --plum-light: oklch(from var(--plum) calc(l + var(--soft-l)) c h);
+  --rose: oklch(0.559 0.111 0.4);
+  --rose-dark: var(--rose);
+  --rose-light: oklch(from var(--rose) calc(l + var(--soft-l)) c h);
+}

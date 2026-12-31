@@ -1,13 +1,13 @@
-import { Isotipo } from "@/ux/components/atoms/Isotipo";
+import { Isotipo } from "@semantyk/ux/components/atoms/Isotipo/Isotipo";
+import "./BrandBlock.styles.css";
 
+/** Quiénes somos, de un vistazo: logo, nombre y slogan. */
 export function BrandBlock() {
   return (
-    <div className="brand">
+    <div className="brand-block">
       <Isotipo />
-      <div className="brand-lockup">
-        <p className="brand-name">Semantyk</p>
-        <p className="brand-lema eyebrow">Curiosidad y asombro</p>
-      </div>
+      <p>Semantyk</p>
+      <p>Curiosidad y asombro</p>
     </div>
   );
 }

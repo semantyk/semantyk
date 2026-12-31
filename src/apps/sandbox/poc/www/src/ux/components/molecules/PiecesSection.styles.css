@@ -1,0 +1,32 @@
+.pieces-section {
+  margin-top: var(--u);
+  scroll-margin-top: calc(var(--navbar-height) + var(--u));
+
+  /* La letra es de encabezado, y su alto sale de ella. H1 se salta: mide lo mismo que D6. */
+  & > * > .pieces-title {
+    height: auto;
+    padding-block: calc(0.5 * var(--u));
+    font-weight: var(--weight-regular);
+    line-height: var(--leading);
+  }
+  & > h3 > .pieces-title { font-size: var(--display-6); font-weight: var(--weight-medium); }
+  & > h4 > .pieces-title { font-size: var(--heading-2); }
+  & > h5 > .pieces-title { font-size: var(--heading-3); }
+  & > h6 > .pieces-title { font-size: var(--heading-4); }
+
+  & > .separator {
+    margin-bottom: calc(4 * var(--u));
+
+    & > .pieces-title {
+      width: auto;
+      font-family: var(--font-mono);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+  }
+
+  /* Lo de adentro entra media unidad por lado. */
+  & > div { container-type: inline-size; padding-inline: calc(0.5 * var(--u)); }
+  /* Abierta, deja aire antes de la que sigue. */
+  &[data-open] + & { margin-top: calc(5 * var(--u)); }
+}

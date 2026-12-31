@@ -1,0 +1,5 @@
+.pieces-card {
+  padding: calc(3 * var(--u));
+  border-radius: calc(2 * var(--u));
+  background: var(--fill-0);
+}

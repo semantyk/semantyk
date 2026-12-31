@@ -21,12 +21,14 @@ import { describe, test } from "bun:test";
 import { existsSync, statSync } from "node:fs";
 import { resolve } from "node:path";
 import { isValidElement } from "react";
-import { camaraInicial, rot, unrot } from "../mgt/src/logic/camara";
+import { FOV_DEF, rot, unrot, VISTA_INICIAL } from "../mgt/src/logic/camara";
 import {
-  cuentaVentana, fogDe, lodEfectivo, ventanaReticula,
+  fogDe, lodEfectivo, puntosReticula, TOPE,
 } from "../mgt/src/logic/reticula";
 import { HiperesferaApp } from "./src/app/mgt/HiperesferaApp";
 import MgtPage from "./src/app/mgt/page";
+
+const inicio = { W: 800, H: 600, DPR: 1, fov: FOV_DEF, ...VISTA_INICIAL };
 
 const here = import.meta.dir;
 const project = await workspace.readJson<{
@@ -86,24 +88,23 @@ describe("WWW", () => {
     });
 
     test("la cámara combina ambos giros y recupera el punto original", () => {
-      const cam = { ...camaraInicial(), yaw: Math.PI / 2, pitch: Math.PI / 2 };
+      const cam = { ...inicio, yaw: Math.PI / 2, pitch: Math.PI / 2 };
       const p = rot(cam, [1, 2, 3]);
       [-2, -3, 1].forEach((v, i) => expect(p[i]).toBeCloseTo(v));
       const original = unrot(cam, p);
       [1, 2, 3].forEach((v, i) => expect(original[i]).toBeCloseTo(v));
     });
 
-    test.each([0, 1, 2, 3, 4])("retícula %iD: paneo, zoom y ventana GPU", (d) => {
-      const inicial = { ...camaraInicial(), d, faz: d === 2 };
+    test.each([0, 1, 2, 3, 4])("retícula %iD: paneo, zoom y puntos visibles", (d) => {
+      const inicial = { ...inicio, d };
       const base = { ...inicial, yaw: 0, pitch: 0 };
+      const lugares = new Float32Array(3 * TOPE);
       for (const zoom of [0.5, 2]) {
-        const cam = { ...base, zoom, panX: 1200, panY: -300 };
-        const centrada = ventanaReticula(d, { ...base, zoom });
-        const v = ventanaReticula(d, cam);
-        expect([v.ni > 1, v.nj > 1, v.nk > 1]).toEqual([d >= 1, d >= 3, d >= 2]);
-        expect(cuentaVentana(v)).toBe(cuentaVentana(centrada));
-        if (d === 0) expect(cuentaVentana(v)).toBe(1);
-        else expect(v.i0).toBeLessThan(centrada.i0);
+        const n = puntosReticula(d, { ...base, zoom, panX: 1200, panY: -300 }, lugares);
+        if (d === 0) expect(n).toBe(1);
+        else expect(n).toBeGreaterThan(1);
+        const usa = [0, 1, 2].map((e) => lugares.subarray(0, 3 * n).some((v, i) => i % 3 === e && v !== 0));
+        expect(usa).toEqual([d >= 1, d >= 3, d >= 2]);
       }
 
       for (const cam of [
@@ -111,10 +112,9 @@ describe("WWW", () => {
         { ...inicial, zoom: 1.5, focal: true, panX: 155, panY: -95 },
       ]) {
         const L = lodEfectivo(d, cam);
-        const v = ventanaReticula(d, cam, L);
-        expect(cuentaVentana(v)).toBeGreaterThan(0);
+        expect(puntosReticula(d, cam, lugares, L)).toBeGreaterThan(0);
         expect(L.uf).toBeGreaterThan(0);
-        const fog = fogDe(d, cam, L);
+        const fog = fogDe(d, cam);
         if (d > 0) expect(fog.far).toBeGreaterThan(fog.near);
         expect(Number.isFinite(fog.centro[0]) && Number.isFinite(fog.centro[2])).toBe(true);
       }

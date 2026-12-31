@@ -1,0 +1,22 @@
+.pieces-field {
+  display: grid;
+  gap: var(--u);
+
+  & > label { font-weight: var(--weight-medium); }
+
+  /* La forma de un botón, con la letra de un texto. */
+  & > input {
+    /* Un nivel más tenue que un botón, para no confundirse con él. */
+    --fill-default: var(--fill-0);
+    --fill-hover: var(--fill-1);
+    height: var(--size);
+    padding-inline: calc(1.5 * var(--u));
+    border-radius: calc(var(--size) / 2);
+    corner-shape: squircle;
+    color: var(--foreground);
+    font-size: var(--text-md);
+    cursor: text;
+
+    &::placeholder { color: var(--content-1); }
+  }
+}

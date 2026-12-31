@@ -1,0 +1,35 @@
+/* Se queda arriba al bajar. Su aire es parte de ella, para que el contenido pase por detrás. */
+.pieces-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  /* Los lados miden lo mismo: lo de en medio queda al centro de la página. */
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: var(--u);
+  padding-block: var(--edge);
+
+  & > :first-child { justify-self: start; }
+  & > :last-child { justify-self: end; }
+}
+
+/* Su alto, para lo que se acomoda debajo de ella. */
+:has(> .pieces-navbar) { --navbar-height: calc(var(--size) + 2 * var(--edge)); }
+
+/* Debajo de este ancho no caben en un renglón: las secciones bajan, de dos en dos. */
+@media (width < 37.5rem) {
+  /* Tres renglones de botones, con sus separaciones. */
+  :has(> .pieces-navbar) { --navbar-height: calc(3 * var(--size) + 2 * var(--edge) + 1.5 * var(--u)); }
+
+  .pieces-navbar {
+    grid-template-columns: 1fr auto;
+
+    & > :nth-child(2) {
+      display: grid;
+      grid-area: 2 / 1 / auto / -1;
+      grid-template-columns: auto auto;
+      justify-self: center;
+    }
+  }
+}

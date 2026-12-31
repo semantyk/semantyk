@@ -1,0 +1,8 @@
+.sound-block {
+  position: relative;
+  color: var(--content-4);
+
+  /* El grabador pone su propio negro: aquí toma el color del texto. */
+  & > [role="img"] svg { display: block; width: 100%; height: auto; color: inherit; fill: currentColor; }
+  & > .button { position: absolute; top: calc(2 * var(--u)); right: calc(2 * var(--u)); }
+}

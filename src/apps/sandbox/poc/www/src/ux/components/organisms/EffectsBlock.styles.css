@@ -1,0 +1,36 @@
+/* Las formas, con los efectos elegidos encima. */
+.effects-block-example {
+  /* Lo gradual se desvanece en el aire que tienen alrededor. */
+  --bleed: calc(4 * var(--u));
+  /* Empieza a la mitad, para comparar lo nítido con lo difuminado. */
+  --start: 50%;
+  display: grid;
+  place-items: center;
+
+  & > * { grid-area: 1 / 1; }
+  & > span { display: flex; }
+  & svg { width: calc(8 * var(--u)); height: auto; }
+  & > .gradual-blur { width: 100%; height: 100%; }
+}
+
+/* Elevado: una tarjeta que flota. */
+.effects-block-float {
+  width: calc(34 * var(--u));
+  height: calc(4 * var(--u));
+  border-radius: calc(1.5 * var(--u));
+}
+
+.effects-block-sample {
+  --bleed: calc(1.5 * var(--u));
+  --start: 50%;
+
+  & > .gradual-blur { width: calc(6 * var(--u)); height: calc(6 * var(--u)); }
+}
+
+/* La tarjeta del ejemplo, en chico. */
+.effects-block-card {
+  width: calc(7.5 * var(--u));
+  height: calc(2.75 * var(--u));
+  border-radius: calc(0.75 * var(--u));
+  background: var(--background);
+}

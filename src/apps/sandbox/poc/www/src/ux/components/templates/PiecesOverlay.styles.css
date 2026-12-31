@@ -1,0 +1,35 @@
+.pieces-overlay {
+  /* Con tamaño desde que existe: la transición lo mide antes de que se abra. */
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  overflow: auto;
+  color: inherit;
+  background: none;
+  outline: none;
+}
+
+/* Entre la página y lo que se abre encima. Está siempre, para difuminarse poco a poco al abrir y al cerrar. */
+.pieces-glass {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background: oklch(from var(--background) l c h / 64%);
+  backdrop-filter: blur(var(--blur-48));
+  transition: var(--page-duration) var(--page-ease);
+  transition-property: background, backdrop-filter, visibility;
+
+  &:not(:has(~ .pieces-overlay)) {
+    visibility: hidden;
+    background: oklch(from var(--background) l c h / 0%);
+    backdrop-filter: blur(0);
+  }
+}
+
+/* Lo de atrás no se mueve. Durante la transición no: Chrome dejaría de pintar lo que está fijo. */
+:root:has(.pieces-overlay):not(:active-view-transition) { overflow: hidden; }

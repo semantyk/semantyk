@@ -1,0 +1,22 @@
+/* Caben seis en un renglón. */
+.slider-block-sample > .slider { --length: calc(13 * var(--u)); }
+
+/* El riel a la mitad y su botón, dibujados. */
+.slider-block-preview {
+  --length: calc(12 * var(--u));
+  display: grid;
+  place-items: center;
+  width: var(--length);
+  height: var(--size-content);
+
+  &::before, &::after { content: ""; grid-area: 1 / 1; background: var(--fill-2); }
+  &::before { width: 100%; height: var(--size-radius); border-radius: var(--size-radius); }
+  &::after { width: var(--size-content); height: 100%; border-radius: 50%; background: color-mix(in srgb, var(--foreground) var(--level-1), var(--background)); }
+
+  &[data-orientation="vertical"] {
+    width: var(--size-content);
+    height: var(--length);
+    &::before { width: var(--size-radius); height: 100%; }
+    &::after { width: 100%; height: var(--size-content); }
+  }
+}

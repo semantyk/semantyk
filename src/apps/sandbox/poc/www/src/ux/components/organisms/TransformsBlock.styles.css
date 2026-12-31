@@ -1,0 +1,14 @@
+.transforms-block-example {
+  display: flex;
+
+  & > svg {
+    width: calc(8 * var(--u));
+    height: auto;
+    /* Va y vuelve, más lento que un botón para que se aprecie. */
+    animation: calc(4 * var(--duration)) var(--ease) 2 alternate;
+  }
+  &[data-animation="dissolve"] > svg { animation-name: dissolve; }
+  &[data-animation="blur"] > svg { animation-name: blur; }
+  &[data-animation="resize"] > svg { animation-name: resize; }
+  &[data-animation="translate"] > svg { animation-name: translate; }
+}

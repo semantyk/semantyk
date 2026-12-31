@@ -2,43 +2,57 @@
   navigation: auto;
 }
 
-.home-marca,
 .inicio-marca,
 #inicio {
   view-transition-name: semantyk-marca;
+  view-transition-class: stays;
 }
 
-#inicio-hueco {
-  display: block;
-  flex: 0 0 auto;
-  width: calc(var(--h) + 2 * var(--pad));
-  height: calc(var(--h) + 2 * var(--pad));
-  pointer-events: none;
-}
+/* Aquí y no con los estilos del MGT, que llegan después: la transición los mide en cuanto aparecen. */
+#inicio, .ajustes { position: fixed; top: calc(2 * var(--u)); z-index: 6; }
+#inicio { left: calc(2 * var(--u)); }
+.ajustes { right: calc(2 * var(--u)); }
+
+/* Mientras no está listo no se ve: sin sus estilos sería una lista de textos. */
+html:not(.mgt-listo) .mgt-root { visibility: hidden; }
 
 html:has(.mgt-root) {
   font-size: 16px;
-}
-
-body:has(.mgt-root) #inicio {
-  position: fixed;
-  left: var(--m);
-  top: var(--m);
-  z-index: 6;
 }
 
 ::view-transition {
   pointer-events: none;
 }
 
-::view-transition-group(semantyk-marca) {
-  animation-duration: 0.2s;
-  animation-timing-function: cubic-bezier(0.33333, 0, 0.66667, 1);
-  z-index: 100;
+/* De una página a otra: mientras una se difumina, la otra se enfoca. */
+:root {
+  --page-duration: 0.3s;
+  --page-ease: cubic-bezier(0.33333, 0, 0.66667, 1);
+  /* Empieza lento y se acelera: el desenfoque se nota mucho en los primeros niveles y casi nada en los últimos. */
+  --page-blur-ease: cubic-bezier(0.6, 0, 0.85, 0.1);
 }
 
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 0.2s;
-  animation-timing-function: cubic-bezier(0.33333, 0, 0.66667, 1);
+/* Con el nivel 100 algo grande y oscuro, como el logo, todavía se reconoce: hacen falta cuatro.
+   Al final solo queda una neblina sin formas, que se apaga para no cortarse de golpe. */
+@keyframes page-blur {
+  60% { opacity: 1; }
+  to { filter: blur(calc(4 * var(--blur-100))); opacity: 0; }
 }
+
+::view-transition-group(*) {
+  animation-duration: var(--page-duration);
+  animation-timing-function: var(--page-ease);
+}
+
+::view-transition-old(*) {
+  animation: page-blur var(--page-duration) var(--page-blur-ease) both;
+}
+
+::view-transition-new(*) {
+  animation: page-blur var(--page-duration) var(--page-blur-ease) reverse both;
+}
+
+/* Lo que está en las dos páginas solo se traslada, encima de lo demás. */
+::view-transition-group(.stays) { z-index: 1; }
+::view-transition-old(.stays) { display: none; }
+::view-transition-new(.stays) { animation: none; }

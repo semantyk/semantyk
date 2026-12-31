@@ -1,0 +1,28 @@
+@reference "@semantyk/ux/styles";
+
+.pieces-nav {
+  margin-bottom: calc(6 * var(--u));
+
+  & section { width: 100%; }
+  & section + section { margin-top: var(--u); }
+  /* Cada nivel entra media unidad. */
+  & section > div { display: flex; flex-wrap: wrap; gap: calc(0.25 * var(--u)); padding-left: calc(0.5 * var(--u)); }
+
+  & :is(h2, h3) > a { font-weight: var(--weight-semibold); }
+  & h3 > a { text-transform: uppercase; }
+  /* Las piezas van en fila hasta que hay lugar para el sidebar. */
+  @media (width < --theme(--breakpoint-xl)) { & div > a { width: auto; } }
+
+  @media (width >= --theme(--breakpoint-xl)) {
+    position: fixed;
+    inset: 0 auto 0 0;
+    display: flex;
+    flex-flow: column;
+    justify-content: safe center;
+    width: var(--sidebar);
+    margin: 0;
+    padding: var(--blur-top) var(--edge) var(--blur-bottom);
+    overflow-y: auto;
+    scrollbar-width: none;
+  }
+}

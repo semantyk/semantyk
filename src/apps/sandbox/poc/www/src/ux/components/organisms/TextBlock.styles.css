@@ -1,0 +1,15 @@
+/* Las tres familias ocupan el mismo lugar: al cambiar, nada se mueve. */
+.text-block-pangram {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  font-size: var(--heading-1);
+  text-align: center;
+  text-wrap: balance;
+
+  & p { grid-area: 1 / 1; }
+  & [aria-hidden="true"] { visibility: hidden; }
+}
+
+/* Las letras se alinean por su base, sin importar el tamaño: su caja termina ahí. */
+.text-block-letters { align-self: end; text-box: trim-both cap alphabetic; }

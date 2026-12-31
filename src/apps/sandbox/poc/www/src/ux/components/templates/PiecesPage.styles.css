@@ -1,0 +1,64 @@
+@reference "@semantyk/ux/styles";
+
+/* Cada texto calcula su interlineado con su propio tamaño. */
+@layer base {
+  .pieces, .pieces * { line-height: var(--leading); }
+}
+
+.pieces {
+  /* El mismo aire alrededor de todo. */
+  --edge: calc(2 * var(--u));
+  --sidebar: calc(26 * var(--u));
+  /* Con barra, la página se difumina arriba, detrás de ella, y abajo. */
+  --blur-top: calc(var(--navbar-height) + 3 * var(--u));
+  --blur-bottom: calc(6 * var(--u));
+  /* Lo que flota sale de la página: así queda encima de todo lo de adentro. */
+  isolation: isolate;
+  /* Ocupa al menos la ventana, para que el pie quede hasta abajo. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding: 0 var(--edge) var(--edge);
+
+  /* El lugar del sidebar, en los dos lados y en todas las páginas: así todo queda centrado e igual. */
+  @media (width >= --theme(--breakpoint-xl)) { padding-inline: calc(var(--sidebar) + var(--edge)); }
+
+  /* Una página angosta pone su `--width`. */
+  & > :is(.pieces-navbar, header, main) { width: 100%; max-width: var(--width, calc(156 * var(--u))); margin-inline: auto; }
+  & > main > :first-child { margin-top: 0; }
+
+  & > header {
+    display: flex;
+    align-items: center;
+    gap: var(--u);
+    margin-block: calc(4 * var(--u)) calc(6 * var(--u));
+  }
+
+  & > header > h1 {
+    margin-right: auto;
+    font-size: var(--display-4);
+    font-weight: var(--weight-medium);
+  }
+
+  & > footer {
+    margin-top: auto;
+    padding-top: calc(6 * var(--u));
+    /* Lo más tenue que aún se lee bien en cada modo. */
+    color: light-dark(var(--content-1), oklch(from var(--foreground) l c h / 48%));
+    font-size: var(--text-xs);
+    text-align: center;
+
+    /* En reposo, igual que el resto del pie. */
+    & > a:not(:hover, :active) { color: inherit; }
+  }
+}
+
+/* De orilla a orilla, sin salirse de la ventana: ahí difuminarían la barra del navegador. */
+.pieces::before, .pieces::after, .pieces-blur-top, .pieces-blur-bottom { position: fixed; inset-inline: 0; }
+.pieces::before, .pieces-blur-top { top: 0; height: var(--blur-top); }
+.pieces::after { bottom: 0; height: var(--blur-bottom); }
+.pieces-blur-bottom { --edge-size: var(--blur-bottom); }
+.pieces-blur-top, .pieces-blur-bottom { z-index: 1; }
+
+/* El fondo de la página, detrás de todo. Al cambiar de página no lo hay, y lo difuminado se encimaría a lo nítido. */
+.pieces::before, .pieces::after { content: ""; z-index: -1; background: var(--background); }

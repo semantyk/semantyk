@@ -1,0 +1,29 @@
+/* Una columna al centro de la pantalla. */
+.login {
+  --width: calc(48 * var(--u));
+  display: grid;
+  align-content: safe center;
+  gap: calc(4 * var(--u));
+  flex: 1;
+  padding-top: var(--edge);
+
+  & > header { display: grid; justify-items: center; gap: calc(2 * var(--u)); text-align: center; }
+  & h1 {
+    font-size: var(--heading-1);
+    font-weight: var(--weight-semibold);
+  }
+  & p { color: var(--content-1); }
+  & p > a {
+    --content-default: var(--level-3);
+    --content-hover: var(--level-4);
+    text-decoration: underline;
+    text-underline-offset: calc(0.5 * var(--u));
+  }
+
+  & > form { display: grid; gap: calc(2 * var(--u)); }
+  & [role="alert"] { text-align: center; }
+}
+
+.login-back { position: absolute; top: var(--edge); left: var(--edge); }
+
+.login-providers { display: grid; grid-template-columns: 1fr 1fr; gap: calc(2 * var(--u)); }

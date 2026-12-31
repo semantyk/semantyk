@@ -1,0 +1,21 @@
+.statements-block {
+  display: grid;
+  gap: calc(2 * var(--u));
+
+  /* En fila cuando caben las tres. */
+  @container (width >= 40rem) { grid-template-columns: repeat(3, 1fr); }
+
+  & > .pieces-card {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    place-items: center;
+    gap: calc(2 * var(--u));
+    color: var(--content-3);
+    font-size: var(--text-lg);
+    text-align: center;
+    text-wrap: balance;
+    white-space: pre-line;
+  }
+
+  & > [data-featured] { color: var(--content-4); font-size: var(--text-2xl); }
+}

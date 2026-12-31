@@ -1,0 +1,38 @@
+@reference "@semantyk/ux/styles";
+
+/* Caben las que quepan por renglón: dos en celular, tres en tableta, todas en compu. */
+.pieces-samples {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(2 * var(--u));
+  margin-top: calc(3 * var(--u));
+
+  & > li {
+    display: grid;
+    flex: 1 1 40%;
+    /* Primero toma su renglón completo; solo si aun así no cabe, se parte. */
+    min-width: fit-content;
+    grid-template-rows: 1fr auto;
+    justify-items: center;
+    gap: calc(2 * var(--u));
+
+    & > div { display: grid; align-items: center; }
+
+    @media (width >= --theme(--breakpoint-sm)) { flex-basis: 30%; }
+    @media (width >= --theme(--breakpoint-md)) { flex-basis: 0; }
+  }
+}
+
+/* El contorno se suma a cualquier fondo: aquí están los cinco. */
+.pieces-highlighted {
+  outline: var(--outline);
+  outline-offset: var(--outline-offset);
+  background: linear-gradient(
+    to right,
+    var(--fill-disabled) 0% 20%,
+    var(--fill-default) 20% 40%,
+    var(--fill-hover) 40% 60%,
+    var(--fill-selected) 60% 80%,
+    var(--fill-pressed) 80% 100%
+  );
+}
