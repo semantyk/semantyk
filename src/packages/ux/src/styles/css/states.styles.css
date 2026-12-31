@@ -1,0 +1,73 @@
+/*–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+# `states.styles.css`
+@organization: Semantyk
+@project: Ecosystem
+
+@file: This file defines the interaction states for the Semantyk design system.
+
+@created: 2026-12-30 10:16
+@modified: 2026-12-30 11:12
+
+@since: 0.1.0-alpha.50
+@version: 0.1.0-alpha.50
+
+@author: Semantyk Team
+@maintainer: Daniel Bakas <daniel@semantyk.com>
+@copyright: Semantyk © 2026
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
+
+/* Qué nivel de tinta toma cada estado, y cómo se pinta. */
+@layer components {
+  .interactive {
+    --fill-disabled: var(--fill-0);
+    --fill-default: var(--fill-1);
+    --fill-hover: var(--fill-2);
+    --fill-selected: var(--fill-3);
+    --fill-pressed: var(--fill-4);
+
+    --content-disabled: var(--level-0);
+    --content-default: var(--level-1);
+    --content-hover: var(--level-2);
+    --content-selected: var(--level-3);
+    --content-pressed: var(--level-4);
+
+    --fill: var(--fill-default);
+    --content: var(--content-default);
+    background: var(--fill);
+    color: oklch(from var(--foreground) l c h / var(--content));
+    cursor: pointer;
+    transition: var(--duration) var(--ease);
+    transition-property: background-color, color;
+
+    /* `:where`: sin él pesaría más que Hover y los demás, y no se verían sobre lo seleccionado. */
+    &:is([aria-pressed="true"], [aria-selected="true"], [aria-current], :where([aria-haspopup])[aria-expanded="true"]) {
+      --fill: var(--fill-selected);
+      --content: var(--content-selected);
+    }
+    /* `data-hover`: el mouse está sobre otro elemento enlazado con este. */
+    &[data-hover] { --fill: var(--fill-hover); --content: var(--content-hover); }
+    @media (hover: hover) {
+      &:hover { --fill: var(--fill-hover); --content: var(--content-hover); }
+    }
+    &:active { --fill: var(--fill-pressed); --content: var(--content-pressed); }
+    &:is(:disabled, [aria-disabled="true"]) {
+      --fill: var(--fill-disabled);
+      --content: var(--content-disabled);
+      cursor: default;
+    }
+    /* Highlighted: al llegar con el teclado. Se suma a cualquier estado. */
+    &:focus-visible { outline: var(--outline); outline-offset: var(--outline-offset); }
+  }
+
+  /* Sin fondo: el primer nivel llega hasta Hover. El texto no cambia. */
+  .interactive--ghost {
+    --fill-disabled: transparent;
+    --fill-default: transparent;
+    --fill-hover: var(--fill-0);
+    --fill-selected: var(--fill-1);
+    --fill-pressed: var(--fill-2);
+  }
+
+  /* Solo texto: nunca lleva fondo, cada estado cambia su luminosidad. */
+  .interactive--text { background: none; }
+}

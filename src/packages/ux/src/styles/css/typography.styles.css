@@ -1,0 +1,66 @@
+/*–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+# `typography.styles.css`
+@organization: Semantyk
+@project: Ecosystem
+
+@file: This file defines the text sizes and weights for the Semantyk design system.
+
+@created: 2026-12-30 10:16
+@modified: 2026-12-30 10:59
+
+@since: 0.1.0-alpha.50
+@version: 0.1.0-alpha.50
+
+@author: Semantyk Team
+@maintainer: Daniel Bakas <daniel@semantyk.com>
+@copyright: Semantyk © 2026
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
+
+:root {
+  --font-serif: "Libre Baskerville", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Helvetica Neue", sans-serif;
+  --font-mono: "DM Mono", "SF Mono", monospace;
+
+  --text-xs: calc(1.5 * var(--u));
+  --text-sm: calc(1.75 * var(--u));
+  --text-md: calc(2 * var(--u));
+  --text-lg: calc(2.25 * var(--u));
+  --text-xl: calc(2.5 * var(--u));
+  --text-2xl: calc(3 * var(--u));
+  --text-3xl: calc(3.75 * var(--u));
+  --text-4xl: calc(4.5 * var(--u));
+  --text-5xl: calc(6 * var(--u));
+  --text-6xl: calc(7.5 * var(--u));
+  --text-7xl: calc(9 * var(--u));
+  --text-8xl: calc(12 * var(--u));
+  --text-9xl: calc(16 * var(--u));
+
+  /* El interlineado de la letra de cada texto, en medias unidades. */
+  --leading: round(1.25em, var(--u) / 2);
+
+  --weight-extralight: 200;
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-extrabold: 800;
+}
+
+/* Seis títulos y seis encabezados: crecen con la pantalla, entre dos pasos de la escala.
+   En cualquier pantalla, el título más chico mide al menos lo que el encabezado más grande. */
+:root {
+  --display-1: round(clamp(var(--text-7xl), 10vw, var(--text-9xl)), var(--step));
+  --display-2: round(clamp(var(--text-6xl), 7.5vw, var(--text-8xl)), var(--step));
+  --display-3: round(clamp(var(--text-5xl), 5.7vw, var(--text-7xl)), var(--step));
+  --display-4: round(clamp(var(--text-4xl), 4.7vw, var(--text-6xl)), var(--step));
+  --display-5: round(clamp(var(--text-3xl), 3.8vw, var(--text-5xl)), var(--step));
+  --display-6: round(clamp(var(--text-2xl), 2.9vw, var(--text-4xl)), var(--step));
+
+  --heading-1: round(clamp(var(--text-2xl), 2.9vw, var(--text-4xl)), var(--step));
+  --heading-2: round(clamp(var(--text-xl), 2.4vw, var(--text-3xl)), var(--step));
+  --heading-3: round(clamp(var(--text-lg), 1.9vw, var(--text-2xl)), var(--step));
+  --heading-4: round(clamp(var(--text-md), 1.6vw, var(--text-xl)), var(--step));
+  --heading-5: round(clamp(var(--text-sm), 1.5vw, var(--text-lg)), var(--step));
+  --heading-6: round(clamp(var(--text-xs), 1.3vw, var(--text-md)), var(--step));
+}

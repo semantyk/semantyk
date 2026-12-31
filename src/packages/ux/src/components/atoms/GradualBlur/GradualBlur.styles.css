@@ -1,0 +1,68 @@
+@layer components {
+  .gradual-blur {
+    /* Con `--start`, empieza más adelante: antes de ahí, todo queda nítido. */
+    --from: max(var(--start, 0%), var(--fade));
+    /* Con `--bleed`, sigue más allá de su caja y se desvanece, para que no se vea dónde termina. */
+    --fade: var(--bleed, 0px);
+    /* Con `--side`, también se desvanece hacia los lados, sin salirse. */
+    --fade-x: var(--side, var(--fade));
+
+    position: relative;
+    pointer-events: none;
+
+    & > span, &::after { position: absolute; inset: calc(-1 * var(--fade)); }
+
+    /* Cada capa empieza un paso después que la anterior y difumina también lo que ella ya difuminó.
+       Las difuminaciones apiladas se suman al cuadrado: con la raíz, cada paso sube lo mismo. */
+    & > span {
+      --length: calc(100% - var(--fade) - var(--from));
+
+      backdrop-filter: blur(calc(var(--blur) / var(--layers) * sqrt(2 * var(--layer) - 1)));
+      mask-image:
+        linear-gradient(
+          var(--direction),
+          transparent calc(var(--from) + var(--length) * (var(--layer) - 1) / var(--layers)),
+          black calc(var(--from) + var(--length) * var(--layer) / var(--layers))
+        ),
+        linear-gradient(to right, transparent, black var(--fade-x) calc(100% - var(--fade-x)), transparent),
+        linear-gradient(to bottom, transparent, black var(--fade) calc(100% - var(--fade)), transparent);
+      mask-composite: intersect;
+    }
+
+    /* El tinte va encima de lo difuminado. */
+    &::after {
+      content: "";
+      background: linear-gradient(
+        var(--direction),
+        transparent var(--from),
+        oklch(from var(--background) l c h / var(--tint))
+      );
+    }
+  }
+
+  /* En la orilla de algo que se recorre. Mide `--edge-size` y se desvanece en el doble. */
+  .gradual-blur--start, .gradual-blur--end {
+    position: absolute;
+    height: var(--edge-size);
+
+    /* Va en cada capa: con transparencia en su contenedor, no tendrían qué difuminar. */
+    & > span, &::after {
+      opacity: 0;
+      animation: gradual-blur-edge linear both;
+      /* Sigue a lo que se recorre donde está, o al que se le diga. */
+      animation-timeline: var(--edge-timeline, scroll());
+    }
+  }
+
+  .gradual-blur--start {
+    top: 0;
+    & > span, &::after { animation-direction: reverse; animation-range: 0% calc(2 * var(--edge-size)); }
+  }
+
+  .gradual-blur--end {
+    bottom: 0;
+    & > span, &::after { animation-range: calc(100% - 2 * var(--edge-size)) 100%; }
+  }
+}
+
+@keyframes gradual-blur-edge { from { opacity: 1; } }

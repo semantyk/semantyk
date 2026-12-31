@@ -1,0 +1,82 @@
+@layer components {
+  .button-group {
+    --gap: calc(var(--u) / 2);
+    display: flex;
+    /* Lo que no cabe baja al siguiente renglón. */
+    flex-wrap: wrap;
+    gap: var(--gap);
+    padding: var(--gap);
+    /* Sigue la curva de sus botones. */
+    border-radius: calc(var(--size) / 2 + var(--concentric) * var(--gap));
+    corner-shape: squircle;
+
+    &[data-orientation="vertical"] { flex-direction: column; }
+    /* Con botones redondos, el grupo es una pill. */
+    &:has(.button--icon) { --concentric: 1; corner-shape: round; }
+    & .button { flex-shrink: 0; }
+
+    /* El vidrio va en una capa aparte: así sus botones también pueden difuminarlo. */
+    &:is(:not(.button-group--ghost), .button-group--floating) {
+      position: relative;
+      isolation: isolate;
+
+      &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        corner-shape: inherit;
+        backdrop-filter: var(--elevated);
+      }
+    }
+
+    &:not(.button-group--ghost) {
+      /* Como imagen, para sumarse al color de la página cuando flota. */
+      &::before { background-image: linear-gradient(var(--raised) 0 0); }
+
+      /* Cada botón es otro vidrio: no se pinta, cambia la luminosidad de lo que tiene detrás.
+         Al revés que un botón solo, cada estado se acerca un nivel a la página: 12·8·4·0 %.
+         El contraste aleja del gris medio (50 %): en claro aclara y en oscuro oscurece. */
+      & .button {
+        --fill-disabled: 1;
+        --fill-default: 1;
+        --fill-hover: calc((50 - 8) / (50 - 12));
+        --fill-selected: calc((50 - 4) / (50 - 12));
+        --fill-pressed: calc(50 / (50 - 12));
+        background: none;
+        backdrop-filter: var(--elevated) contrast(var(--fill));
+        transition-property: backdrop-filter, color;
+      }
+    }
+  }
+
+  /* Sin fondo no hay orilla que separar de los botones. */
+  .button-group--ghost:not(.button-group--floating) { padding: 0; }
+
+  /* Al abrirse, flota sobre la página. */
+  .button-group--floating {
+    /* Su aire rodea al botón: lo cubre completo al abrirse encima. */
+    min-width: calc(var(--anchor-width) + 2 * var(--gap));
+    max-width: var(--available-width);
+    max-height: var(--available-height);
+    /* Aquí, en cambio, se recorre. */
+    flex-wrap: nowrap;
+    overflow: auto;
+    scrollbar-width: none;
+    outline: none;
+
+    /* Tinte del color de la página: lo de atrás se nota sin estorbar al texto. Sin fondo, la mitad. */
+    --tint: 64%;
+    &.button-group--ghost { --tint: 32%; }
+    &::before { background-color: oklch(from var(--background) l c h / var(--tint)); }
+  }
+
+  .button-group-surface {
+    outline: none;
+    /* Todavía no está en su lugar. */
+    &[data-starting-style] { opacity: 0; }
+    /* Sin espacio para alinearse, abre arriba o abajo del botón. */
+    &:is([data-side="top"], [data-side="bottom"]) { margin-block: calc(var(--u) / 2); }
+  }
+}

@@ -1,0 +1,84 @@
+/*–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+# `effects.styles.css`
+@organization: Semantyk
+@project: Ecosystem
+
+@file: This file defines the blur and shadow effects for the Semantyk design system.
+
+@created: 2026-12-30 17:20
+@modified: 2026-12-30 17:20
+
+@since: 0.1.0-alpha.50
+@version: 0.1.0-alpha.50
+
+@author: Semantyk Team
+@maintainer: Daniel Bakas <daniel@semantyk.com>
+@copyright: Semantyk © 2026
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
+
+/* De nada (0) a todo (100), de 4 en 4, como los grises. Cada nivel suma un paso. */
+:root {
+  --blur-0: calc(0 * var(--step));
+  --blur-4: calc(1 * var(--step));
+  --blur-8: calc(2 * var(--step));
+  --blur-12: calc(3 * var(--step));
+  --blur-16: calc(4 * var(--step));
+  --blur-20: calc(5 * var(--step));
+  --blur-24: calc(6 * var(--step));
+  --blur-28: calc(7 * var(--step));
+  --blur-32: calc(8 * var(--step));
+  --blur-36: calc(9 * var(--step));
+  --blur-40: calc(10 * var(--step));
+  --blur-44: calc(11 * var(--step));
+  --blur-48: calc(12 * var(--step));
+  --blur-52: calc(13 * var(--step));
+  --blur-56: calc(14 * var(--step));
+  --blur-60: calc(15 * var(--step));
+  --blur-64: calc(16 * var(--step));
+  --blur-68: calc(17 * var(--step));
+  --blur-72: calc(18 * var(--step));
+  --blur-76: calc(19 * var(--step));
+  --blur-80: calc(20 * var(--step));
+  --blur-84: calc(21 * var(--step));
+  --blur-88: calc(22 * var(--step));
+  --blur-92: calc(23 * var(--step));
+  --blur-96: calc(24 * var(--step));
+  --blur-100: calc(25 * var(--step));
+
+  /* La separación de la sombra: baja lo mismo que su nivel de difuminación y se dispersa el doble.
+     Su opacidad va en el color: `box-shadow: var(--shadow-24) var(--fill-4)`. */
+  --shadow-0: 0 var(--blur-0) calc(2 * var(--blur-0));
+  --shadow-4: 0 var(--blur-4) calc(2 * var(--blur-4));
+  --shadow-8: 0 var(--blur-8) calc(2 * var(--blur-8));
+  --shadow-12: 0 var(--blur-12) calc(2 * var(--blur-12));
+  --shadow-16: 0 var(--blur-16) calc(2 * var(--blur-16));
+  --shadow-20: 0 var(--blur-20) calc(2 * var(--blur-20));
+  --shadow-24: 0 var(--blur-24) calc(2 * var(--blur-24));
+  --shadow-28: 0 var(--blur-28) calc(2 * var(--blur-28));
+  --shadow-32: 0 var(--blur-32) calc(2 * var(--blur-32));
+  --shadow-36: 0 var(--blur-36) calc(2 * var(--blur-36));
+  --shadow-40: 0 var(--blur-40) calc(2 * var(--blur-40));
+  --shadow-44: 0 var(--blur-44) calc(2 * var(--blur-44));
+  --shadow-48: 0 var(--blur-48) calc(2 * var(--blur-48));
+  --shadow-52: 0 var(--blur-52) calc(2 * var(--blur-52));
+  --shadow-56: 0 var(--blur-56) calc(2 * var(--blur-56));
+  --shadow-60: 0 var(--blur-60) calc(2 * var(--blur-60));
+  --shadow-64: 0 var(--blur-64) calc(2 * var(--blur-64));
+  --shadow-68: 0 var(--blur-68) calc(2 * var(--blur-68));
+  --shadow-72: 0 var(--blur-72) calc(2 * var(--blur-72));
+  --shadow-76: 0 var(--blur-76) calc(2 * var(--blur-76));
+  --shadow-80: 0 var(--blur-80) calc(2 * var(--blur-80));
+  --shadow-84: 0 var(--blur-84) calc(2 * var(--blur-84));
+  --shadow-88: 0 var(--blur-88) calc(2 * var(--blur-88));
+  --shadow-92: 0 var(--blur-92) calc(2 * var(--blur-92));
+  --shadow-96: 0 var(--blur-96) calc(2 * var(--blur-96));
+  --shadow-100: 0 var(--blur-100) calc(2 * var(--blur-100));
+}
+
+/* Fondo elevado: un vidrio que deja ver, difuminado, lo que tiene detrás. */
+:root {
+  --elevated: blur(var(--blur-8));
+  --raised: oklch(from var(--foreground) l c h / 12%);
+  /* Lo que se abre sobre la página lleva además su color: lo de atrás se nota sin estorbar al texto. */
+  --floating: linear-gradient(var(--raised) 0 0) oklch(from var(--background) l c h / 64%);
+}

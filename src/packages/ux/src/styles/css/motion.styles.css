@@ -1,0 +1,32 @@
+/*–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+# `motion.styles.css`
+@organization: Semantyk
+@project: Ecosystem
+
+@file: This file defines the motion for the Semantyk design system.
+
+@created: 2026-12-30 10:16
+@modified: 2026-12-30 10:16
+
+@since: 0.1.0-alpha.50
+@version: 0.1.0-alpha.50
+
+@author: Semantyk Team
+@maintainer: Daniel Bakas <daniel@semantyk.com>
+@copyright: Semantyk © 2026
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
+
+:root {
+  --duration: 0.15s;
+  /* Crecer se nota más que cambiar de color: dura un poco más. */
+  --duration-resize: 0.2s;
+  --ease: ease;
+
+  @media (prefers-reduced-motion: reduce) { --duration-resize: 0s; }
+}
+
+/* Transformaciones: cómo se va algo. Al revés, cómo llega. */
+@keyframes dissolve { to { opacity: 0; } }
+@keyframes blur { to { filter: blur(var(--blur-20)); } }
+@keyframes resize { to { scale: 0; } }
+@keyframes translate { to { translate: 50%; } }

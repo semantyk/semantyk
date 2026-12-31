@@ -6,7 +6,7 @@
 @file: This file reads the system theme and applies a manual choice.
 
 @created: 2026-09-28 10:20
-@modified: 2026-09-29 10:10
+@modified: 2026-12-30 10:59
 
 @since: 0.1.0-alpha.50
 @version: 0.1.0-alpha.50
@@ -20,13 +20,8 @@ export type Theme = "light" | "dark";
 
 const DARK_SCHEME_QUERY = "(prefers-color-scheme: dark)";
 
-function isBrowser() {
-  return typeof document !== "undefined";
-}
-
 /** Resolved theme from the system color scheme. */
 export function systemTheme(): Theme {
-  if (!isBrowser()) return "light";
   return window.matchMedia(DARK_SCHEME_QUERY).matches ? "dark" : "light";
 }
 
@@ -35,7 +30,6 @@ export function systemTheme(): Theme {
  * after light-dark() tokens change. Recreating the body box refreshes them.
  */
 export function restyleThemeColors() {
-  if (!isBrowser() || !document.body) return;
   const x = window.scrollX;
   const y = window.scrollY;
   const body = document.body;
@@ -43,7 +37,8 @@ export function restyleThemeColors() {
   body.style.display = "none";
   void body.offsetHeight;
   body.style.display = previous;
-  window.scrollTo(x, y);
+  // `instant`: con scroll suave, la página regresaría hasta arriba.
+  window.scrollTo({ left: x, top: y, behavior: "instant" });
 }
 
 /** Notifies on system color-scheme changes; returns the unsubscribe function. */
@@ -62,17 +57,22 @@ export function subscribeSystemTheme(onChange: () => void) {
  * Colors themselves live in themes.styles.css (`light-dark()`).
  */
 export function applyThemeChoice(choice: Theme | null) {
-  if (!isBrowser()) return;
+  if (choice === pageThemeChoice()) return;
   const root = document.documentElement;
   if (choice) root.dataset.theme = choice;
   else delete root.dataset.theme;
   restyleThemeColors();
 }
 
+/** The manual choice, or `null` when the page follows the system. */
+export function pageThemeChoice(): Theme | null {
+  const choice = document.documentElement.dataset.theme;
+  return choice === "light" || choice === "dark" ? choice : null;
+}
+
 /** Theme on screen: the manual choice, or the system when there is none. */
 export function pageTheme(): Theme {
-  const choice = document.documentElement.dataset.theme;
-  return choice === "light" || choice === "dark" ? choice : systemTheme();
+  return pageThemeChoice() ?? systemTheme();
 }
 
 /** Notifies when the manual choice or the system scheme changes. */

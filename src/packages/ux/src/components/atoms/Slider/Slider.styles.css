@@ -1,0 +1,48 @@
+@layer components {
+  /* Mide lo que un botón de su tamaño: el botón redondo es su ícono y el riel, su radio. */
+  .slider {
+    --length: calc(24 * var(--u));
+    width: var(--length);
+    max-width: 100%;
+    height: var(--size);
+
+    &[data-orientation="vertical"] { width: var(--size); height: var(--length); }
+  }
+
+  .slider-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .slider-track {
+    width: 100%;
+    height: var(--size-radius);
+    border-radius: var(--size-radius);
+    background: var(--fill-1);
+
+    &[data-orientation="vertical"] { width: var(--size-radius); height: 100%; }
+  }
+
+  .slider-indicator, .slider-thumb {
+    /* Sólido: no deja ver el riel. */
+    background: color-mix(in srgb, var(--foreground) var(--level), var(--background));
+    transition: background-color var(--duration) var(--ease);
+  }
+
+  /* Lo recorrido va a la mitad del botón, en cualquier estado. */
+  .slider-indicator { --level: calc(var(--content) / 2); border-radius: inherit; }
+
+  .slider-thumb {
+    --level: var(--content);
+    width: var(--size-content);
+    height: var(--size-content);
+    border-radius: 50%;
+
+    &:has(:focus-visible) { outline: var(--outline); outline-offset: var(--outline-offset); }
+  }
+}

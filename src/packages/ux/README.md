@@ -18,32 +18,20 @@
 
 # `@semantyk/ux`
 
-Reusable design-system package: φ-based CSS tokens, light/dark themes, and primitives.
+Sistema de diseño de Semantyk. Los módulos (Identidad, MGT…) lo extienden, no lo reemplazan.
 
-```ts
+```tsx
 import "@semantyk/ux/styles";
-import { Button, buttonVariants } from "@semantyk/ux/components/atoms/Button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@semantyk/ux/components/atoms/Select";
-import {
-  applyTheme,
-  DARK_SCHEME_QUERY,
-  nextTheme,
-  subscribeSystemTheme,
-  systemTheme,
-  type Theme,
-} from "@semantyk/ux/lib/theme";
-import { GRAY_COUNT, HUES, NEUTRALS } from "@semantyk/ux/lib/palette";
-import { cn } from "@semantyk/ux/lib/utils";
+import { Button } from "@semantyk/ux/components/atoms/Button/Button";
+import { ButtonGroup } from "@semantyk/ux/components/molecules/ButtonGroup/ButtonGroup";
 ```
 
-- `@semantyk/ux/styles` — Tailwind v4 entry with every token and theme. Individual layers: `@semantyk/ux/styles/{scale,colors,themes}.styles.css`.
-- Themes apply through `data-theme="light|dark"` on `<html>` (`applyTheme` also toggles `.dark`); Tailwind's `dark:` variant follows it.
-- `@semantyk/ux/styles/puml/*` — PlantUML skin for the docs diagrams.
+- `src/styles/css`: `scale` (unidad de 8 px y tamaños), `colors` (tinta y grises), `themes` (claro y oscuro),
+  `typography`, `shape`, `effects`, `motion`, `states` (Default, Hover…) y `base` (el documento).
+- `src/components`: una carpeta por componente, con su estilo y su lógica. El comportamiento es de Base UI.
+- `src/lib` y `src/types`: el tema, y los nombres de tamaños y niveles.
+- `src/styles/puml`: el estilo de los diagramas de la documentación.
 
-Showcase: `@semantyk/www` → `/identity`.
+El tema sigue al sistema; `data-theme="light"` o `"dark"` en `<html>` lo fija.
+
+Se ve en `@semantyk/www` → `/identity`.

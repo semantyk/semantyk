@@ -1,0 +1,30 @@
+/*–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––
+# `shape.styles.css`
+@organization: Semantyk
+@project: Ecosystem
+
+@file: This file defines the outlines for the Semantyk design system.
+
+@created: 2026-12-30 10:16
+@modified: 2026-12-30 10:16
+
+@since: 0.1.0-alpha.50
+@version: 0.1.0-alpha.50
+
+@author: Semantyk Team
+@maintainer: Daniel Bakas <daniel@semantyk.com>
+@copyright: Semantyk © 2026
+–––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
+
+/* Cuántas veces suma el hueco a su radio un fondo, para que el hueco no cambie en la esquina:
+   una alrededor de un círculo, y dos de un squircle, que llega más a la punta. */
+:root {
+  --concentric: 2;
+  @supports not (corner-shape: squircle) { --concentric: 1; }
+}
+
+/* Contorno de Highlighted. */
+:root {
+  --outline: var(--step) solid var(--fill-4);
+  --outline-offset: var(--step);
+}

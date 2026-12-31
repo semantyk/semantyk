@@ -1,0 +1,33 @@
+@layer components {
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--size-gap);
+    height: var(--size);
+    padding-inline: var(--size-padding);
+    /* Squircle al máximo; donde no existe, queda la pill. */
+    border-radius: calc(var(--size) / 2);
+    corner-shape: squircle;
+    font-size: var(--size-text);
+    font-weight: var(--weight-medium);
+    line-height: var(--size-content);
+    white-space: nowrap;
+
+    &:not(.interactive--ghost) { backdrop-filter: var(--elevated); }
+    & svg {
+      width: var(--size-content);
+      height: auto;
+      /* Tinta sólida, y su nivel sobre el ícono completo: donde se cruzan los trazos no se oscurece. */
+      color: var(--foreground);
+      opacity: var(--content);
+      transition: opacity var(--duration) var(--ease);
+    }
+  }
+
+  .button--icon {
+    width: var(--size);
+    padding: 0;
+    corner-shape: round;
+  }
+}

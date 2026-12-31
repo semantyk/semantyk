@@ -16,54 +16,13 @@
 @copyright: Semantyk © 2026
 –––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––––*/
 
-/*
- * Role names follow shadcn/ui. Base roles differ per theme; the rest derive
- * from them. light-dark() follows the system. A data-theme choice pins it.
- */
-
+/* Sigue al sistema; `data-theme` lo fija. Aún sin colores: solo blanco, negro y sus niveles de tinta. */
 :root {
   color-scheme: light dark;
 
-  /* Light: paper, then one gray-step down per level in front of it. */
-  --theme-light-background: var(--paper);
-  --theme-light-surface: oklch(from var(--theme-light-background) calc(l - var(--gray-step)) c h);
-  --theme-light-card: oklch(from var(--theme-light-surface) calc(l - var(--gray-step)) c h);
-
-  /* Dark: obsidian. Surface rises by --soft-l; card rises one gray-step from the surface. */
-  --theme-dark-background: var(--obsidian);
-  --theme-dark-surface: oklch(from var(--theme-dark-background) calc(l + var(--soft-l)) c h);
-  --theme-dark-card: oklch(from var(--theme-dark-surface) calc(l + var(--gray-step)) c h);
-
-  --background: light-dark(var(--theme-light-background), var(--theme-dark-background));
-  --surface-raised: light-dark(var(--theme-light-surface), var(--theme-dark-surface));
-  --card: light-dark(var(--theme-light-card), var(--theme-dark-card));
-  --foreground: light-dark(var(--ink-dark), var(--paper-light));
-  --primary: light-dark(var(--apricot-dark), var(--apricot-light));
-  --muted-foreground: light-dark(var(--gray-16), var(--gray-5));
-  --destructive: light-dark(var(--wine-dark), var(--wine-light));
-  --border: light-dark(
-    color-mix(in oklch, var(--stone-dark) 20%, transparent),
-    color-mix(in oklch, var(--paper-light) 16%, transparent)
-  );
-
-  --card-foreground: var(--foreground);
-  --popover: var(--card);
-  --popover-foreground: var(--foreground);
-  --primary-foreground: var(--ink-dark);
-  --secondary: var(--surface-raised);
-  --secondary-foreground: var(--foreground);
-  --muted: var(--surface-raised);
-  --accent: var(--surface-raised);
-  --accent-foreground: var(--foreground);
-  --destructive-foreground: var(--paper-light);
-  --input: var(--border);
-  --ring: var(--primary);
+  --background: light-dark(white, black);
+  --foreground: light-dark(black, white);
 }
 
-[data-theme="light"] {
-  color-scheme: light;
-}
-
-[data-theme="dark"] {
-  color-scheme: dark;
-}
+[data-theme="light"] { color-scheme: light; }
+[data-theme="dark"] { color-scheme: dark; }

@@ -10,7 +10,8 @@
     "./styles/puml/*": "./src/styles/puml/*",
     "./styles/*": "./src/styles/css/*",
     "./components/*": "./src/components/*.tsx",
-    "./lib/*": "./src/lib/*.ts"
+    "./lib/*": "./src/lib/*.ts",
+    "./types/*": "./src/types/*.ts"
   },
   "scripts": {
     "typecheck": "tsc --noEmit"

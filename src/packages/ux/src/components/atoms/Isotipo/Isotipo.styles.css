@@ -1,0 +1,4 @@
+/* El logo mide 11 trazos y su botón 13: queda un trazo de aire alrededor. */
+@layer components {
+  .isotipo { --size-content: round(var(--size) * 11 / 13, var(--step)); }
+}

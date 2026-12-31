@@ -1,0 +1,9 @@
+@layer components {
+  .separator {
+    display: flex;
+    align-items: center;
+    gap: calc(2 * var(--u));
+
+    &::before, &::after { content: ""; flex: 1; border-top: 1px solid var(--fill-4); }
+  }
+}
