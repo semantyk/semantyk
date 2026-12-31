@@ -1,7 +1,7 @@
 import { HS as montaje } from "../logic/vivo.js";
-import { boton, campo, flota, bloque } from "./atoms/boton.js";
+import { boton, campo, flota, bloque, opcion } from "./atoms/boton.js";
 import { unaForma } from "./molecules/forma.js";
-import { selector as armaSelect, marca } from "./molecules/select.js";
+import { eleccion, marca, selector as armaSelect } from "./molecules/select.js";
 import { instalarGestos } from "./organisms/gestos.js";
 import { instalarListas } from "./organisms/listas.js";
 import { instalarEspacio } from "./organisms/espacio.js";
@@ -22,20 +22,19 @@ HS.unaForma = unaForma;
 HS.DIM = ["Foco", "Flujo", "Faz", "Volumen", "Hipervolumen"];
 HS.nomEsp = d => HS.DIM[d] ?? d + "D";
 HS.seccion = n => `<span class="grupo" role="presentation">${n}D</span>`;
-HS.opsD = () => HS.DIM.map((d, n) => `${HS.seccion(n)}<div class="sec"><button data-d="${n}" role="menuitem">${d}</button></div>`).join("");
-HS.opsH = A => HS.DIM.map((_, n) => `<div class="sec"><button data-d="${n}" role="menuitem">${n}D</button>` + HS.arbol(n).filter(([D]) => !HS.desciende(D, A) && !HS.sinForma(D))
-  .map(([D, h]) => `<button data-he="${D.k}" role="menuitem" style="--n:${h + 1}">${HS.nombreDe(D)}</button>`).join("") + "</div>").join("");
-HS.heredaDe = A => HS.padreDe(A) ? HS.nombreDe(HS.padreDe(A)) : A.m != null ? A.m + "D" : "Metaforma";
-HS.opsF = (lim, txt, no) => HS.DC.filter(F => !F.gone && !HS.sinForma(F.tri) && F.tri.m != null && lim != null && F.tri.m <= lim && (!txt || HS.escribe(F.tri.k)) && F.tri.k !== no).map(F => F.tri)
-  .sort((a, b) => a.m - b.m || HS.nombreDe(a).localeCompare(HS.nombreDe(b), "es"))
-  .map((D, i, L) => (!i || D.m !== L[i - 1].m ? (i ? "</div>" : "") + `${HS.seccion(D.m)}<div class="sec">` : "") + HS.renglonM(D) + (i === L.length - 1 ? "</div>" : "")).join("");
-HS.opsR = m => (HS.nombres(m) || []).map((n, j) => `<button data-papel="${j}" role="menuitem">${n}</button>`).join("");
+HS.opsD = () => HS.DIM.map((d, n) => `${HS.seccion(n)}<div class="sec">${opcion(`data-d="${n}"`, d, HS.ICO_DIM[n])}</div>`).join("");
+HS.opsF = (txt, no) => HS.galerias({ va: D => !HS.sinForma(D) && HS.seDibuja(D) && D.k !== no && (!txt || HS.escribe(D.k)) });
+HS.opsR = m => (HS.nombres(m) || []).map((n, j) => opcion(`data-papel="${j}"`, n)).join("");
 HS.valsDe = m => { const V = HS.valores(m); if (V) return V; if (!HS.escribe(m)) return null; const S = new Set; for (const F of HS.TC) if (!F.gone) for (const A of HS.nodos(F.tri)) if (HS.llevaLetra(A)) { const v = HS.valor(A); if (v) S.add(v); } return S.size ? [...S].map(v => [v, HS.signif(v)]) : null; };
-HS.opsV = m => (HS.valsDe(m) || []).map(([v, g]) => `<button data-v="${HS.esc(v).replace(/"/g, "&quot;")}" role="menuitem"><b>${HS.esc(v)}</b>${HS.esc(g)}</button>`).join("");
-HS.nombreDe = A => (A.def ? A.t : A.m == null ? "" : A.r ? HS.nombres(A.up.m)?.[A.m] : HS.meta(A.m)?.[1]) || "Metaforma";
+HS.opsV = m => (HS.valsDe(m) || []).map(([v, g]) => opcion(`data-v="${HS.esc(v).replace(/"/g, "&quot;")}"`, `<b>${HS.esc(v)}</b>${HS.esc(g)}`)).join("");
+HS.nombreDe = A => (A.def ? A.t : A.m == null ? "" : A.r ? HS.nombres(A.up.m)?.[A.m] : HS.meta(A.m)?.[1]) || "Forma";
 HS.raiz = A => A.up ? HS.raiz(A.up) : A;
-HS.limDe = A => HS.enCanvas() || HS.raiz(A).def ? Infinity : HS.ESP.d;
 HS.pliega = (el, v) => { el.classList.toggle("fuera", !v); el.inert = !v; };
+/** Cambia algo sin animarse: queda en su lugar final de una vez. */
+HS.deGolpe = (el, cambia) => {
+  el.classList.add("ya");
+  try { cambia(); void el.offsetWidth; } finally { el.classList.remove("ya"); }
+};
 HS.deforma = (fc, ab) => { fc.classList.toggle("deforma", !ab); fc.setAttribute("aria-expanded", ab); for (const f of fc.querySelectorAll(":scope>.der,:scope>.izq>.flanco")) f.inert = !ab; };
 HS.fondo = (fc, t) => { if (t.closest(".forma") !== fc) return false; const c = t.closest("button,label,.sel");
   return !c || fc.classList.contains("deforma") && !c.matches(".pide") && !!c.closest(".meta"); };
@@ -67,24 +66,24 @@ instalarDemos(HS);
 
 const focos = { 1: lista(1, HS.I1), 2: lista(2, HS.FC) };
 HS.L3 = lista(3, HS.TC);
-HS.L4 = lista(4, HS.DC, () => { const D = HS.nodo(null); return Object.assign(D, { def: true, k: "m" + D.id, he: null }); });
 const prueba = e => e >= 3 && e <= 8 && HS.PRUEBA[e] ? +e : 8;
 HS.carga = e => {
  HS.SB.e = prueba(e);
  const { d, F = () => [] } = HS.PRUEBA[HS.SB.e], fila = T => HS.tri(HS.foco("", 1), T);
  for (const G of HS.TC) if (!G.gone) HS.T3.fuera(G);
- HS.vacia(HS.DC); HS.L4.nuevo(HS.metaformas(HS.METAFORMAS).map(fila), false);
+ HS.vacia(HS.DC); HS.DC.push(...HS.metaformas(HS.METAFORMAS).map(fila));
  HS.ponEsp(d ?? HS.ESP.d, d != null);
  HS.run4 = false; HS.a4 = 0;
- HS.L3.nuevo(F().map(fila), false); HS.L4.mas(); HS.L3.mas();
- Object.assign(HS.VT, HS.VISTA, { fovEle: false, camEle: false });
+ HS.L3.nuevo(F().map(fila), false); HS.L3.mas();
+ Object.assign(HS.VT, HS.VISTA);
  HS.ponOr(); HS.ponFov(); HS.asienta(); $("lista3").scrollTo(0, 0);
- HS.pintaRepresentacion(HS.VT.rp);
+ HS.ponRp();
 };
-const or = $("or").querySelector("button"), opciones = $("or").querySelector(".menu"), ic = k => "ti ti-" + HS.GEO.ORIENTA[k][2];
-opciones.innerHTML = HS.GEO.ORIENTA.map(([n], k) => `<button data-or="${k}" role="menuitem"><i class="${ic(k)}"></i>${n}</button>`).join("");
-HS.ponOr = () => { rotulo(or, "Disposición", ic(HS.VT.ro)); marca(opciones, "or", HS.VT.ro); };
-selector(or, opciones, d => { HS.VT.ro = +d.or; HS.ponOr(); });
+const orientacion = eleccion(HS, "or", "or", "Disposición", HS.GEO.ORIENTA.map(([n, , i]) => [n, i]), k => { HS.VT.ro = k; HS.ponOr(); });
+HS.ponOr = () => orientacion(HS.VT.ro);
+const representacion = eleccion(HS, "rp", "rp", "Representación",
+ [["Desagregada", "circles"], ["Agregada", "playstation-circle"], ["Unificada", "circle"]], k => { HS.VT.rp = k; HS.ponRp(); });
+HS.ponRp = () => { representacion(HS.VT.rp); HS.T3.indenta(HS.VT.rp === 0); };
 const ex = $("ex").querySelector("button"), pruebas = $("exP");
 selector(ex, pruebas, ({ e }) => { if (prueba(e) !== HS.SB.e) HS.conFunde(() => { HS.carga(e); HS.sbPinta(); }); });
 HS.enCero = () => HS.enCanvas() || HS.tab === 3 && HS.SB.e > 0;

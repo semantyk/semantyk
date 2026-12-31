@@ -1,45 +1,83 @@
-/* Molécula select morph + menú — anatomía alineada a shadcn Select
-   (data-slot=select-trigger|select-content|select-item) sin romper morph. */
+/* Botón que abre un menú. Cómo crece y se encoge es de la UX: `resize`. */
 .sel{position:relative;transition:opacity calc(var(--dis)/2) var(--e) calc(var(--dis)/2)}
-.opr .sel>button{height:var(--ht);padding:var(--pt);font:400 var(--fs) system-ui,sans-serif}
-.sel>button.si,.sel>button.no,.sel>button.medio{color:var(--text);background:hsl(var(--h) 40% 50% / var(--b1))}
-.sel>button.si:hover,.sel>button.no:hover,.sel>button.medio:hover{background:hsl(var(--h) 40% 50% / var(--b2))}.sel>button.si:active,.sel>button.no:active,.sel>button.medio:active{background:rgb(var(--ink) / var(--b3));color:var(--mu-pc)}
-.sel>button.si{--h:140}.sel>button.no{--h:0}.sel>button.medio{--h:38}
+.opr .sel>button{height:var(--ht);padding:var(--pt);font:400 var(--fs)/1 var(--font-sans)}
+.sel>button.si,.sel>button.no,.sel>button.medio{color:var(--text);background:hsl(var(--tono) 40% 50% / var(--b1))}
+.sel>button.si:hover,.sel>button.no:hover,.sel>button.medio:hover{background:hsl(var(--tono) 40% 50% / var(--b2))}
+.sel>button.si{--tono:140}.sel>button.no{--tono:0}.sel>button.medio{--tono:38}
 
-/* Popup / list — SelectContent + SelectItem */
-.menu,[data-slot=select-content]{
-  --base:var(--b0);--prs:var(--bg);display:none;flex-direction:column;gap:var(--gap);padding:var(--pt);box-sizing:border-box;
-  position:absolute;inset:0 auto auto 0;transform-origin:0 0;width:max-content;
-  border-radius:inherit;corner-shape:inherit;scrollbar-width:thin;scrollbar-color:rgb(var(--ink) / var(--sc)) transparent;
-  outline:none
+/* Lista del menú y sus opciones. */
+.menu{
+  display:none;flex-direction:column;gap:var(--gap);padding:var(--pad);box-sizing:border-box;
+  position:absolute;inset:0 auto auto 0;width:max-content;
+  scrollbar-width:none;outline:none
 }
-.menu:focus-visible,[data-slot=select-content]:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
-html:not([data-foco=tab]) .menu:focus-visible,
-html:not([data-foco=tab]) [data-slot=select-content]:focus-visible{outline:none}
-.menu.abierto,[data-slot=select-content].abierto{display:flex;overflow-x:hidden;overflow-y:auto}
-.menu>*,[data-slot=select-content]>*{flex:none}
-.menu button,[data-slot=select-item]{justify-content:flex-start}
-.menu .ti,[data-slot=select-item] .ti{font-size:var(--ic);width:var(--ic);text-align:center}
-.menu b,[data-slot=select-item] b{font-weight:400;font-size:var(--fs);width:var(--ic);text-align:center;color:var(--text)}
-.menu>:is(.grupo,.tit),[data-slot=select-content]>:is(.grupo,.tit){padding:var(--pt);font-size:var(--fs2);color:var(--muted)}
-.menu>.sec,[data-slot=select-content]>.sec{display:flex;flex-direction:column;gap:var(--gap);padding:var(--pt);border-radius:var(--rs)}
-.menu [hidden],[data-slot=select-content] [hidden]{display:none}
-.menu>.grupo+.sec,[data-slot=select-content]>.grupo+.sec{margin-top:calc(-1*var(--gap))}
+.menu:focus-visible{outline:var(--outline);outline-offset:calc(-1 * var(--outline-offset))}
+html:not([data-foco=tab]) .menu:focus-visible{outline:none}
+.menu.abierto{display:flex;overflow-x:hidden;overflow-y:auto}
+.menu>*{flex:none}
+.menu button{justify-content:flex-start}
+.menu .ti{font-size:var(--ic);width:var(--ic);text-align:center}
+.menu b{font-weight:400;font-size:var(--fs);width:var(--ic);text-align:center;color:var(--text)}
+/* El título, más cerca de sus filas que de las de arriba. */
+.menu :is(.grupo,.tit){padding:var(--pt) var(--pt) var(--gap);font-size:var(--fs2);color:var(--muted);text-transform:uppercase}
+.menu>.sec{display:flex;flex-direction:column;gap:var(--gap)}
 
-/* Trigger morph */
-.sel.morph{display:inline-flex;width:var(--h);height:var(--h);border-radius:var(--rc);overflow:hidden}
-.sel.morph.meta,.sel.morph.vals,.opr .sel.morph{width:auto;height:auto;min-height:var(--ht)}
+.sel.morph{display:inline-flex}
+.sel.morph.meta,.sel.morph.vals,.opr .sel.morph{min-height:var(--ht)}
 .sel.morph.meta,.sel.morph.meta>button,.sel.morph.vals{border-radius:var(--rpill);corner-shape:round}
 .opr .sel.morph>button,.sel.morph.meta>button,.sel.morph.vals>button{width:auto;height:var(--ht);padding:var(--pt)}
-.sel.morph>button,[data-slot=select-trigger]{flex:none;background:transparent}
-.sel.morph:hover>button{color:var(--mu-hc)}
-.sel.morph:active>button{color:var(--mu-pc)}
-body>.sel.morph.suelto{position:fixed;z-index:8;margin:0;--base:var(--b0);--prs:var(--bg);border-radius:var(--rpt)}
-/* Listas con .sec (no regulador): radio de menú. Regulador → pill en regula.css. */
-body>.sel.morph.suelto:has(.menu>.sec):not(:has(.regula)){border-radius:var(--rm)}
-.sel.suelto>button,.viajando{visibility:hidden;pointer-events:none}
-.sel.morphing>.menu{overflow:hidden;pointer-events:none}
-.sel>.viaje{position:absolute;translate:-50% -50%;z-index:1;pointer-events:none;
- color:var(--text);line-height:1;white-space:nowrap;font-size:var(--fs)}
-.sel>.viaje.ti{font-size:var(--ic)}
-.morph-hueco{display:inline-flex;flex:none;pointer-events:none;visibility:hidden}
+.sel.morph>button{flex:none}
+/* El menú abierto y su botón son el mismo: mientras uno se ve, el otro no. */
+.sel.abierto>button{visibility:hidden}
+
+/* La caja del menú abierto. Concéntrica con sus filas, como un grupo de botones. */
+.suelto{
+  --fila:calc(var(--ht) / 2);
+  position:fixed;z-index:8;
+  border-radius:calc(var(--fila) + var(--concentric) * var(--pad));corner-shape:squircle;
+  /* Si la lista no cabe, se difumina donde sigue. */
+  --edge-size:calc(6 * var(--u));--edge-timeline:--lista;timeline-scope:--lista;
+}
+/* Lo que tapa se nota sin estorbar. El vidrio va detrás de la lista: dentro de ella, no se podría difuminar con sus filas. */
+.suelto::before{
+  content:'';position:absolute;inset:0;border-radius:inherit;corner-shape:inherit;
+  background:var(--floating);backdrop-filter:var(--elevated);
+}
+.suelto>.menu{border-radius:inherit;corner-shape:inherit;scroll-timeline:--lista;scroll-padding-block:var(--edge-size)}
+.suelto>.menu button{border-radius:var(--fila)}
+/* Al ras de la orilla. A los lados se desvanece antes de la curva, donde tomaría color de afuera;
+   lo poco que queda de ella a esa distancia es su propio redondeo. */
+.suelto>.gradual-blur{
+  --side:var(--u);
+  inset-inline:var(--side);transition:height var(--duration) var(--ease);
+  @starting-style{height:0}
+  &>span{border-radius:inherit}
+}
+.suelto>.gradual-blur--start{border-radius:var(--fila) var(--fila) 0 0 / calc(var(--u) / 4)}
+.suelto>.gradual-blur--end{border-radius:0 0 var(--fila) var(--fila) / calc(var(--u) / 4)}
+
+/* Donde una lista o una galería sigue, se desvanece. */
+@property --antes{syntax:"<length>";inherits:false;initial-value:0px}
+@property --despues{syntax:"<length>";inherits:false;initial-value:0px}
+@keyframes antes{to{--antes:var(--orilla)}}
+@keyframes despues{from{--despues:var(--orilla)}}
+.menu:has(.galeria),.galeria,#ctl3.cero #lista3{
+  --orilla:calc(5 * var(--u));--hacia:to bottom;
+  mask:linear-gradient(var(--hacia),transparent,black var(--antes) calc(100% - var(--despues)),transparent);
+  animation:antes linear both,despues linear both;animation-timeline:scroll(self block);
+  animation-range:0% var(--orilla),calc(100% - var(--orilla)) 100%;
+}
+.menu:has(.galeria){--hacia:to right;animation-timeline:scroll(self inline)}
+
+/* Galerías: una columna por dimensión y una fila por familia, con el ícono encima del nombre. Las que no caben se recorren
+   por su cuenta. */
+.menu.abierto:has(.galeria){display:grid;grid-auto-flow:column;grid-auto-columns:max-content;grid-template-rows:repeat(2,max-content) minmax(calc(12 * var(--u)),1fr) repeat(2,max-content);row-gap:0;overflow:auto}
+.columna{display:grid;grid-row:1/-1;grid-template-rows:subgrid;text-align:center}
+.galeria{display:flex;flex-direction:column;gap:var(--gap);min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;scroll-padding-block:var(--orilla)}
+/* De las filosóficas se ven dos a la vez. */
+.galeria:nth-child(5){max-height:calc(16 * var(--u) + var(--gap))}
+.columna>:nth-child(n+3):not(:empty){margin-top:var(--gap)}
+/* Los nombres de las filas, a la altura de la primera de cada una. */
+.filas{text-align:start}
+.filas>.grupo{height:calc(8 * var(--u));padding-block:0;align-content:center}
+.columna button{--ic:calc(3 * var(--u));flex:none;flex-direction:column;justify-content:center;width:calc(12 * var(--u));height:calc(8 * var(--u));padding:var(--gap);font-size:var(--fs2)}

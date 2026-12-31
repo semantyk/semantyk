@@ -6,7 +6,7 @@ export function instalarCapas(HS) {
 HS.tramo=function tramo(K,p,q,m){const par=X=>{const r=HS.add(HS.rot(HS.st(X)),K.C,-1);return Math.atan2(HS.dot(r,K.V),HS.dot(r,K.U))},va=x=>(x%HS.TAU+HS.TAU)%HS.TAU,t1=par(p),t2=par(q);
  return va(par(m)-t1)<va(t2-t1)?{t1,t2:t1+va(t2-t1)}:{t1:t2,t2:t2+va(t1-t2)}}
  HS.hide=a=>1-a*(1-HS.BACK);
-HS.muestras=function muestras(K,a,b){const n=Math.max(2,Math.ceil(72*(b-a)/HS.TAU)),pts=[];for(let i=0;i<=n;i++)pts.push(K.cam(a+(b-a)*i/n));return pts}
+HS.muestras=function muestras(K,a,b,vuelta=72){const n=Math.max(2,Math.ceil(vuelta*(b-a)/HS.TAU)),pts=[];for(let i=0;i<=n;i++)pts.push(K.cam(a+(b-a)*i/n));return pts}
 HS.pieces=function pieces(K,occ,t1=0,t2=HS.TAU){const N=Math.max(1,Math.ceil(180*(t2-t1)/HS.TAU)),cut=[],o0=occ(K.cam(t1));let prev=o0;
  for(let i=1;i<=N;i++){const t=t1+(t2-t1)*i/N,o=occ(K.cam(t));let a=t1+(t2-t1)*(i-1)/N;
   while(o!==prev){const[lo,hi]=parte(m=>occ(K.cam(m))===prev,a,t);const v=occ(K.cam(hi));cut.push([(lo+hi)/2,v]);prev=v;a=hi}}

@@ -1,4 +1,7 @@
 import type { ReactNode } from "react";
+import "@semantyk/ux/styles/index.styles.css";
+import "@tabler/icons-webfont/dist/tabler-icons.min.css";
+import { MGT_STYLE } from "./estilos";
 
 export const metadata = {
   title: "MGT• Semantyk",
@@ -7,11 +10,7 @@ export const metadata = {
 export default function MgtLayout({ children }: { children: ReactNode }) {
   return (
     <>
-      <link rel="stylesheet" href="/mgt/hiperesfera.css?v=ux-alineado-2" />
-      <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.59.0/dist/tabler-icons.min.css"
-      />
+      <link rel="stylesheet" href={MGT_STYLE} />
       {children}
     </>
   );

@@ -1,8 +1,8 @@
 import { TAU, add, cross, dot, mul, orth, unit, type Vec } from "./algebra";
-import { proyeccion, type Camara } from "./camara";
+import { distVista, nearVista, proyeccion, scr, type Camara } from "./camara";
 import { st } from "./hopf";
 
-export type Circulo = {
+type Circulo = {
   c: Vec;
   C: Vec;
   r: number;
@@ -65,6 +65,40 @@ export function circ3(
     }),
     cam: (th) => add(C, add(mul(U, r * Math.cos(th)), V, r * Math.sin(th))),
   };
+}
+
+/** El borde con el que se ve una esfera: donde la mirada la toca. Si la cámara está dentro, no hay. */
+export function silueta(C: Vec, r: number, cam: Camara) {
+  const mirada: Vec = cam.focal ? add(C, [0, distVista(cam), 0]) : [0, 1, 0];
+  const seno = cam.focal ? r / Math.hypot(...mirada) : 0;
+  if (seno >= 1) return null;
+  const n = unit(mirada), U = unit(orth([1, 0, 0], [n])), V = cross(n, U);
+  const c = add(C, n, -r * seno), radio = r * Math.sqrt(1 - seno * seno);
+  return { cam: (th: number) => add(c, add(mul(U, radio * Math.cos(th)), V, radio * Math.sin(th))) };
+}
+
+/** Un contorno en pantalla, sin lo que queda detrás de la cámara. */
+export function enPantalla(pts: Vec[], cam: Camara) {
+  const fin = cam.focal ? nearVista(cam) - distVista(cam) : -Infinity;
+  return pts.flatMap((p, i) => {
+    const q = pts[(i + 1) % pts.length], dentro = p[1] >= fin;
+    const corte = dentro === q[1] >= fin ? [] : [add(p, add(q, p, -1), (fin - p[1]) / (q[1] - p[1]))];
+    return [...(dentro ? [p] : []), ...corte];
+  }).map((p) => scr(cam, p));
+}
+
+/** El polígono convexo que encierra a unos puntos. */
+export function envuelve(puntos: Vec[]) {
+  const P = [...puntos].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const lado = (L: Vec[]) => {
+    const H: Vec[] = [];
+    for (const q of L) {
+      for (let a = H.at(-2), b = H.at(-1); a && b && (b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0]) <= 0; a = H.at(-2), b = H.at(-1)) H.pop();
+      H.push(q);
+    }
+    return H.slice(0, -1);
+  };
+  return [...lado(P), ...lado(P.reverse())];
 }
 
 export function circle(u: Vec, v: Vec, a4: number, cam: Camara) {

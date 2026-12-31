@@ -1,0 +1,7 @@
+/* Panel de listas, segmentos y renglones. */
+.panel{pointer-events:auto;display:flex;gap:var(--gap);padding:var(--pt);border-radius:var(--rpt);corner-shape:squircle}
+#ctl1,#ctl2{border-radius:calc(var(--rpt) + var(--pt))}
+.seg{display:flex;border-radius:var(--rpill);overflow:hidden}
+.seg button{border-radius:0}
+.fila{display:flex;gap:var(--gap)}.fila.mas{justify-content:center}
+.col{display:flex;flex-direction:column;gap:var(--gap)}.lec{margin:0;padding:var(--pt);min-width:calc(4 * var(--u));display:flex;align-items:center;color:var(--content-1);font-size:var(--fs2)}

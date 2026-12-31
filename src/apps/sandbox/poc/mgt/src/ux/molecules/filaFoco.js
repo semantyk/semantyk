@@ -1,5 +1,5 @@
 import { marca } from "./select.js";
-import { montaRegula } from "./regula.js";
+import { ponRegula, regula } from "./regula.js";
 
 export function crearFilaFoco(HS, { rotulo, selector, columnas }) {
  const { arrastra, desplaza } = HS;
@@ -9,10 +9,9 @@ return function filaFoco(caja,lista,F,t,mas,mueve){
   +`<div class="r at">${(t===1?'':HS.bloque(HS.bot('magm','Magnitud: 1 menos','chevron-left'),HS.bot('mag','Magnitud: quitar o devolver','resize'),HS.campo('magv','Magnitud','decimal'),HS.bot('magp','Magnitud: 1 más','chevron-right')))
    +HS.bloque(HS.bot('izq','Sentido: rotar a la izquierda (una rotación más)','rotate-2'),HS.bot('sen','Sentido: rotar a la izquierda (Mayús: a la derecha)','view-360-arrow'),HS.campo('senv','Sentido (rotaciones)'),HS.bot('der','Sentido: rotar a la derecha (una rotación menos)','rotate-clockwise-2'))
    +HS.bloque(HS.bot('dirm','Dirección: 90° menos','chevron-left'),`<span class="ico" data-k="dico" data-tip="Dirección"><i class="ti ti-angle"></i></span>`,HS.campo('dir','Dirección (grados)','numeric'),HS.bot('dirp','Dirección: 90° más','chevron-right'))}`
-  +(t===1?`<div class="regula" data-k="phi" data-orientation="horizontal" data-min="0" data-max="1" data-step="0.001" data-tip="Giro de Forma" aria-label="Giro de Forma"></div>`:'')+`</div>`
+  +(t===1?regula({nombre:'Giro de Forma',max:1,paso:.001,datos:'data-k="phi" data-tip="Giro de Forma"'}):'')+`</div>`
   +`<div class="r">${fsig}</div></div></div>`;
  const {ojo,forma:fm,mag,sen,der,izq,op,magm,magp,magv,senv,dirm,dirp,dico,dir,phi,sig}=Object.fromEntries([...caja.querySelectorAll('[data-k]')].map(x=>[x.dataset.k,x]));
- if (phi) montaRegula(phi);
  const row=caja.querySelector('.item'),menu=caja.querySelector('.menu');
  const pinta=()=>{const vale=t===1?!!HS.forma(F.v):F.r>0,ya=x=>document.activeElement===x;
   rotulo(ojo,F.show?'Ocultar':'Mostrar',F.show?'ti ti-eye':'ti ti-eye-off');row.classList.toggle('oculta',!F.show);
@@ -35,14 +34,14 @@ return function filaFoco(caja,lista,F,t,mas,mueve){
  const gira=d=>{F.n+=d;F.h=true;mas()};izq.onclick=()=>gira(1);der.onclick=()=>gira(-1);sen.onclick=e=>gira(e.shiftKey?-1:1);lee(senv,/^-?\d+$/,n=>F.n=n,()=>String(F.n));
   const gradua=d=>{HS.dirigir(F,F.th+d);F.h=true;dir.value=HS.grados(F.th);mas()};dirm.onclick=()=>gradua(-90);dirp.onclick=()=>gradua(90);
  lee(dir,/^-?(\d+\.?\d*|\.\d+)$/,th=>HS.dirigir(F,th),()=>HS.grados(F.th));
- if(phi)phi.oninput=()=>F.phi=+phi.value*HS.TAU;
+ if(phi)phi.oninput=()=>{ponRegula(phi);F.phi=+phi.value*HS.TAU};
  sig.value=F.sig;sig.oninput=()=>F.sig=sig.value;
  caja.querySelector('[data-k=x]').onclick=()=>{HS.T3.fuera(F);mas()};
  if(op){
   selector(op,menu,({o})=>{F.op=o;mas()});
   row.querySelector('.grip').onpointerdown=e=>arrastra(e,()=>desplaza(row,caja,{col:columnas(lista),hace:(_,j)=>mueve(F,j)}));
  }
- const sigue=()=>{if(document.activeElement!==dir)dir.value=HS.grados(F.th);if(phi)phi.value=((F.phi/HS.TAU)%1+1)%1};
+ const sigue=()=>{if(document.activeElement!==dir)dir.value=HS.grados(F.th);if(phi)ponRegula(phi,((F.phi/HS.TAU)%1+1)%1)};
  sigue();return {caja,sigue,fm,pinta};
 }
 }

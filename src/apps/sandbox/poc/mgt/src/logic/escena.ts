@@ -54,7 +54,7 @@ export const eje = (th: number): Vec => [-Math.sin(th), 0, Math.cos(th)];
 
 export function focosVista(L: Foco[], paso = 0, tenue?: string) {
   const e = L.map((F) => ease(F.d));
-  const xs = paso ? lugaresReticula(e, paso) : null;
+  const xs = paso ? lugaresReticula(e, paso, L.map((F) => F.ancho ?? 1)) : null;
   const sp = L.map((F, i) => e[i] * (paso || Math.max(SP, 2 * RM * F.m + SP - 2 * RM)));
   const T = sp.reduce((s, x) => s + x, 0);
   const z = paso ? 1 : Math.min(1, LF / Math.max(0, T - SP));

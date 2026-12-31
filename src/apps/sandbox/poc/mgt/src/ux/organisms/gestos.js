@@ -3,11 +3,11 @@ const { $, signal } = HS;
 let gesto;
 signal.addEventListener("abort", () => termina(null), { once: true });
 HS.UMBRAL = 4;
-function arrastra(e, inicia, toca, scroll) {
+function arrastra(e, inicia, toca) {
  if (e.button || gesto) return;
  e.preventDefault();
  $("ui").setPointerCapture(e.pointerId);
- gesto = { id: e.pointerId, x: e.clientX, y: e.clientY, inicia, toca, scroll };
+ gesto = { id: e.pointerId, x: e.clientX, y: e.clientY, inicia, toca };
 }
 function termina(pt, confirma = false) {
  if (!gesto) return;
@@ -21,12 +21,7 @@ function puntero(e) {
  const pt = { x: e.clientX, y: e.clientY };
  if (e.type === "pointermove") {
   const dx = pt.x - gesto.x, dy = pt.y - gesto.y;
-  if (!gesto.activo && Math.hypot(dx, dy) >= HS.UMBRAL) {
-   const menu = gesto.scroll, y = menu?.scrollTop;
-   gesto.activo = menu && Math.abs(dy) > 2 * Math.abs(dx)
-    ? { mueve: (_, __, d) => { menu.scrollTop = y - d; }, fin: () => {} }
-    : gesto.inicia();
-  }
+  if (!gesto.activo && Math.hypot(dx, dy) >= HS.UMBRAL) gesto.activo = gesto.inicia();
   return gesto.activo?.mueve(pt, dx, dy);
  }
  termina(e.type === "pointerup" ? pt : null, e.type === "pointerup");
@@ -36,14 +31,16 @@ for (const tipo of ["pointermove", "pointerup", "pointercancel", "lostpointercap
 window.addEventListener("keydown", e => {
  if (e.key === "Escape" && gesto) { e.preventDefault(); termina(null); }
 }, { signal, capture: true });
+/** Cambia el orden y lleva a cada fila de donde estaba a donde quedó. */
 function reordena(cont, cambio, w, r) {
- const filas = [...cont.children], antes = filas.map(o => o === w ? r : o.getBoundingClientRect());
+ const caja = o => o.getBoundingClientRect(), filas = [...cont.children], antes = filas.map(o => o === w ? r : caja(o));
  for (const o of filas) { o.classList.add("ya"); o.style.translate = ""; }
  cambio();
- const fin = filas.map(o => o.getBoundingClientRect());
- filas.forEach((o, i) => o.style.translate = `${antes[i].left - fin[i].left}px ${antes[i].top - fin[i].top}px`);
- void cont.offsetHeight;
- for (const o of filas) { o.classList.remove("ya"); o.style.translate = ""; }
+ const fin = filas.map(caja);
+ filas.forEach((o, i) => {
+  o.classList.remove("ya");
+  o.animate({ translate: [`${antes[i].left - fin[i].left}px ${antes[i].top - fin[i].top}px`, "0px"] }, { duration: HS.DIS * 1000, easing: "ease" });
+ });
 }
 function desplaza(fc, w, { col = [], cambia, hace, meta }) {
  const filas = col.map(([n, el]) => ({ n, el, r: el.getBoundingClientRect() })).sort((a, b) => a.r.top - b.r.top);

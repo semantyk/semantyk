@@ -1,52 +1,24 @@
-export function fundeIcono(btn, clase) {
-  if (!btn) return;
-  const i = [...btn.children].find(el => el.matches("i") && !el.classList.contains("icono-sale"));
-  if (!i) return;
-  const next = !clase ? "" : clase.startsWith("ti") ? clase : `ti ti-${clase}`;
-  const show = !!next;
-  if (!show && i.hidden) return;
-  if (show && !i.hidden && i.className === next) return;
-  if (!btn.dataset.iconoListo) {
-    i.hidden = !show;
-    if (show) i.className = next;
-    btn.dataset.iconoListo = "1";
-    return;
+import { DIS } from "../../data/visual.ts";
+
+/** Cambia el ícono de un botón: el que se va se disuelve mientras aparece el nuevo. Sin clase, lo oculta. */
+export function fundeIcono(btn, clase = "") {
+  const i = btn?.querySelector(":scope > i:not(.icono-sale)");
+  if (!i || clase === (i.hidden ? "" : i.className)) return;
+  const funde = (el, opacity) => el.animate({ opacity }, { duration: DIS * 1000, easing: "ease" }).finished;
+  btn.querySelector(":scope > .icono-sale")?.remove();
+  if (!i.hidden) {
+    const sale = i.cloneNode();
+    sale.classList.add("icono-sale");
+    Object.assign(sale.style, { left: `${i.offsetLeft}px`, top: `${i.offsetTop}px` });
+    btn.append(sale);
+    funde(sale, [1, 0]).then(() => sale.remove(), () => {});
   }
-  const css = getComputedStyle(document.documentElement);
-  const mor = css.getPropertyValue("--mor").trim();
-  const easing = css.getPropertyValue("--e").trim();
-  const duration = parseFloat(mor) * (mor.endsWith("ms") ? 1 : 1000);
-  btn.querySelectorAll(":scope > i.icono-sale").forEach(n => n.remove());
-  i.getAnimations?.().forEach(a => a.cancel());
-  const sale = () => {
-    const n = i.cloneNode(true);
-    n.classList.add("icono-sale");
-    n.hidden = false;
-    n.removeAttribute("hidden");
-    const ir = i.getBoundingClientRect(), br = btn.getBoundingClientRect();
-    Object.assign(n.style, {
-      position: "absolute",
-      left: `${ir.left - br.left}px`,
-      top: `${ir.top - br.top}px`,
-      width: `${ir.width || 0}px`,
-      height: `${ir.height || 0}px`,
-      margin: "0",
-      pointerEvents: "none",
-    });
-    btn.append(n);
-    n.animate({ opacity: [1, 0] }, { duration, easing, fill: "forwards" })
-      .finished.then(() => n.remove(), () => {});
-  };
-  if (!show) {
-    sale();
-    i.hidden = true;
-    return;
-  }
-  if (!i.hidden) sale();
-  i.hidden = false;
-  i.className = next;
-  i.animate({ opacity: [0, 1] }, { duration, easing, fill: "forwards" })
-    .finished.then(() => i.style.removeProperty("opacity"), () => {});
+  const primero = !i.className;
+  i.hidden = !clase;
+  if (!clase) return;
+  i.className = clase;
+  // El primero no reemplaza a nadie: ya está ahí.
+  if (!primero) funde(i, [0, 1]).catch(() => {});
 }
 
 export function ponCara(boton, texto, icono) {

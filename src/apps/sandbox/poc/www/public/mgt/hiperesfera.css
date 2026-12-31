@@ -2,7 +2,7 @@
 @import "./tokens.css";
 @import "./organisms/escena.css";
 @import "./atoms/superficie.css";
-@import "./molecules/capsula.css";
+@import "./molecules/panel.css";
 @import "./atoms/boton.css";
 @import "./organisms/chrome.css";
 @import "./molecules/forma.css";

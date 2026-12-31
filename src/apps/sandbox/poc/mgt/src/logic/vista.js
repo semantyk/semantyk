@@ -1,17 +1,15 @@
 import { instalaFundido } from "./fundido.js";
 import { instalarGeometria } from "./geometria.js";
-import { limitaZoom } from "./camara.ts";
-import { pasoDe, VIS_DEF } from "./reticula.ts";
+import { limitaZoom, R_BASE, VIS_DEF } from "./camara.ts";
+import { PASO } from "./reticula.ts";
 import { HS as montaje } from "./vivo.js";
 import { instalarCamara } from "../ux/organisms/camara.js";
-import { montaRegula } from "../ux/molecules/regula.js";
-import { selector } from "../ux/molecules/select.js";
+import { deslizador } from "../ux/molecules/select.js";
 
 export function instalar(HS = montaje) {
 if (HS.signal.aborted) return;
 instalaFundido(HS);
-HS.paso=function paso(dt, ahora = performance.now()){
- HS.avanzaFundido(ahora);
+HS.paso=function paso(dt){
  HS.VE.md=HS.hacia(HS.VE.md,HS.VE.cuatro,dt);
  for(const V of[HS.VE,HS.VT])V.rw=V.rw.map((x,k)=>HS.hacia(x,V.rp===k,dt));
  HS.VT.ow=HS.VT.ow.map((x,k)=>HS.hacia(x,HS.VT.ro===k,dt));
@@ -27,25 +25,54 @@ HS.paso=function paso(dt, ahora = performance.now()){
    if(!A.r&&!A.q&&!HS.visto(A))Object.assign(A,{dm:A.m,dt:HS.letraDe(A)});
    A.q=HS.hacia(A.q,A.en&&HS.dibuja(A)&&HS.visto(A)&&HS.enLugar(A),dt);A.e=HS.ease(A.q);A.uq=HS.hacia(A.uq,A.ab,dt);A.u=HS.ease(A.uq);if(!A.en&&!A.q&&!A.pq&&A.up){A.up.h.splice(A.up.h.indexOf(A),1);F.fila?.quita(A)}}}
  if(F.gone&&F.d===0){F.fila?.caja.remove();L.splice(i,1)}}}
- HS.PT=5,HS.abraza=(V,N)=>{const de=({A})=>!N||N.has(A),R=HS.R0(),
- Q=[...[...(HS.gw>0?V.S||[]:[]),...(V.D||[])].filter(de).map(e=>{const p=HS.scr(e.C),r=e.r>0?R*e.r:HS.PT;return{x:p.x,y:p.y,r,b:[p.x-r,p.y-r,p.x+r,p.y+r]}}),
-  ...(V.T||[]).filter(e=>de(e)&&e.o.opl*e.al>0).flatMap(({t,C,sc})=>{const L=HS.GEO.letras(t);if(!L?.box)return[];const p=HS.scr(C),k=R*sc,[ux,uy]=HS.GEO.centro(t),[x0,y0,x1,y1]=L.box,g=3/HS.DPR,
-   xa=p.x+k*(x0-ux)-g,xb=p.x+k*(x1-ux)+g,ya=p.y-k*(y1-uy)-g,yb=p.y-k*(y0-uy)+g;return[{b:[xa,ya,xb,yb]}]})];
- if(!Q.length)return null;const x0=Math.min(...Q.map(q=>q.b[0])),x1=Math.max(...Q.map(q=>q.b[2])),y0=Math.min(...Q.map(q=>q.b[1])),y1=Math.max(...Q.map(q=>q.b[3])),
-  cx=(x0+x1)/2,cy=(y0+y1)/2;return[cx,cy,Math.max(...Q.map(q=>q.r!=null?Math.hypot(q.x-cx,q.y-cy)+q.r:Math.max(Math.hypot(q.b[0]-cx,q.b[1]-cy),Math.hypot(q.b[2]-cx,q.b[1]-cy),Math.hypot(q.b[0]-cx,q.b[3]-cy),Math.hypot(q.b[2]-cx,q.b[3]-cy))))]};
- HS.hueco=()=>{const g=HS.raizPx(),U=[...document.querySelectorAll('#ctl1,#ctl2,#ctl3,#lista3,#inicio,#mf,#tabs,#ex,#esp,.reps,#formas,#rail-der,#ajustes,#bar')]
-  .flatMap(e=>{const r=e.getBoundingClientRect(),
-   x0=Math.max(0,r.left),y0=Math.max(0,r.top),x1=Math.min(HS.W,r.right),y1=Math.min(HS.H,r.bottom);return x1>x0&&y1>y0?[[x0-g,y0-g,x1+g,y1+g]]:[]}),
- xA=g,yA=g,xB=HS.W-g,yB=HS.H-g,
- xs=[...new Set([xA,xB,...U.flatMap(([l,,r])=>[Math.max(xA,Math.min(xB,l)),Math.max(xA,Math.min(xB,r))])])].sort((a,b)=>a-b),
- ys=[...new Set([yA,yB,...U.flatMap(([,t,,b])=>[Math.max(yA,Math.min(yB,t)),Math.max(yA,Math.min(yB,b))])])].sort((a,b)=>a-b);
- let A=[xA,yA,xB,yB],s=0;for(let i=0;i<xs.length;i++)for(let j=i+1;j<xs.length;j++)for(let k=0;k<ys.length;k++)for(let m=k+1;m<ys.length;m++){
-  const x0=xs[i],x1=xs[j],y0=ys[k],y1=ys[m],a=(x1-x0)*(y1-y0);if(!(a>s)||U.some(([l,t,r,b])=>x0<r&&x1>l&&y0<b&&y1>t))continue;s=a;A=[x0,y0,x1,y1]}
- const[x0,y0,x1,y1]=A;return{x:(x0+x1)/2,y:(y0+y1)/2,l:Math.max(g,Math.min(x1-x0,y1-y0))}},
- HS.encuadre=()=>{const v=[HS.yaw,HS.pitch,HS.zoom,HS.panX,HS.panY],mide=()=>HS.abraza(HS.vistaC({...HS.VT,L:HS.VT.L.filter(F=>!F.gone)}));[HS.yaw,HS.pitch,HS.panX,HS.panY]=[...HS.CAMARAS[HS.VT.cam][1],0,0];
-  HS.zoom=1;let a=mide(),z=1;if(!(a?.[2]>0)){[HS.yaw,HS.pitch,HS.zoom,HS.panX,HS.panY]=v;return[1,0,0]}const L=HS.hueco();
-  for(let i=0;i<3;i++){z=limitaZoom(z*L.l/2/a[2]);HS.zoom=z;HS.panX=HS.panY=0;a=mide()}
-  [HS.yaw,HS.pitch,HS.zoom,HS.panX,HS.panY]=v;return[z,HS.W/2-a[0],HS.H/2-a[1]]};
+ HS.PT = 5;
+ /** Lo que se dibuja, en círculos de pantalla; de cada letra, sus cuatro esquinas. */
+ function piezas(V, solo) {
+   const va = ({ A }) => !solo || solo.has(A), R = HS.R0(), aire = 3 / HS.DPR;
+   const formas = [...(HS.gw > 0 ? V.S : []), ...V.D].filter(va).map(HS.redondo);
+   const letras = V.T.filter(e => va(e) && e.o.opl * e.al > 0).flatMap(({ t, C, sc }) => {
+     const { box } = HS.GEO.letras(t) ?? {};
+     if (!box) return [];
+     const p = HS.scr(C), k = R * sc, [cx, cy] = HS.GEO.centro(t), [x0, y0, x1, y1] = box;
+     return [x0, x1].flatMap(x => [y0, y1].map(y =>
+       ({ x: p.x + k * (x - cx) + (x === x0 ? -aire : aire), y: p.y - k * (y - cy) + (y === y0 ? aire : -aire), r: 0 })));
+   });
+   return [...formas, ...letras];
+ }
+ /** Qué tan lejos de (x, y) llegan. */
+ const alcance = (P, x, y) => Math.max(0, ...P.map(q => Math.hypot(q.x - x, q.y - y) + q.r));
+ /** El círculo que encierra a unas formas. */
+ HS.abraza = (V, solo) => {
+   const P = piezas(V, solo);
+   if (!P.length) return null;
+   const medio = k => (Math.min(...P.map(q => q[k] - q.r)) + Math.max(...P.map(q => q[k] + q.r))) / 2;
+   const x = medio("x"), y = medio("y");
+   return [x, y, alcance(P, x, y)];
+ };
+ /** El radio libre alrededor del centro, con 10 unidades de aire hasta la interfaz. */
+ function libre() {
+   const aire = 5 * parseFloat(getComputedStyle(document.documentElement).fontSize), x = HS.W / 2, y = HS.H / 2;
+   const lejos = [...document.querySelectorAll("#top > *, #esp, #lista3, .bajo, #inicio, .ajustes")].map(e => {
+     const c = e.getBoundingClientRect();
+     return Math.hypot(Math.max(c.left - x, 0, x - c.right), Math.max(c.top - y, 0, y - c.bottom));
+   });
+   return Math.max(aire, Math.min(x, y, ...lejos) - aire);
+ }
+ /** El zoom con el que todo cabe, con el origen en medio. */
+ HS.encuadre = () => {
+   const { yaw, pitch, zoom, panX, panY } = HS, L = HS.VT.L.filter(F => !F.gone);
+   const mide = z => {
+     HS.zoom = z;
+     return alcance(piezas(HS.vistaC({ ...HS.VT, L })), HS.W / 2, HS.H / 2);
+   };
+   [HS.yaw, HS.pitch] = HS.CAMARAS[HS.VT.cam][1];
+   HS.panX = HS.panY = 0;
+   let z = 1, r = mide(z);
+   // Un punto en el origen mide lo mismo con cualquier zoom.
+   if (r > HS.PT) for (let i = 0; i < 6; i++) r = mide(z = limitaZoom(z * libre() / r));
+   Object.assign(HS, { yaw, pitch, zoom, panX, panY });
+   return z;
+ };
  instalarCamara(HS);
  HS.ponEspYa=(d,en)=>{HS.ponEsp(d,en);HS.ESP.d0=HS.ESP.d;HS.ESP.dp=1;HS.ESP.eq=+!!en},
  HS.asienta=()=>{HS.ponEspYa(HS.ESP.d,HS.ESP.en);HS.gw=+(HS.GEOV&&HS.enCero());
@@ -60,11 +87,11 @@ HS.paso=function paso(dt, ahora = performance.now()){
  }
  const formas = L => L.filter(F => !F.gone && F.tri).map(F => nodo(F.tri));
  function captura() {
-   const { en, d } = HS.ESP, { rp, ro, cam, fov, fovEle, camEle } = HS.VT;
+   const { en, d } = HS.ESP, { rp, ro, cam, fov } = HS.VT;
    const { yaw, pitch, zoom, panX, panY, run, run4, a4, giro, centro, vis } = HS;
    return { esp: { en, d }, tc: formas(HS.TC), dc: formas(HS.DC), rp, ro, cam, fov,
-     fovEle, camEle, geo: HS.GEOV, vis, meta: false, run, run4, a4, giro, ...centro
-       ? { yaw: centro.y0 + centro.dy, pitch: centro.p1, zoom: centro.z1, panX: centro.x1, panY: centro.y1 }
+     geo: HS.GEOV, vis, run, run4, a4, giro, ...centro
+       ? { yaw: centro.y0 + centro.dy, pitch: centro.p1, zoom: centro.z1, panX: 0, panY: 0 }
        : { yaw, pitch, zoom, panX, panY } };
  }
  HS.vacia = L => {
@@ -74,10 +101,9 @@ HS.paso=function paso(dt, ahora = performance.now()){
  function alza(S, up = null) {
    if (!S || typeof S !== "object" || Array.isArray(S) || typeof (S.t ?? "") !== "string")
      throw new TypeError("Nodo de Canvas inválido");
-   const A = Object.assign(HS.nodo(up, !!S.r, S.m), definicion(S),
+   const A = Object.assign(HS.nodo(up, !!S.r, S.m === "superficie" ? "circulo" : S.m), definicion(S),
      { t: S.t ?? "", p: S.p ?? 0, ab: !!S.ab, en: S.en !== false });
    if (A.m === "punto" && !A.def && !HS.llevaLetra(A)) A.t = "";
-   if (A.def && A.k === "signo" && A.t === "Signo") A.t = "Semiótica";
    A.h = (S.h ?? []).map(B => alza(B, A));
    return A;
  }
@@ -93,18 +119,18 @@ HS.paso=function paso(dt, ahora = performance.now()){
    HS.run4 = S.run4 === true;
    HS.giro = indice(S.giro, HS.GIROS, HS.GIRO_DEF);
    Object.assign(HS.VT, { rp, ro: indice(S.ro, HS.VT.ow, HS.VISTA.ro), cam: indice(S.cam, HS.CAMARAS),
-     fov: indice(S.fov, HS.FOVS, HS.VISTA.fov), camEle: !!S.camEle, fovEle: !!S.fovEle });
-   for (let j = 0; j < 3; j++) HS.$("u"+j).classList.toggle("on", j === rp);
-   HS.pintaRepresentacion(rp);
+     fov: Number.isFinite(S.fov) ? S.fov : HS.VISTA.fov });
+   HS.ponRp();
+   HS.vis = Number.isFinite(S.vis) ? S.vis : VIS_DEF;
    reticula(S.geo !== false);
-   visibilidad(Number.isFinite(S.vis) ? S.vis : VIS_DEF);
    HS.ponOr();
-   HS.ponCam?.();
+   HS.ponCam();
    HS.ponFov();
-   const dc = Array.isArray(S.dc) && S.dc.length ? S.dc.map(A => alza(A)) : HS.metaformas(HS.METAFORMAS);
-   HS.L4.nuevo(dc.map(fila), false);
+   // Las de siempre, al día, y las propias que se hayan guardado.
+   const base = HS.metaformas(HS.METAFORMAS), suyas = new Set([...base.map(A => A.k), "superficie"]);
+   const dc = [...base, ...(S.dc ?? []).filter(A => !suyas.has(A.k)).map(A => alza(A))];
+   HS.DC.push(...dc.map(fila));
    HS.L3.nuevo((S.tc ?? []).map(A => fila(alza(A))), false);
-   HS.L4.mas();
    HS.L3.mas();
    HS.asienta();
    for (const k of ["yaw", "pitch", "panX", "panY"]) if (Number.isFinite(S[k])) HS[k] = S[k];
@@ -114,7 +140,7 @@ HS.paso=function paso(dt, ahora = performance.now()){
    HS.play();
  }
  const cambios = new Set();
- let firma, tab, tema, pendiente, timer, escritura = true;
+ let firma, tab, pendiente, timer, escritura = true;
  const arbol = A => A && typeof A === "object" && !Array.isArray(A) &&
    typeof (A.t ?? "") === "string" && (A.h == null || Array.isArray(A.h) && A.h.every(arbol));
  function lee() {
@@ -125,7 +151,7 @@ HS.paso=function paso(dt, ahora = performance.now()){
      throw new Error("Formato de MGT desconocido");
    if (S.tab === 4 && S.canvas == null && (S.tc || S.dc)) {
      const { v, tab, tema, canvas, ...plano } = S;
-     S = { tab, tema, canvas: plano };
+     S = { tab, canvas: plano };
    }
    const C = S.canvas;
    if (C != null && (C.tc == null && C.dc == null ||
@@ -163,18 +189,16 @@ HS.paso=function paso(dt, ahora = performance.now()){
    if (!pendiente || !escritura || !HS.ESCENA) return;
    try {
      memoriza(HS.tab);
-     if (cambios.size || tab !== HS.tab || tema !== HS.TEMA) {
+     if (cambios.size || tab !== HS.tab) {
        const S = lee();
        if (cambios.has(3) || S.e == null && !S.tc && !S.dc) Object.assign(S, sitios[3]);
        if (cambios.has(4)) S.canvas = sitios[4];
        if (tab !== HS.tab || S.tab == null) S.tab = HS.tab;
        if (S.tab === 4) S.canvas ??= { tc: [], dc: [] };
-       if (tema !== HS.TEMA || S.tema == null) S.tema = HS.TEMA;
        S.v = 2;
        localStorage.setItem(clave, JSON.stringify(S));
        cambios.clear();
        tab = HS.tab;
-       tema = HS.TEMA;
      }
      pendiente = false;
    } catch (error) { console.warn("No se pudo guardar MGT; se conserva el original", error); }
@@ -193,7 +217,6 @@ HS.paso=function paso(dt, ahora = performance.now()){
      if (lee().tab === 4) HS.setTab(4);
    } catch (error) { console.warn("No se pudo leer el estado de MGT", error); return; }
    tab = HS.tab;
-   tema = HS.TEMA;
    for (const tipo of ["click", "input", "change", "keydown", "pointerup", "pointercancel", "wheel", "focusout"])
      addEventListener(tipo, cambio, { signal, capture: true, passive: true });
    addEventListener("pagehide", guarda, { signal });
@@ -201,28 +224,15 @@ HS.paso=function paso(dt, ahora = performance.now()){
  };
 
  instalarGeometria(HS);
- HS.UNIDAD=()=>pasoDe(HS.enCero?.()?HS.ESP.d:1)/(Math.min(HS.W,HS.H)*.42);
-HS.ctxGEO.UNIDAD=HS.UNIDAD;
- const cajaVis = HS.$("vis"), btnVis = cajaVis?.querySelector("button"), menuVis = cajaVis?.querySelector(".menu");
- const rangoVis = montaRegula(menuVis?.querySelector(".regula"));
+ HS.UNIDAD=()=>PASO/R_BASE(HS);
+ HS.ctxGEO.UNIDAD=HS.UNIDAD;
+ const visibilidad = deslizador(HS, "vis", "Visibilidad", v => { HS.vis = v; });
  function reticula(visible) {
    HS.GEOV = visible;
-   HS.$("geo").classList.toggle("on", visible);
+   HS.$("geo").setAttribute("aria-pressed", String(visible));
    HS.fundeIcono(HS.$("geo"), "ti ti-cube-3d-sphere" + (visible ? "-off" : ""));
-   if (btnVis) {
-     HS.apaga(btnVis, menuVis, visible);
-     if (visible) HS.rotula(btnVis, "Visibilidad");
-   }
-   if (rangoVis) rangoVis.disabled = !visible;
+   visibilidad(HS.vis, visible);
  }
- function visibilidad(v) {
-   const t = Number.isFinite(v) ? Math.max(0, Math.min(1, v)) : VIS_DEF;
-   HS.vis = t;
-   if (rangoVis && +rangoVis.value !== t) rangoVis.value = String(t);
- }
- if (btnVis && menuVis) selector(HS, btnVis, menuVis, null);
  HS.tg("geo", () => HS.GEOV, reticula, "Retícula", "Retícula");
  reticula(!!HS.GEOV);
- visibilidad(HS.vis ?? VIS_DEF);
- if (rangoVis) rangoVis.addEventListener("input", () => visibilidad(+rangoVis.value), { signal });
 }

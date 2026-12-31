@@ -1,7 +1,6 @@
 import { crearGEO } from "../../../../mgt/src/data/letras.js";
 import { FORMAS as B, fib } from "../../../../mgt/src/data/formas.ts";
 import { TAU, RAD, add, cj, cross, dot, ease, mul, orth, qm, unit } from "../../../../mgt/src/logic/algebra.ts";
-import { raizPx } from "../../../../mgt/src/ux/medidas.js";
 import { crearTooltip } from "../../../../mgt/src/ux/tooltip.js";
 import { fundeIcono } from "../../../../mgt/src/ux/atoms/icono.js";
 import { crearMorph } from "../../../../mgt/src/ux/morph.js";
@@ -19,12 +18,11 @@ export async function arrancarHiperesfera(HS) {
   let raf;
   signal.addEventListener("abort", () => {
     cancelAnimationFrame(raf);
-    HS.morph?.limpia?.();
   });
 
   Object.assign(HS, {
     crearGEO, B, TAU, RAD, add, cj, cross, dot, ease, mul, orth, qm, unit, fib,
-    raizPx, crearTooltip, crearMorph, fundeIcono,
+    crearTooltip, crearMorph, fundeIcono,
   });
   instalarDibujo();
   instalarCromo();
@@ -33,22 +31,29 @@ export async function arrancarHiperesfera(HS) {
   HS.restaura();
   HS.VC = null;
   // la fila del panel que se ve de ese nodo: él, o la de afuera si la suya está plegada. El nodo es el de la pieza dibujada, no una copia
-  HS.filaDe=A=>{for(let B=A;B;B=B.up){if(B.def)return null;const fc=HS.PONES.get(B)?.[0];if(!fc||!fc.isConnected||!fc.closest('#lista3'))continue;
+  HS.filaDe=A=>{for(let B=A;B;B=B.up){const fc=HS.PONES.get(B)?.[0];if(!fc||!fc.isConnected||!fc.closest('#lista3'))continue;
     const w=fc.closest('[data-w]');if(w&&w.classList.contains('fuera'))continue;if(!(fc.getBoundingClientRect().height>0))continue;return B}return null},
   HS.seVe=A=>{if(!HS.VC||!A)return false;const N=new Set(HS.nodos(A));
-   return(HS.gw>0&&HS.VC.S.some(e=>N.has(e.A)&&e.a>0))||HS.VC.D.some(e=>N.has(e.A)&&e.a>0)||HS.VC.P.some(e=>N.has(e.A))||HS.VC.T.some(e=>N.has(e.A)&&e.al>0)},
-  // lo que se dibuja bajo el puntero, de lo más chico: un punto, una letra, una esfera o el trazo de una curva
-  HS.formaEn=({x,y})=>{if(!HS.enCero()||!HS.VC)return null;const R=HS.R0(),X=x*HS.DPR,Y=y*HS.DPR,Q=[],
-    pon=(A,z)=>{const B=HS.filaDe(A);if(B&&HS.seVe(B))Q.push([B,z])},
-    dist=(ax,ay,bx,by,px,py)=>{const vx=bx-ax,vy=by-ay,n=vx*vx+vy*vy,t=n?Math.max(0,Math.min(1,((px-ax)*vx+(py-ay)*vy)/n)):0;return Math.hypot(px-(ax+t*vx),py-(ay+t*vy))};
-   if(HS.gw>0)for(const e of HS.VC.S){if(!e.A||!(e.a>0))continue;const c=HS.scr(e.C),r=R*e.r;if(r>0&&Math.hypot(x-c.x,y-c.y)<=r)pon(e.A,r*r)}
-   for(const e of HS.VC.D){if(!e.A||!(e.a>0))continue;const c=HS.scr(e.C);if(Math.hypot(x-c.x,y-c.y)<=HS.PT)pon(e.A,HS.PT*HS.PT)}
-   for(const e of HS.VC.P){if(!e.A)continue;const[bx,by,w,h]=e.b;if(X>=bx&&X<=bx+w&&Y>=by&&Y<=by+h)pon(e.A,w*h)}
-   for (const [curva, inicio, fin] of HS.VC.tramos ?? []) {
-     const a = HS.scr(inicio), b = HS.scr(fin);
-     if (dist(a.x, a.y, b.x, b.y, x, y) <= HS.PT) pon(curva, HS.PT ** 2);
-   }
-   Q.sort((a,b)=>a[1]-b[1]);return Q[0]?.[0]||null};
+   return(HS.gw>0&&HS.VC.S.some(e=>N.has(e.A)&&e.a>0))||HS.VC.D.some(e=>N.has(e.A)&&e.a>0)||HS.VC.P.some(e=>N.has(e.A))||HS.VC.T.some(e=>N.has(e.A)&&e.al>0)};
+  const alTramo = (a, b, x, y) => {
+    const vx = b.x - a.x, vy = b.y - a.y, n = vx * vx + vy * vy;
+    const t = n ? Math.max(0, Math.min(1, ((x - a.x) * vx + (y - a.y) * vy) / n)) : 0;
+    return Math.hypot(x - a.x - t * vx, y - a.y - t * vy);
+  };
+  // Lo que se dibuja en un punto de la pantalla, de lo más chico a lo más grande: puntos, letras, trazos y formas.
+  HS.piezasEn = ({ x, y }) => {
+    if (!HS.enCero() || !HS.VC) return [];
+    const { S, D, P, tramos = [] } = HS.VC, X = x * HS.DPR, Y = y * HS.DPR;
+    return [
+      ...[...(HS.gw > 0 ? S : []), ...D].filter(e => e.a > 0).map(e => {
+        const c = HS.redondo(e);
+        return [e.A, c.r ** 2, Math.hypot(x - c.x, y - c.y) <= c.r];
+      }),
+      ...P.map(({ A, b: [bx, by, w, h] }) => [A, w * h, X >= bx && X <= bx + w && Y >= by && Y <= by + h]),
+      ...tramos.map(([A, a, b]) => [A, HS.PT ** 2, alTramo(HS.scr(a), HS.scr(b), x, y) <= HS.PT]),
+    ].filter(([A, , dentro]) => A && dentro).sort((a, b) => a[1] - b[1]).map(([A]) => A);
+  };
+  HS.formaEn = pt => HS.piezasEn(pt).map(HS.filaDe).find(HS.seVe) ?? null;
    HS.filaEncima=null;
   HS.ponEncima=A=>{if(HS.filaEncima){HS.filaEncima.classList.remove('encima');HS.filaEncima=null}HS.VT.hv=null;HS.s.style.cursor='';
    if(!A||!HS.seVe(A))return;HS.VT.hv=A;const fc=HS.PONES.get(A)?.[0];if(fc){fc.classList.add('encima');HS.filaEncima=fc}HS.s.style.cursor='pointer'},
@@ -62,6 +67,7 @@ export async function arrancarHiperesfera(HS) {
   function dibuja() {
     HS.TRAZOS = [];
     HS.MARCAS = [];
+    HS.RELLENOS = [];
     HS.RETIC = null;
     const fondo = HS.enFondo(), cero = !fondo && HS.enCero();
     let V, html = "";
@@ -72,21 +78,18 @@ export async function arrancarHiperesfera(HS) {
     } else if (HS.tab === 1) html = HS.drawSpheres(V = HS.vista1());
     else if (HS.tab === 2) html = HS.drawSize(V = HS.vista2(HS.VE));
     else html = HS.drawSandbox(V = HS.vista3());
-    const { RETIC, TRAZOS: trazos, MARCAS: marcas } = HS;
+    const { RETIC, TRAZOS: trazos, MARCAS: marcas, RELLENOS: rellenos } = HS;
     const cam = HS.camaraVista();
-    const wire = getComputedStyle(document.documentElement).getPropertyValue("--wire").trim();
+    const estilo = getComputedStyle(document.documentElement);
+    const [wire, relleno] = ["--borde", "--relleno"].map(color => estilo.getPropertyValue(color).trim());
     if (html !== svg) HS.s.innerHTML = svg = html;
     const reticula = RETIC && { ...RETIC, cam };
-    escena.frame({ S: cero ? [] : V.S, A: V.A, trazos, marcas, reticula, wire }, cam);
+    escena.frame({ S: cero ? [] : V.S, A: V.A, trazos, marcas, rellenos, relleno, reticula, wire }, cam);
   }
 
   instalarGestosEscena(HS);
 
   const escena = await crearRender(HS.cv);
-  if (escena.canvas && escena.canvas !== HS.cv) {
-    HS.cv = escena.canvas;
-    HS.size?.();
-  }
   if (signal.aborted) return escena.dispose();
   signal.addEventListener("abort", () => escena.dispose());
   let anterior;
@@ -94,8 +97,7 @@ export async function arrancarHiperesfera(HS) {
     const dt = Math.min(.05, (t - (anterior ?? t)) / 1000);
     anterior = t;
     if (HS.run) {
-      const g = HS.GIROS?.[HS.giro] ?? HS.GIROS?.[1];
-      const sy = g?.[2] ?? (HS.enCero() && HS.ESP.d < 3 ? 1 : -1), sp = g?.[3] ?? 0, sz = g?.[4] ?? 0;
+      const [, , sy, sp, sz] = HS.GIROS[HS.giro];
       if (sz) {
         HS.centro = null;
         // Centrípeto/centrífugo = dolly recto; no arrastrar el pan en espiral.
@@ -119,8 +121,8 @@ export async function arrancarHiperesfera(HS) {
     }
     HS.gw = HS.hacia(HS.gw, HS.GEOV && HS.enCero(), dt);
     HS.centrar(dt);
-    HS.paso(dt, t);
-    if (!HS.capturando) dibuja();
+    HS.paso(dt);
+    dibuja();
     if (!HS.ESCENA) {
       HS.ESCENA = escena;
       document.documentElement.dataset.motor = escena.motor;

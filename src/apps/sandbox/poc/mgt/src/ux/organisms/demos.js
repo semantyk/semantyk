@@ -1,4 +1,4 @@
-import { montaRegula } from "../molecules/regula.js";
+import { ponRegula, regula } from "../molecules/regula.js";
 
 export function instalarDemos(HS) {
 const $ = HS.$;
@@ -7,8 +7,8 @@ function montaDemos(){
  [0,'g','Giro',0,360,1,'El centro del lazo: su giro alrededor del eje de 0 e ∞'],[1,'c','Posición',-1.5,1.5,.01,'Dónde corta el anillo el eje de las cargas'],
  [1,'u','Tamaño',0,1,.001,'El radio del anillo, de 0,02 a 20']];
 HS.$('mq').innerHTML=[-2,-1,1,2].map(n=>`<button data-n="${n}" data-tip="Carga ${n<0?'−'+-n:n}">${n<0?'−'+-n:n}</button>`).join('');
-if(!HS.$('sm').querySelector('[data-dp]'))HS.$('lm').insertAdjacentHTML('beforebegin',HS.MR.map(([d,k,t,a,b,st,tip])=>`<div class="fila" data-dp="${d}"><span class="lec">${t}</span><div class="regula" data-orientation="horizontal" data-m="${k}" data-min="${a}" data-max="${b}" data-step="${st}" data-tip="${tip}" aria-label="${t}"></div><span class="lec" data-mv="${k}"></span></div>`).join(''));
-if(!HS.$('sb').querySelector('[data-f]'))HS.$('sb').insertAdjacentHTML('afterbegin',HS.SB.f.map((F,k)=>`<div class="fila"><span class="lec">${'AB'[k]}</span><span class="seg" data-slot="toggle-group">${HS.B.map((b,j)=>`<button data-f="${k}" data-b="${j}" data-tip="${b.g}" data-slot="toggle-group-item">${b.n}</button>`).join('')}</span><div class="regula" data-orientation="horizontal" data-f="${k}" data-min="0" data-max="720" data-step="1" data-tip="Dirección en 4D: la dirección más 180° por cada rotación" aria-label="Dirección en 4D de ${'AB'[k]}"></div><span class="lec" data-v="${k}"></span></div>`).join(''));
+if(!HS.$('sm').querySelector('[data-dp]'))HS.$('lm').insertAdjacentHTML('beforebegin',HS.MR.map(([d,k,t,a,b,st,tip])=>`<div class="fila" data-dp="${d}"><span class="lec">${t}</span>${regula({nombre:t,min:a,max:b,paso:st,datos:`data-m="${k}" data-tip="${tip}"`})}<span class="lec" data-mv="${k}"></span></div>`).join(''));
+if(!HS.$('sb').querySelector('[data-f]'))HS.$('sb').insertAdjacentHTML('afterbegin',HS.SB.f.map((F,k)=>`<div class="fila"><span class="lec">${'AB'[k]}</span><span class="seg" data-slot="toggle-group">${HS.B.map((b,j)=>`<button data-f="${k}" data-b="${j}" data-tip="${b.g}" data-slot="toggle-group-item">${b.n}</button>`).join('')}</span>${regula({nombre:'Dirección en 4D de '+'AB'[k],max:720,paso:1,datos:`data-f="${k}" data-tip="Dirección en 4D: la dirección más 180° por cada rotación"`})}<span class="lec" data-v="${k}"></span></div>`).join(''));
  HS.VEREDICTO={si:'iguales',medio:'iguales a medias: el mismo significante, otra dirección en 4D',no:'distintos: otro significante'};
  const cambia=(obj,k,v)=>()=>{obj[k]=v;pintaDemo()};
  for(const j of[0,1,2,3])$('d'+j).onclick=cambia(HS.SB,'d',j);
@@ -19,7 +19,7 @@ if(!HS.$('sb').querySelector('[data-f]'))HS.$('sb').insertAdjacentHTML('afterbeg
  for(const x of $('sb').querySelectorAll('button'))x.onclick=cambia(HS.SB.f[x.dataset.f],'b',+x.dataset.b);
  for(const x of $('dm').querySelectorAll('.regula')){
   const {m,f}=x.dataset,obj=m?HS.SB.m:HS.SB.f[f],k=m||'ph';
-  montaRegula(x);x.value=obj[k];x.oninput=()=>{obj[k]=+x.value;pintaDemo()};
+  ponRegula(x,obj[k]);x.oninput=()=>{ponRegula(x);obj[k]=+x.value;pintaDemo()};
  }
 }
 function pintaDemo(){

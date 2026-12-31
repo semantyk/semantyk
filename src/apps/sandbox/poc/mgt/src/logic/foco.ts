@@ -35,6 +35,8 @@ export function foco(v: string, d: number) {
     h: false,
     op: "≠",
     eq: null,
+    /** Las que ocupa en la retícula. */
+    ancho: null as number | null,
     mv: null as { x0: number; p: number } | null,
   };
 }

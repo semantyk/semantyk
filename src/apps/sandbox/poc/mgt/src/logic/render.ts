@@ -1,54 +1,34 @@
 import {
-  Discard, Fn, If, abs, and, div, float, floor, instanceIndex, length, max, mix, mod,
-  positionGeometry, screenUV, smoothstep, step, uniform, vec3,
+  attribute, Discard, dot as dot3, Fn, If, float, length, max, mix, mod,
+  positionGeometry, smoothstep, step, uniform, vec3,
 } from "three/tsl";
 import * as THREE from "three/webgpu";
+import { mergeGeometries } from "three/examples/jsm/utils/BufferGeometryUtils.js";
 import { LA, LB } from "../data/visual";
-import { add, cross, dot, mul, orth, unit, type Vec } from "./algebra";
-import { DIST, distVista, fovPerspectiva, nearVista, R0, rot, type Camara } from "./camara";
+import type { Vec } from "./algebra";
+import { distVista, fovPerspectiva, fuga, nearVista, R0, rot, type Camara } from "./camara";
 import type { EsferaVista, FlechaVista } from "./escena";
-import {
-  cuentaVentana, DOT, LUZ_FINO, LUZ_MEDIO, LUZ_UNIDAD_GRUESO, uniformsReticula,
-} from "./reticula";
+import { creaRellenos, type Relleno } from "./rellenos";
+import { DOT, fogDe, lodEfectivo, LUZ_FONDO, luzDe, puntosReticula, TOPE, zoomEjes } from "./reticula";
 
 type TrazoVista = { pts: Vec[]; col: string; op: number; dotted?: boolean };
-type MarcaVista = { x: number; y: number; r: number; col: string; op: number; fill?: boolean; w?: number };
+type MarcaVista = { x: number; y: number; r: number; col: string; op: number; fill?: boolean };
 type Cuadro = {
-  S?: EsferaVista[]; A?: FlechaVista[]; trazos?: TrazoVista[]; marcas?: MarcaVista[];
+  S?: EsferaVista[]; A?: FlechaVista[]; trazos?: TrazoVista[]; marcas?: MarcaVista[]; rellenos?: Relleno[]; relleno?: string;
   reticula?: { d: number; al: number; cam: Camara } | null; wire?: string;
 };
-type TintaLlena = (col: string, fuerza: number) => THREE.Color;
 
-function canales(col: string) {
-  const hex = col.match(/^#([0-9a-f]{3}|[0-9a-f]{6})$/i);
-  if (hex) {
-    const h = hex[1].length === 3 ? hex[1].split("").map((c) => c + c).join("") : hex[1];
-    return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)] as const;
-  }
-  const rgb = col.match(/rgba?\(\s*([0-9.]+)\s*[, ]\s*([0-9.]+)\s*[, ]\s*([0-9.]+)/);
-  return rgb ? ([Number(rgb[1]), Number(rgb[2]), Number(rgb[3])] as const) : ([0, 0, 0] as const);
-}
-
+/** three.js toma el color sin su transparencia. */
 function tinta(col: string) {
-  const corte = col.match(/\/\s*([0-9.]+%?)\s*\)/);
-  const a = !corte ? 1 : corte[1].endsWith("%") ? parseFloat(corte[1]) / 100 : parseFloat(corte[1]);
-  const rgb = corte ? col.replace(/\/\s*[0-9.]+%?\s*\)/, ")").replace(/^rgba/i, "rgb") : col;
-  const color = new THREE.Color();
-  try { color.setStyle(rgb); } catch { color.set("#ffffff"); }
-  return { color, alpha: Number.isFinite(a) ? a : 1 };
+  const [, rgb, a] = col.match(/^rgba\((.+), ([\d.]+)\)$/) ?? [];
+  return { color: new THREE.Color(rgb ? `rgb(${rgb})` : col), alpha: a ? Number(a) : 1 };
 }
 
+/** Un color sólido, entre el del fondo y el dado. */
 function tintaLlena(col: string, fuerza: number) {
-  const estilo = getComputedStyle(document.documentElement);
-  const paso = estilo.getPropertyValue("--paso").trim();
-  const unidad = paso.endsWith("%") ? parseFloat(paso) / 100 : Number(paso);
-  const nivel = Number.isFinite(unidad) && unidad > 0 ? unidad * LUZ_UNIDAD_GRUESO : 0.64;
-  const k = Math.max(0, Math.min(1, (Number.isFinite(fuerza) ? fuerza : 1) * nivel));
-  const fondo = canales(estilo.getPropertyValue("--bg").trim() || "#000000");
-  const tintaRgb = canales(col);
-  const color = new THREE.Color();
-  color.setStyle(`rgb(${fondo.map((c, i) => Math.round(c * (1 - k) + tintaRgb[i] * k)).join(", ")})`);
-  return color;
+  const fondo = getComputedStyle(document.documentElement).getPropertyValue("--bg");
+  const [de, a] = [fondo, col].map((c) => tinta(c).color.convertLinearToSRGB());
+  return de.lerp(a, THREE.MathUtils.clamp(fuerza, 0, 1)).convertSRGBToLinear();
 }
 
 function vaciar(g: THREE.Group, keep?: THREE.BufferGeometry) {
@@ -64,36 +44,17 @@ function vaciar(g: THREE.Group, keep?: THREE.BufferGeometry) {
   }
 }
 
-function arrowMesh(A4: FlechaVista[], cam: Camara) {
-  const positions: number[] = [];
-  const normals: number[] = [];
-  const n = 48;
-  for (const { c, a, L, hl, rh, rs } of A4) {
-    const ax = [[1, 0, 0], [0, 1, 0], [0, 0, 1]].sort((x, y) => Math.abs(dot(x, a)) - Math.abs(dot(y, a)))[0];
-    const e2 = unit(orth(ax, [a]));
-    const e1 = cross(e2, a);
-    const P = (t: number, r: number, th: number) =>
-      add(add(c, a, t), add(mul(e1, r * Math.cos(th)), e2, r * Math.sin(th)));
-    const R_ = (th: number) => add(mul(e1, Math.cos(th)), e2, Math.sin(th));
-    const push = (p: Vec, m: Vec) => { positions.push(...rot(cam, p)); normals.push(...rot(cam, m)); };
-    const k = Math.hypot(hl, rh);
-    for (let i = 0; i < n; i++) {
-      const t1 = (2 * Math.PI * i) / n, t2 = (2 * Math.PI * (i + 1)) / n;
-      const r1 = R_(t1), r2 = R_(t2), na = mul(a, -1);
-      const a1 = P(0, rs, t1), a2 = P(0, rs, t2), b1 = P(L - hl, rs, t1), b2 = P(L - hl, rs, t2);
-      push(a1, r1); push(a2, r2); push(b2, r2); push(a1, r1); push(b2, r2); push(b1, r1);
-      push(c, na); push(a2, na); push(a1, na);
-      const c1 = P(L - hl, rh, t1), c2 = P(L - hl, rh, t2);
-      push(b1, na); push(b2, na); push(c2, na); push(b1, na); push(c2, na); push(c1, na);
-      const m1 = mul(add(mul(r1, hl), a, rh), 1 / k);
-      const m2 = mul(add(mul(r2, hl), a, rh), 1 / k);
-      const mt = unit(add(m1, m2));
-      const tp = add(c, a, L);
-      push(c1, m1); push(c2, m2); push(tp, mt);
-    }
-  }
-  return { positions, normals };
+/** Un cilindro y su punta, desde `c` hacia `a`. */
+function flechaGpu({ c, a, L, hl, rh, rs }: FlechaVista, cam: Camara) {
+  return mergeGeometries([
+    new THREE.CylinderGeometry(rs, rs, L - hl, 48).translate(0, (L - hl) / 2, 0),
+    new THREE.ConeGeometry(rh, hl, 48).translate(0, L - hl / 2, 0),
+  ]).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(THREE.Object3D.DEFAULT_UP, new THREE.Vector3(...rot(cam, a))))
+    .translate(...rot(cam, c) as [number, number, number]);
 }
+
+/** Radio de los puntitos de un trazo, en px. */
+const PUNTEO = 1.6;
 
 function creaEscenaGpu(mundo: THREE.Group, trazos: THREE.Group) {
   const sphereGeo = new THREE.SphereGeometry(1, 48, 32);
@@ -113,11 +74,7 @@ function creaEscenaGpu(mundo: THREE.Group, trazos: THREE.Group) {
     }
     for (const flecha of A) {
       const { color, alpha } = tinta(flecha.col);
-      const { positions, normals } = arrowMesh([flecha], cam);
-      const geo = new THREE.BufferGeometry();
-      geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-      geo.setAttribute("normal", new THREE.Float32BufferAttribute(normals, 3));
-      mundo.add(new THREE.Mesh(geo, new THREE.MeshLambertMaterial({
+      mundo.add(new THREE.Mesh(flechaGpu(flecha, cam), new THREE.MeshLambertMaterial({
         color, transparent: true, opacity: (flecha.op ?? 1) * alpha, depthWrite: false, side: THREE.DoubleSide,
       })));
     }
@@ -125,15 +82,17 @@ function creaEscenaGpu(mundo: THREE.Group, trazos: THREE.Group) {
 
   const pintarTrazos = (lista: TrazoVista[], cam: Camara) => {
     vaciar(trazos, punto);
-    const radio = 1.6 / R0(cam);
     for (const t of lista) {
       if (t.pts.length < 2 || !(t.op > 0)) continue;
       const { color, alpha } = tinta(t.col);
       const estilo = { color, transparent: true, opacity: t.op * alpha, depthWrite: false };
       if (t.dotted) {
         const discos = new THREE.InstancedMesh(punto, new THREE.MeshBasicMaterial({ ...estilo, side: THREE.DoubleSide }), t.pts.length);
-        matriz.makeScale(radio, radio, radio);
-        t.pts.forEach(([x, y, z], i) => discos.setMatrixAt(i, matriz.setPosition(x, y, z)));
+        // Del mismo tamaño en pantalla, cerca o lejos.
+        t.pts.forEach(([x, y, z], i) => {
+          const radio = PUNTEO / (R0(cam) * fuga(cam, y));
+          discos.setMatrixAt(i, matriz.makeScale(radio, radio, radio).setPosition(x, y, z));
+        });
         discos.instanceMatrix.needsUpdate = true;
         trazos.add(discos);
       } else {
@@ -204,114 +163,98 @@ function creaMarcasGpu(marcas: THREE.Group) {
   return { pintarMarcas, dispose() { pintarMarcas([]); anillo.dispose(); circulo.dispose(); } };
 }
 
-function creaReticulaGpu(reticula: THREE.Group, canvas: HTMLCanvasElement, tinta: TintaLlena) {
-  const esfera = new THREE.SphereGeometry(1, 8, 6);
-  const CAP = 65536;
+function creaReticulaGpu(reticula: THREE.Group, canvas: HTMLCanvasElement) {
+  const lugares = new THREE.InstancedBufferAttribute(new Float32Array(3 * TOPE), 3).setUsage(THREE.DynamicDrawUsage);
+  const disco = new THREE.InstancedBufferGeometry();
+  const circulo = new THREE.CircleGeometry(1, 12);
+  disco.setIndex(circulo.index).setAttribute("position", circulo.getAttribute("position")).setAttribute("lugar", lugares);
   const u = {
-    centro: uniform(new THREE.Vector3()), eje: uniform(new THREE.Vector3(0, 1, 0)),
-    near: uniform(1), far: uniform(2), fade: uniform(1), dim: uniform(3), modo: uniform(3),
-    d: uniform(1), focal: uniform(0),
+    centro: uniform(new THREE.Vector3()),
+    near: uniform(1), far: uniform(2), fade: uniform(1),
+    d: uniform(1), focal: uniform(0), fuga: uniform(0),
     grueso: uniform(new THREE.Color()), medio: uniform(new THREE.Color()), fino: uniform(new THREE.Color()),
     x: uniform(new THREE.Vector3(1, 0, 0)), y: uniform(new THREE.Vector3(0, 1, 0)), z: uniform(new THREE.Vector3(0, 0, 1)),
-    i0: uniform(0), j0: uniform(0), k0: uniform(0), ni: uniform(1), nj: uniform(1), u: uniform(1),
-    zx: uniform(1), zy: uniform(1), zz: uniform(1), r: uniform(1), dc: uniform(8), nearV: uniform(0.05), clip: uniform(0.05),
+    paso: uniform(new THREE.Vector3(1, 1, 1)), r: uniform(1), dc: uniform(8), nearV: uniform(0.05),
   };
 
-  const celda = () => {
-    const id = float(instanceIndex);
-    const ni = max(u.ni, float(1)), nj = max(u.nj, float(1));
-    const i = u.i0.add(mod(id, ni));
-    const j = u.j0.add(mod(floor(div(id, ni)), nj));
-    const k = u.k0.add(floor(div(id, ni.mul(nj))));
-    return { i, j, k, centro: vec3(i.mul(u.u).mul(u.zx), j.mul(u.u).mul(u.zy), k.mul(u.u).mul(u.zz)) };
+  const lugar = attribute<"vec3">("lugar", "vec3"), centro = lugar.mul(u.paso);
+  /** 1 si sus tres coordenadas son múltiplos de `n`. */
+  const enMalla = (n: number) => {
+    const fuera = step(0.5, mod(mod(lugar, n).add(n), n));
+    return float(1).sub(max(fuera.x, max(fuera.y, fuera.z)));
   };
-  const enMalla = (i: ReturnType<typeof float>, j: ReturnType<typeof float>, k: ReturnType<typeof float>, paso: number) => {
-    const p = float(paso);
-    const ok = (n: ReturnType<typeof float>) => float(1).sub(step(0.5, mod(mod(n, p).add(p), p)));
-    const cuerpo = ok(i).mul(mix(float(1), ok(j), step(2.5, u.dim))).mul(mix(float(1), ok(k), step(1.5, u.dim))).mul(step(0.5, u.dim));
-    return max(cuerpo, float(1).sub(step(0.5, u.dim)));
-  };
-  const profundidad = (centro: ReturnType<typeof vec3>) =>
-    u.x.y.mul(centro.x).add(u.y.y.mul(centro.y)).add(u.z.y.mul(centro.z));
-
-  const muestra = celda();
-  const delta = muestra.centro.sub(u.centro);
-  const along = delta.dot(u.eje);
-  const dist = length(delta.sub(u.eje.mul(along))).mul(step(2.5, u.modo))
-    .add(length(vec3(delta.x, float(0), delta.z)).mul(step(1.5, u.modo)).mul(float(1).sub(step(2.5, u.modo))))
-    .add(abs(delta.x).mul(step(0.5, u.modo)).mul(float(1).sub(step(1.5, u.modo))));
-  const fog = float(1).sub(smoothstep(u.near, u.far, dist));
-  const e4 = enMalla(muestra.i, muestra.j, muestra.k, 4);
-  const e2 = enMalla(muestra.i, muestra.j, muestra.k, 2);
-  const prof = profundidad(muestra.centro);
+  const fog = float(1).sub(smoothstep(u.near, u.far, length(centro.sub(u.centro))));
+  const prof = dot3(vec3(u.x.y, u.y.y, u.z.y), centro);
   const tProf = max(prof, float(0)).div(max(u.d, float(1e-30))).min(1);
-  const lejos = float(1).sub(mix(float(0.72), float(0.8), u.focal).mul(smoothstep(0, 1, tProf)));
-  const su = screenUV.sub(0.5).mul(2);
-  const enCentro = float(1).sub(step(0.42, length(su))).mul(float(1).sub(step(u.d.mul(0.55), prof)));
-  const alfa = mix(u.fade, float(1), e2).mul(mix(fog, float(1), enCentro)).mul(lejos);
-  const tono = mix(u.fino, mix(u.medio, u.grueso, e4), e2);
-  const detras = and(u.focal.greaterThan(0.5), u.dc.add(prof).lessThan(u.clip));
+  const lejos = mix(float(1), float(LUZ_FONDO), smoothstep(0, 1, tProf));
+  // Lo que llega a la cámara se disuelve antes de atravesarla.
+  const cerca = mix(float(1), smoothstep(0, u.dc.mul(0.3), u.dc.add(prof)), u.fuga);
+  // Al cambiar de nivel, cada punto toma la fuerza del siguiente y los de en medio se disuelven.
+  const [e2, e4, e8] = [2, 4, 8].map(enMalla);
+  type Peso = ReturnType<typeof enMalla>;
+  const fuerza = (medio: Peso, grueso: Peso) => mix(u.fino, mix(u.medio, u.grueso, grueso), medio);
+  const tono = mix(fuerza(e4, e8), fuerza(e2, e4), u.fade);
+  const alfa = mix(u.fade, float(1), e2).mul(fog).mul(lejos).mul(cerca);
 
   const mat = new THREE.MeshBasicNodeMaterial({
     transparent: true, side: THREE.DoubleSide, depthTest: false, depthWrite: false,
   });
   mat.positionNode = Fn(() => {
-    const { centro } = celda();
-    const p = profundidad(centro);
-    const escala = mix(u.r, u.r.mul(u.dc).div(max(u.nearV, u.dc.add(p))), u.focal);
-    return positionGeometry.mul(float(DOT).div(max(escala, float(1e-30)))).add(centro);
+    const escala = mix(u.r, u.r.mul(u.dc).div(max(u.nearV, u.dc.add(prof))), u.focal);
+    // El disco siempre de frente a la cámara, gire como gire la retícula.
+    const frente = vec3(u.x.x, u.y.x, u.z.x).mul(positionGeometry.x).add(vec3(u.x.z, u.y.z, u.z.z).mul(positionGeometry.y));
+    return frente.mul(float(DOT).div(max(escala, float(1e-30)))).add(centro);
   })();
   mat.colorNode = tono;
   mat.opacityNode = Fn(() => {
-    If(alfa.lessThan(0.02).or(detras), () => { Discard(); });
+    If(alfa.lessThan(0.02), () => { Discard(); });
     return alfa;
   })();
-  const mesh = new THREE.InstancedMesh(esfera, mat, CAP);
+  const mesh = new THREE.Mesh(disco, mat);
   mesh.frustumCulled = false;
-  mesh.count = 0;
+  mesh.visible = false;
   reticula.add(mesh);
 
   let vistaClave = "", paleta = "", viva = false;
-  const vaciarReticula = () => { mesh.count = 0; viva = false; vistaClave = paleta = ""; };
+  const vaciarReticula = () => { mesh.visible = viva = false; vistaClave = paleta = ""; };
 
   const ponUniforms = (d: number, cam: Camara) => {
-    const { L, fog: fogR, ventana, ejes: [zx, zy, zz], dim, modo } = uniformsReticula(d, cam);
-    const X = rot(cam, [1, 0, 0]), Y = rot(cam, [0, 1, 0]), Z = rot(cam, [0, 0, 1]);
-    reticula.matrix.makeBasis(new THREE.Vector3(...X), new THREE.Vector3(...Y), new THREE.Vector3(...Z));
+    const L = lodEfectivo(d, cam), fogR = fogDe(d, cam), [zx, zy, zz] = zoomEjes(d, cam.zoom);
+    const ejes = [u.x.value, u.y.value, u.z.value] as const;
+    ejes.forEach((eje, i) => eje.fromArray(rot(cam, [0, 1, 2].map((j) => +(i === j)))));
+    reticula.matrix.makeBasis(...ejes);
     reticula.matrixWorldNeedsUpdate = true;
     u.centro.value.set(...fogR.centro);
-    if (fogR.eje) u.eje.value.set(...fogR.eje);
     u.near.value = fogR.near; u.far.value = fogR.far; u.fade.value = L.fade;
-    u.dim.value = dim;
-    u.modo.value = modo;
     u.focal.value = cam.focal ? 1 : 0;
-    const R = R0({ W: cam.W, H: cam.H, zoom: cam.zoom, d });
-    u.d.value = Math.max(cam.W, cam.H) / Math.max(R, Number.MIN_VALUE) / 2;
-    u.zx.value = zx; u.zy.value = zy; u.zz.value = zz; u.r.value = R;
-    const Dc = distVista({ zoom: cam.zoom, d, focal: cam.focal });
-    const near = nearVista({ zoom: cam.zoom, d, focal: cam.focal });
-    u.dc.value = Dc; u.nearV.value = near; u.clip.value = Math.min(near * 0.9, Dc * 0.45);
-    u.i0.value = ventana.i0; u.j0.value = ventana.j0; u.k0.value = ventana.k0;
-    u.ni.value = ventana.ni; u.nj.value = ventana.nj; u.u.value = ventana.u;
-    u.x.value.set(...X); u.y.value.set(...Y); u.z.value.set(...Z);
-    const n = Math.min(cuentaVentana(ventana), CAP);
-    mesh.count = n;
+    u.fuga.value = cam.focal ? Math.min(1, cam.fov) : 0;
+    const R = R0(cam);
+    u.d.value = Math.max(cam.W, cam.H) / R / 2;
+    u.paso.value.set(zx, zy, zz).multiplyScalar(L.uf); u.r.value = R;
+    u.dc.value = distVista(cam); u.nearV.value = nearVista(cam);
+    const n = puntosReticula(d, cam, lugares.array as Float32Array, L);
+    lugares.clearUpdateRanges();
+    lugares.addUpdateRange(0, 3 * n);
+    lugares.needsUpdate = true;
+    disco.instanceCount = n;
+    mesh.visible = n > 0;
     return n;
   };
 
   const pintarReticula = (spec: Cuadro["reticula"], wire: string) => {
     if (!spec || !(spec.al > 0)) {
-      if (!viva && mesh.count === 0) return false;
+      if (!viva) return false;
       vaciarReticula();
       canvas.dataset.reticula = "0";
       return true;
     }
     const { cam, d, al } = spec;
-    const clave = [d, cam.W, cam.H, cam.zoom, cam.panX, cam.panY, cam.yaw, cam.pitch, cam.faz, cam.focal, cam.vis ?? 0.5].join(",");
+    const clave = [d, cam.W, cam.H, cam.zoom, cam.panX, cam.panY, cam.yaw, cam.pitch, cam.focal, cam.fov, cam.vis].join(",");
     const tintaActual = `${wire},${al}`;
-    u.grueso.value.copy(tinta(wire, al));
-    u.medio.value.copy(tinta(wire, al * LUZ_MEDIO));
-    u.fino.value.copy(tinta(wire, al * LUZ_FINO));
+    const luz = luzDe(d);
+    u.grueso.value.copy(tintaLlena(wire, al * luz.grueso));
+    u.medio.value.copy(tintaLlena(wire, al * luz.medio));
+    u.fino.value.copy(tintaLlena(wire, al * luz.fino));
     if (!viva || clave !== vistaClave) {
       const n = ponUniforms(d, cam);
       viva = true; vistaClave = clave; paleta = tintaActual;
@@ -325,58 +268,14 @@ function creaReticulaGpu(reticula: THREE.Group, canvas: HTMLCanvasElement, tinta
 
   return {
     pintarReticula,
-    dispose() { vaciarReticula(); esfera.dispose(); mat.dispose(); },
+    dispose() { vaciarReticula(); disco.dispose(); mat.dispose(); },
   };
 }
 
-const ATTRS_WEBGL: WebGLContextAttributes = { alpha: true, antialias: true, depth: true, stencil: false };
-
-function contextoWebGL2(canvas: HTMLCanvasElement) {
-  try { return canvas.getContext("webgl2", ATTRS_WEBGL) ?? canvas.getContext("webgl2"); } catch { return null; }
-}
-
-function lienzoDeRepuesto(canvas: HTMLCanvasElement) {
-  const nuevo = document.createElement("canvas");
-  nuevo.id = canvas.id || "cv";
-  nuevo.className = canvas.className;
-  canvas.removeAttribute("id");
-  canvas.replaceWith(nuevo);
-  return nuevo;
-}
-
-async function webgpuDisponible() {
-  try {
-    if (!("gpu" in navigator) || !navigator.gpu) return false;
-    return (await navigator.gpu.requestAdapter({ featureLevel: "compatibility" })) != null;
-  } catch { return false; }
-}
-
-async function arrancaMotor(canvas: HTMLCanvasElement, forceWebGL: boolean, context?: WebGL2RenderingContext) {
-  const renderer = new THREE.WebGPURenderer({
-    canvas, antialias: true, alpha: true, forceWebGL, ...(context ? { context } : {}),
-  } as ConstructorParameters<typeof THREE.WebGPURenderer>[0]);
+/** three.js usa WebGPU y, si no hay, WebGL 2. */
+export async function crearRender(canvas: HTMLCanvasElement) {
+  const renderer = new THREE.WebGPURenderer({ canvas, antialias: true, alpha: true });
   await renderer.init();
-  return renderer;
-}
-
-export async function crearRender(lienzo: HTMLCanvasElement) {
-  let canvas = lienzo;
-  let renderer: THREE.WebGPURenderer | undefined;
-  if (await webgpuDisponible()) {
-    try { renderer = await arrancaMotor(canvas, false); }
-    catch (error) { console.warn("WebGPU no arrancó; se usa WebGL2.", error); canvas = lienzoDeRepuesto(canvas); }
-  }
-  if (!renderer) {
-    try {
-      let gl = contextoWebGL2(canvas);
-      if (!gl) { canvas = lienzoDeRepuesto(canvas); gl = contextoWebGL2(canvas); }
-      if (!gl) throw new Error("WebGL2 no disponible");
-      renderer = await arrancaMotor(canvas, true, gl);
-    } catch (error) {
-      const detalle = error instanceof Error ? error.message : String(error);
-      throw new Error(`No hay WebGPU ni WebGL2. MGT necesita un motor GPU. ${detalle}`);
-    }
-  }
   renderer.setClearColor(0x000000, 0);
   const { backend } = renderer;
   const motor = "isWebGPUBackend" in backend && backend.isWebGPUBackend ? "webgpu" : "webgl2";
@@ -385,17 +284,17 @@ export async function crearRender(lienzo: HTMLCanvasElement) {
   const scene = new THREE.Scene();
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.01, 160);
   camera.position.set(0, -40, 0); camera.up.set(0, 0, 1); camera.lookAt(0, 0, 0);
-  const focal = new THREE.PerspectiveCamera(40, 1, 0.05, 160);
-  focal.position.set(0, -DIST, 0); focal.up.set(0, 0, 1); focal.lookAt(0, 0, 0);
+  const focal = new THREE.PerspectiveCamera();
+  focal.up.set(0, 0, 1);
   let vista: THREE.Camera = camera;
 
   const overlay = new THREE.Scene();
   const cam2 = new THREE.OrthographicCamera(0, 1, 0, 1, -10, 10);
   cam2.position.z = 1;
 
-  const mundo = new THREE.Group(), trazos = new THREE.Group(), marcas = new THREE.Group(), reticula = new THREE.Group();
+  const mundo = new THREE.Group(), trazos = new THREE.Group(), marcas = new THREE.Group(), reticula = new THREE.Group(), rellenos = new THREE.Group();
   reticula.matrixAutoUpdate = false;
-  scene.add(mundo, trazos, reticula);
+  scene.add(rellenos, mundo, trazos, reticula);
   overlay.add(marcas);
   scene.add(new THREE.AmbientLight(0xffffff, LA));
   const light = new THREE.DirectionalLight(0xffffff, LB);
@@ -404,9 +303,10 @@ export async function crearRender(lienzo: HTMLCanvasElement) {
 
   const escenaGpu = creaEscenaGpu(mundo, trazos);
   const marcasGpu = creaMarcasGpu(marcas);
-  const reticulaGpu = creaReticulaGpu(reticula, canvas, tintaLlena);
+  const rellenosGpu = creaRellenos(rellenos);
+  const reticulaGpu = creaReticulaGpu(reticula, canvas);
 
-  let tamano = "", proyeccion = "", pendiente = true;
+  let tamano = "", proyeccion = "", pendiente = true, antes = false;
   const resize = (cam: Camara) => {
     const { W: w, H: h, DPR } = cam;
     const dimensiones = `${w},${h},${DPR}`;
@@ -418,7 +318,7 @@ export async function crearRender(lienzo: HTMLCanvasElement) {
       pendiente = true;
     }
     const R = R0(cam);
-    const clave = [tamano, R, cam.panX, cam.panY, cam.focal, cam.fov ?? 1, cam.zoom].join(",");
+    const clave = [tamano, R, cam.panX, cam.panY, cam.focal, cam.fov, cam.zoom].join(",");
     if (proyeccion === clave) return;
     proyeccion = clave;
     const halfH = h / 2 / R, halfW = w / 2 / R;
@@ -429,13 +329,13 @@ export async function crearRender(lienzo: HTMLCanvasElement) {
     focal.fov = fovPerspectiva(cam);
     focal.aspect = w / Math.max(h, 1e-6);
     focal.near = nearVista(cam);
-    focal.far = Math.max(focal.near * 1e6, 1e4 * (D / DIST), D * 1e6);
+    focal.far = D * 1e6;
     focal.position.set(0, -D, 0);
     focal.lookAt(0, 0, 0);
     focal.setViewOffset(w, h, -cam.panX, -cam.panY, w, h);
     focal.updateProjectionMatrix();
     vista = cam.focal ? focal : camera;
-    canvas.dataset.proy = !cam.focal ? "isometrica" : cam.fov === 2 ? "angular" : "focal";
+    canvas.dataset.proy = cam.focal ? "focal" : "isometrica";
   };
 
   const pintaEscena = () => {
@@ -449,18 +349,19 @@ export async function crearRender(lienzo: HTMLCanvasElement) {
 
   const frame = (cuadro: Cuadro, cam: Camara) => {
     resize(cam);
-    const mundoVivo = cuadro.S?.length || cuadro.A?.length || mundo.children.length;
-    const trazosVivos = cuadro.trazos?.length || trazos.children.length;
-    const marcasVivas = cuadro.marcas?.length || marcas.children.length;
-    if (mundoVivo) escenaGpu.pintarMundo(cuadro.S ?? [], cuadro.A ?? [], cam);
-    if (trazosVivos) escenaGpu.pintarTrazos(cuadro.trazos ?? [], cam);
-    if (marcasVivas) marcasGpu.pintarMarcas(cuadro.marcas ?? []);
+    escenaGpu.pintarMundo(cuadro.S ?? [], cuadro.A ?? [], cam);
+    escenaGpu.pintarTrazos(cuadro.trazos ?? [], cam);
+    marcasGpu.pintarMarcas(cuadro.marcas ?? []);
+    const { color, alpha } = tinta(cuadro.relleno ?? "black");
+    rellenosGpu.pinta(cuadro.rellenos ?? [], color, alpha);
     const reticulaViva = reticulaGpu.pintarReticula(cuadro.reticula, cuadro.wire || "#8b93a7");
-    if (mundoVivo || trazosVivos || marcasVivas || reticulaViva || cuadro.reticula || pendiente) pintaEscena();
+    const vivo = [rellenos, mundo, trazos, marcas].some((g) => g.children.length);
+    if (vivo || antes || reticulaViva || cuadro.reticula || pendiente) pintaEscena();
+    antes = vivo;
   };
 
   return {
-    renderer, canvas, motor, resize, frame,
+    motor, resize, frame,
     captura() {
       const plano = document.createElement("canvas");
       plano.width = canvas.width; plano.height = canvas.height;
@@ -471,7 +372,7 @@ export async function crearRender(lienzo: HTMLCanvasElement) {
       return plano;
     },
     dispose() {
-      reticulaGpu.dispose(); escenaGpu.dispose(); marcasGpu.dispose();
+      reticulaGpu.dispose(); rellenosGpu.dispose(); escenaGpu.dispose(); marcasGpu.dispose();
       return renderer.dispose();
     },
   };
